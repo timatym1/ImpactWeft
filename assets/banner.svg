@@ -1,16 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
-<title id="title">RepoMind</title>
-<desc id="desc">Trace code changes. Show the evidence.</desc>
+<title id="title">ImpactWeft</title>
+<desc id="desc">Trace every change. Show every dependency.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#172d45"/></linearGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#142b43"/></linearGradient>
   <linearGradient id="accent"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
 </defs>
 <rect width="1200" height="320" rx="28" fill="url(#bg)"/>
-<g fill="none" stroke="url(#accent)" stroke-width="3">
-  <path d="M820 85h110v65H820zM1000 85h110v65h-110zM910 205h110v65H910zM930 118h70M965 150v30l-30 25M1060 150v30l-30 25"/>
+<g fill="none" stroke="url(#accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="820" y="70" width="120" height="68" rx="12"/><rect x="1030" y="70" width="120" height="68" rx="12"/><rect x="925" y="205" width="120" height="68" rx="12"/>
+  <path d="M940 104h90M985 138v30l-30 37M1090 138v30l-45 37M850 104h60M1060 104h60M955 239h60"/>
 </g>
-<g fill="#dbeafe"><circle cx="875" cy="118" r="8"/><circle cx="1055" cy="118" r="8"/><circle cx="965" cy="238" r="8"/></g>
-<text x="84" y="145" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="68" font-weight="700">RepoMind</text>
-<text x="88" y="205" fill="#a5f3fc" font-family="Inter,Arial,sans-serif" font-size="28">Trace code changes. Show the evidence.</text>
-<text x="88" y="250" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="18">Local-first dependency impact for coding agents</text>
+<g fill="#e2e8f0"><circle cx="880" cy="104" r="7"/><circle cx="1090" cy="104" r="7"/><circle cx="985" cy="239" r="7"/></g>
+<text x="76" y="143" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="68" font-weight="700">ImpactWeft</text>
+<text x="80" y="202" fill="#99f6e4" font-family="Inter,Arial,sans-serif" font-size="28">Trace every change. Show every dependency.</text>
+<text x="80" y="247" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="18">Local-first dependency impact analysis with inspectable evidence</text>
 </svg>
