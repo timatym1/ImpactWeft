@@ -23,9 +23,12 @@ def benchmark(file_count: int, fan_in: int = 1) -> dict:
         root = Path(temporary) / "repo"
         root.mkdir()
         for index in range(file_count):
-            dependency = f"import module_{index + 1:05d}\n" if index + 1 < file_count else ""
+            dependencies = [
+                f"import module_{target:05d}\n"
+                for target in range(index + 1, min(file_count, index + fan_in + 1))
+            ]
             (root / f"module_{index:05d}.py").write_text(
-                dependency + "VALUE = 1\n", encoding="utf-8"
+                "".join(dependencies) + "VALUE = 1\n", encoding="utf-8"
             )
 
         started = time.perf_counter()
