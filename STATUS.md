@@ -14,11 +14,14 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] ANSI/Unicode terminal trees with plain-text fallback for non-TTY output.
 - [x] Production/test dependent separation, documented blast-radius heuristics, and suggested pytest commands.
 - [x] Standalone HTML/SVG report with interactive node details and keyboard activation.
-- [x] GitHub Actions summaries, annotations, idempotent same-repository PR comments, and downloadable reports.
+- [x] GitHub Actions summaries, annotations, downloadable reports, and same-repository PR comments.
 - [x] Nested Node.js package and framework stack detection from package manifests.
 - [x] JSONC configuration files are inventoried as JSON.
 - [x] JavaScript/TypeScript imports distinguish resolved local paths, declared external packages, Node.js built-ins, and unresolved specifiers.
 - [x] Markdown and JSON reports include import classification counts and reasoned unresolved-import diagnostics.
+- [x] PR analysis runs with read-only permissions; the write-enabled comment job consumes only the generated JSON artifact.
+- [x] Checkout credentials are not persisted in the PR analysis job.
+- [x] Public support guide, security policy, contribution guide, issue templates, and corrected PR template.
 - [x] Python build artifacts ignored by Git: `build/`, `dist/`, and `*.egg-info/`.
 
 ## UX 2.0 and release
@@ -28,7 +31,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] PR #17 merged: https://github.com/timatym1/ImpactWeft/pull/17
 - [x] PR #18 merged: https://github.com/timatym1/ImpactWeft/pull/18
 - [x] Python 3.10, 3.11, and 3.12 CI passed on the release changes.
-- [x] Package source/wheel builds, wheel installation, CLI smoke tests, Flask impact assertions, SVG validation, and demo workflow passed on the recorded release runs.
+- [x] Package source/wheel builds, wheel installation, CLI smoke tests, Flask impact assertions, and SVG validation passed on the recorded release runs.
 - [x] Browser-tested generated HTML at 390×844, 768×1024, and 1440×900.
 - [x] Browser check confirmed graph nodes render, node selection updates details, there are no JavaScript page errors, and there is no horizontal overflow.
 - [x] ImpactWeft 0.6.0 published to PyPI and released on GitHub.
@@ -62,6 +65,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - Risk tiers are blast-radius heuristics based on production dependent counts, not calibrated defect probabilities.
 - HTML graph layout is a lightweight dependency view, not a force-directed graph; very large repositories may need layout optimization.
 - PR comments are posted only for same-repository pull requests; fork PRs remain read-only.
+- A full Git-history secret scan has not yet been performed in this session.
 
 ## CI and browser verification
 
@@ -72,7 +76,8 @@ Local-first dependency impact analysis that explains supported change paths with
 - PR #17 impact workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49305728914
 - PR #18 Python matrix and exact PyPI 0.6.0 clean-install check: https://github.com/timatym1/ImpactWeft/actions/runs/49307167100
 - PR #18 impact workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49307167044
-- Release verification is historical; the current diagnostics branch still requires its own CI run.
+- Diagnostics PR #19 initial CI matrix and impact workflow passed: https://github.com/timatym1/ImpactWeft/actions/runs/49313308085 and https://github.com/timatym1/ImpactWeft/actions/runs/49313308089.
+- Additional public-readiness commits were pushed after that run; their CI result is pending.
 - Browser inspection used Chromium at 390×844, 768×1024, and 1440×900; all three reported zero page errors and zero horizontal overflow.
 
 ## Release state
@@ -84,28 +89,32 @@ Local-first dependency impact analysis that explains supported change paths with
 - Future PyPI publishing is manual-dispatch only to avoid attempts to upload an already-published version.
 - No PyPI API token is stored in the repository.
 
-## Current work: nested stack and import diagnostics
+## Public-readiness work
 
-- [x] Detect nested `package.json`, lockfiles, TypeScript config, common framework dependencies, and Wrangler markers.
-- [x] Classify declared npm packages and Node.js built-ins separately from local imports.
-- [x] Explain unresolved relative paths, configured aliases, and unclassified bare specifiers in reports.
-- [x] Add regression tests for nested Worker projects and the three import classes.
-- [x] Remove stale README text claiming the published UX features are unavailable on PyPI.
-- [x] Run the full Python test suite and compile checks in CI for Python 3.10, 3.11, and 3.12.
-- [ ] Review the generated OC-Projects report against the user's actual project files; the project itself was not available in this repository session.
-- [ ] Confirm whether additional alias rules are needed for the user's Worker project.
+- [x] Detect nested project stacks and classify JS/TS import outcomes.
+- [x] Add regression tests for Worker project detection, aliases, external packages, built-ins, and unresolved imports.
+- [x] Split untrusted PR analysis from the write-enabled PR comment job.
+- [x] Add a public support guide and correct the pull-request checklist.
+- [x] Correct the PyPI release instructions to match the actual release automation.
+- [x] Remove internal competitor research, name research, product audit, and maintainer planning documents from the public-facing tree.
+- [ ] Wait for CI on the latest PR #19 head.
+- [ ] Review full Git history for credentials, private data, and accidentally committed artifacts before changing repository visibility.
+- [ ] Enable private vulnerability reporting in repository settings, if available.
+- [ ] Set repository visibility to Public from GitHub Settings; the connected GitHub tool used in this session does not expose the visibility mutation.
+- [ ] Configure a main-branch ruleset requiring the Python test workflow after visibility is Public.
+- [ ] Validate the updated diagnostics against the actual OC-Projects source tree.
+- [ ] Verify Codex and Claude Code Skill discovery in their actual host applications.
 
-## Diagnostics PR verification
+## Current work
 
 - PR #19: https://github.com/timatym1/ImpactWeft/pull/19
-- Python test matrix, unit/CLI tests, compile checks, package build, wheel install, demo fixture, and Flask impact assertions passed: https://github.com/timatym1/ImpactWeft/actions/runs/49313308085
-- PR impact workflow passed: https://github.com/timatym1/ImpactWeft/actions/runs/49313308089
-- The demo-refresh job was skipped because this was a pull-request event.
+- Diagnostics changes and public-readiness cleanup are grouped in this PR.
+- Do not publish a new PyPI version until the PR is merged, version metadata and release notes are updated, and the release tag is verified.
 
 ## Next steps
 
-1. Review and merge diagnostics PR #19.
-2. Validate the updated report against a representative nested TypeScript/Cloudflare Worker project.
-3. Verify Codex and Claude Code Skill discovery in their actual host applications.
-4. Add broader JS/TS fixture coverage before expanding supported syntax claims.
-5. Add a branch ruleset requiring the Python test matrix.
+1. Wait for the latest PR #19 CI run and fix any failures.
+2. Perform a full Git-history secret/privacy review before public visibility is enabled.
+3. Make the repository Public in GitHub Settings.
+4. Enable security reporting and branch protection/ruleset controls.
+5. Prepare the next version release only after the diagnostics behavior is validated against a representative Worker project.
