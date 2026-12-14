@@ -36,7 +36,7 @@ jobs:
           python -m compileall -q impactweft
       - name: Run synthetic benchmark (Python 3.12 only)
         if: matrix.python-version == '3.12'
-        run: python benchmarks/benchmark_scan.py --files 1000
+        run: |\n          python benchmarks/benchmark_scan.py --files 1000\n          python benchmarks/benchmark_scan.py --path .
       - name: Build source and wheel distributions
         run: |
           python -m pip install build
