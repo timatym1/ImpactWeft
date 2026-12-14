@@ -28,29 +28,35 @@ class ImportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             files = {
-                'tsconfig.json': '{\"compilerOptions\":{\"baseUrl\":\".\",\"paths\":{\"@/*\":[\"src/*\"]}}}',
-                'src/main.ts': 'import { Button } from \"@/components\";',
-                'src/components/index.ts': 'export { Button } from \"./Button\";',
-                'src/components/Button.tsx': 'export const Button = () => null;',
+                "tsconfig.json": '{"compilerOptions":{"baseUrl":".","paths":{"@/*":["src/*"]}}}',
+                "src/main.ts": 'import { Button } from "@/components";',
+                "src/components/index.ts": 'export { Button } from "./Button";',
+                "src/components/Button.tsx": "export const Button = () => null;",
             }
             for name, source in files.items():
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(source, encoding=\"utf-8\")
-            scanned = [{\"path\": name} for name in files if name.endswith((\".ts\", \".tsx\"))]
+                path.write_text(source, encoding="utf-8")
+            scanned = [{"path": name} for name in files if name.endswith((".ts", ".tsx"))]
             edges = build_dependency_edges(root, scanned)
-            by_source = {edge[\"source\"]: edge for edge in edges}
-            self.assertEqual(by_source[\"src/main.ts\"][\"target\"], \"src/components/index.ts\")
-            self.assertEqual(by_source[\"src/main.ts\"][\"resolver\"], \"tsconfig-paths\")
-            self.assertEqual(by_source[\"src/components/index.ts\"][\"target\"], \"src/components/Button.tsx\")
-            self.assertEqual(by_source[\"src/components/index.ts\"][\"resolver\"], \"js-ts-tree-sitter\")
+            by_source = {edge["source"]: edge for edge in edges}
+            self.assertEqual(by_source["src/main.ts"]["target"], "src/components/index.ts")
+            self.assertEqual(by_source["src/main.ts"]["resolver"], "tsconfig-paths")
+            self.assertEqual(by_source["src/components/index.ts"]["target"], "src/components/Button.tsx")
+            self.assertEqual(by_source["src/components/index.ts"]["resolver"], "js-ts-tree-sitter")
 
     def test_tree_sitter_ignores_comments_and_extracts_require_and_dynamic_import(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            source = root / \"main.js\"
-            source.write_text(\"// import './missing';\\nconst text = \\\"import './nope'\\\";\\nconst a = require('./a');\\nconst b = import('./b');\\n\", encoding=\"utf-8\")
-            self.assertEqual(extract_imports(source, \"main.js\"), [\"./a\", \"./b\"])
+            source = root / "main.js"
+            source.write_text(
+                "// import './missing';\\n"
+                'const text = "import \'./nope\'";\\n'
+                "const a = require('./a');\\n"
+                "const b = import('./b');\\n",
+                encoding="utf-8"
+            )
+            self.assertEqual(extract_imports(source, "main.js"), ["./a", "./b"])
 
     def test_resolves_absolute_and_relative_python_imports(self):
         with tempfile.TemporaryDirectory() as tmp:
