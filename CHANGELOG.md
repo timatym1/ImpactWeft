@@ -2,10 +2,19 @@
 
 All notable ImpactWeft changes are documented here.
 
+## [0.5.0] - Unreleased
+
+- Rename the Python package from `repomind` to `impactweft` and remove the old CLI/module aliases.
+- Replace JavaScript/TypeScript regex extraction with Tree-sitter syntax-tree parsing.
+- Resolve configured tsconfig/jsconfig `baseUrl` and `paths` aliases.
+- Record static re-exports so impact can flow through `index.ts` barrel files.
+- Add a reproducible storefront demo and terminal-style report preview.
+- Prepare PyPI Trusted Publishing; publication requires PyPI-side setup.
+
 ## [0.4.1] - 2026-12-14
 
 - Complete ImpactWeft brand migration.
-- Add the primary `impactweft` CLI and preserve the legacy `repomind` alias.
+- Add the primary `impactweft` CLI and preserve the legacy `impactweft` alias.
 - Rename generated reports and agent Skill folders.
 - Refresh documentation, banner, security policy, and contribution templates.
 
