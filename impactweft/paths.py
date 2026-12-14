@@ -64,5 +64,5 @@ def resolve_changed_paths(values: list[str], root: Path, files: list[dict]) -> l
                 raise ValueError(f"ambiguous file '{raw}'; matches: {', '.join(matches[:8])}")
         suggestions = get_close_matches(portable, sorted(known), n=3, cutoff=0.45)
         hint = f". Did you mean: {', '.join(suggestions)}?" if suggestions else ""
-        raise ValueError(f"changed path not found in scanned files: {raw}{hint}")
+        raise ValueError(f"changed path(s) not found in scanned files: {raw}{hint}")
     return sorted(resolved)
