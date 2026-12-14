@@ -6,7 +6,8 @@ Describe what changed and why.
 
 - [ ] Added or updated tests.
 - [ ] Ran `python -m unittest discover -s tests -v`.
-- [ ] Ran `python -m compileall -q repomind`.
+- [ ] Ran `python -m compileall -q impactweft`.
+- [ ] Built distributions with `python -m build`.
 - [ ] Checked the installed `impactweft` CLI where relevant.
 
 ## Safety and compatibility
@@ -15,3 +16,4 @@ Describe what changed and why.
 - [ ] Git integration remains read-only.
 - [ ] Documentation and STATUS.md are updated.
 - [ ] Limitations and compatibility effects are documented.
+- [ ] No secrets, generated reports, local environments, or unrelated files are included.
