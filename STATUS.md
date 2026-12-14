@@ -27,7 +27,7 @@ A local-first dependency impact engine that explains supported change paths with
 - [x] Keep Python 3.10, 3.11, and 3.12 test matrix with CLI smoke checks.
 - [x] Add weekly Dependabot checks for Python and GitHub Actions dependencies.
 - [x] Add Homepage, Repository, Issues, and Changelog metadata to pyproject.toml.
-- [ ] Confirm the latest hardening commits pass GitHub Actions.
+- [x] Confirm the latest hardening commit passes all three CI matrix jobs (run 49267016782).
 - [ ] Enable branch protection or a ruleset for main and require the test workflow.
 - [ ] Update the GitHub About Website field to the v0.4.1 release.
 
@@ -75,7 +75,7 @@ A local-first dependency impact engine that explains supported change paths with
 
 ## Next steps
 
-1. Verify the latest CI run after workflow hardening.
+1. [x] Verify the latest CI run after workflow hardening: https://github.com/timatym1/ImpactWeft/actions/runs/49267016782.
 2. Configure branch protection or a ruleset for main with the test workflow required.
 3. Update the repository Website field in GitHub About settings.
 4. Validate Skill discovery in real Codex and Claude Code installations.
