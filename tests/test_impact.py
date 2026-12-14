@@ -1,0 +1,41 @@
+import unittest
+
+from repomind.impact import analyze_change_impact
+
+
+class ChangeImpactTests(unittest.TestCase):
+    def setUp(self):
+        self.edges = [
+            {"source": "src/api.py", "target": "src/service.py", "resolved": True},
+            {"source": "src/service.py", "target": "src/store.py", "resolved": True},
+            {"source": "src/web.py", "target": "src/api.py", "resolved": True},
+            {"source": "src/store.py", "target": "src/api.py", "resolved": True},
+            {"source": "src/other.py", "target": None, "resolved": False},
+        ]
+
+    def test_finds_transitive_dependents_and_handles_cycles(self):
+        result = analyze_change_impact(["src/store.py"], self.edges)
+        self.assertEqual(result["direct_dependents"], ["src/service.py"])
+        self.assertEqual(
+            result["transitive_dependents"],
+            ["src/api.py", "src/web.py"],
+        )
+        self.assertEqual(result["affected_files"], 3)
+        self.assertEqual(result["confidence"], "static-import-graph-only")
+
+    def test_deduplicates_changed_paths_and_ignores_unknown_paths(self):
+        result = analyze_change_impact(
+            ["src/store.py", "src/store.py", "missing.py"], self.edges
+        )
+        self.assertEqual(result["changed_files"], ["src/store.py", "missing.py"])
+        self.assertEqual(result["direct_dependents"], ["src/service.py"])
+
+    def test_empty_changes_return_empty_impact(self):
+        result = analyze_change_impact([], self.edges)
+        self.assertEqual(result["affected_files"], 0)
+        self.assertEqual(result["direct_dependents"], [])
+        self.assertEqual(result["transitive_dependents"], [])
+
+
+if __is_main__ == "__main__":
+    unittest.main()
