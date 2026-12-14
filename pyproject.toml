@@ -4,12 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "impactweft"
-version = "0.4.1"
-description = "Local-first dependency impact analysis with traceable static-import evidence."
+version = "0.5.0"
+description = "Local-first dependency impact analysis with syntax-aware import evidence."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-dependencies = []
+dependencies = [
+  "tree-sitter>=0.24,<0.25",
+  "tree-sitter-javascript>=0.25,<0.26",
+  "tree-sitter-typescript>=0.23.2,<0.24",
+]
 keywords = ["dependency-analysis", "change-impact", "static-analysis", "python", "javascript", "typescript"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -32,8 +36,7 @@ Issues = "https://github.com/timatym1/ImpactWeft/issues"
 Changelog = "https://github.com/timatym1/ImpactWeft/blob/main/CHANGELOG.md"
 
 [project.scripts]
-impactweft = "repomind.cli:main"
-repomind = "repomind.cli:main"
+impactweft = "impactweft.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["repomind*"]
+include = ["impactweft*"]
