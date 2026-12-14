@@ -22,6 +22,11 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Python CI matrix passed on 3.10, 3.11, and 3.12; CI also verifies a real Flask dependency path and a clean PyPI install.
 - [x] Real Flask demo recording completed successfully: https://github.com/timatym1/ImpactWeft/actions/runs/49290388522
 - [x] Default terminal output, optional report export, README pitch, and concrete Flask banner merged in PR #13.
+- [x] Security policy documents private vulnerability reporting, local data handling, untrusted-input boundaries, and security limitations.
+- [x] README Flask excerpt includes two real depth-two paths; CI asserts all four direct dependents and the 20-file impact count.
+- [x] README includes a TypeScript alias + barrel-file CLI example backed by an integration test.
+- [x] Banner visualizes all four direct Flask dependents, two depth-two examples, and the remaining transitive count.
+- [x] README removes the repeated title/slogan and uses an existing repository file in its changed-file example.
 - [x] PR #13 CI passed Python 3.10, 3.11, and 3.12, wheel build/install, clean PyPI install, Flask dependency assertions, and SVG validation: https://github.com/timatym1/ImpactWeft/actions/runs/49293874292
 
 ## Current architecture
@@ -70,7 +75,8 @@ Local-first dependency impact analysis that explains supported change paths with
 
 ## Next steps
 
-1. Publish a patch release for the default-terminal-output CLI behavior and refreshed README metadata.
-2. Verify Codex and Claude Code Skill discovery in their actual host applications.
-3. Add broader JS/TS fixture coverage before expanding the supported syntax claims.
-4. Add a branch ruleset requiring the Python test matrix.
+1. Run the full CI matrix for the Flask depth-two assertions and TypeScript alias/barrel integration test.
+2. Publish a patch release for the default-terminal-output CLI behavior and refreshed PyPI metadata.
+3. Verify Codex and Claude Code Skill discovery in their actual host applications.
+4. Add broader JS/TS fixture coverage before expanding the supported syntax claims.
+5. Add a branch ruleset requiring the Python test matrix.
