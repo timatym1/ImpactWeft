@@ -1,21 +1,32 @@
 # Security Policy
 
-## Supported Versions
+## Scope
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+ImpactWeft is a local static dependency-analysis tool. It is not a vulnerability scanner, secret scanner, or security audit. Do not interpret its dependency-impact reports as security findings.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Supported versions
 
-## Reporting a Vulnerability
+| Version | Support |
+|---|---|
+| Latest release | Security fixes where applicable |
+| Older releases | Upgrade to the latest release |
 
-Use this section to tell people how to report a vulnerability.
+## Reporting a vulnerability
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Please do not publish suspected vulnerabilities in a public issue.
+
+Use GitHub's **Report a vulnerability** flow on this repository if private vulnerability reporting is enabled. If that option is unavailable, contact the repository maintainer through their GitHub profile and include:
+
+- A concise description of the issue and potential impact.
+- Affected version, commit, and environment.
+- Reproduction steps or a minimal proof of concept.
+- Any suggested mitigation, if known.
+
+Avoid including real secrets, personal data, or private repository contents in the report.
+
+## Security design notes
+
+- Scanned project code is not executed.
+- Project dependencies are not installed.
+- Git integration is intended to be read-only and must not invoke hooks.
+- Repository contents are treated as untrusted input.
