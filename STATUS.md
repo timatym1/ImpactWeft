@@ -115,10 +115,11 @@ Local-first dependency impact analysis that explains supported change paths with
 
 - [x] Reviewed `README.md`, `pyproject.toml`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `STATUS.md`, and the test, release, and PyPI publishing workflows.
 - [x] Reviewed CLI, scanner, Python/JS import extraction, JS/TS resolver, path handling, Git change discovery, impact traversal, risk scoring, and Markdown/JSON/HTML report code.
-- [x] Reviewed available CLI, scanner, and JS/TS regression test files.
+- [x] Reviewed available CLI, scanner, import, path, Git, HTML, risk, and graph regression test files.
 - [x] Inspected the Python 3.12 job logs for run 49316751740 and confirmed the 0.6.1 PyPI check reported the version was not published.
 - [x] Opened Issue #21: https://github.com/timatym1/ImpactWeft/issues/21 (monorepo package dependency declarations are incorrectly merged across package boundaries).
 - [x] Opened Issue #22: https://github.com/timatym1/ImpactWeft/issues/22 (`max_files` does not bound traversal or prune ignored directories).
+- [x] Opened Issue #24: https://github.com/timatym1/ImpactWeft/issues/24 (common JavaScript/JSX test suffixes are misclassified as production dependents).
 - [ ] Run the full test suite and build from a fresh checkout in an execution environment. This session had GitHub file/issue access but no repository checkout or test runner.
 - [ ] Verify the live PyPI release and install `impactweft==0.6.1`.
 - [ ] Start the manual `publish-pypi.yml` workflow with tag `v0.6.1` and approve the protected `pypi` environment if required.
