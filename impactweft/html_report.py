@@ -26,9 +26,10 @@ body{margin:0;padding:28px}h1{margin:0 0 6px}.muted{color:#a8b3c7}
 .changed rect{fill:#7f1d1d;stroke:#f87171}.dependent rect{fill:#1e3a5f;stroke:#60a5fa}
 .edge{stroke:#8492a6;stroke-width:1.5;fill:none}#details{padding:14px;background:#1b2636;border-radius:10px;white-space:pre-wrap}
 button{background:#26364b;color:#fff;border:1px solid #52647d;padding:8px 12px;border-radius:8px;cursor:pointer}
+@media(max-width:600px){body{padding:16px}#graph{min-height:360px}}
 </style>
 <h1>ImpactWeft</h1><p class="muted">Static import impact · __TITLE__ · __COUNT__ nodes</p>
-<button id="fit">Reset layout</button><p id="details">Select a file to inspect its impact depth.</p>
+<button id="fit" type="button">Reset layout</button><p id="details">Select a file to inspect its impact depth.</p>
 <svg id="graph" role="img" aria-label="Dependency impact graph"></svg>
 <script>
 const data=__DATA__,svg=document.getElementById('graph'),ns='http://www.w3.org/2000/svg';
@@ -40,7 +41,14 @@ function draw(){
  const pos=new Map();
  data.nodes.forEach((n,i)=>pos.set(n.id,{x:left+n.depth*Math.max(210,(w-260)/(maxDepth+1)),y:30+i*row}));
  data.edges.forEach(pair=>{const p=pos.get(pair[0]),q=pos.get(pair[1]);if(p&&q)el('path',{d:'M '+(p.x+190)+' '+(p.y+20)+' C '+(p.x+220)+' '+(p.y+20)+', '+(q.x-30)+' '+(q.y+20)+', '+q.x+' '+(q.y+20),class:'edge'})});
- data.nodes.forEach(n=>{const p=pos.get(n.id),g=el('g',{class:'node '+n.kind,transform:'translate('+p.x+','+p.y+')',tabindex:'0',role:'button'});el('rect',{width:190,height:42},g);const t=el('text',{x:10,y:25},g);t.textContent=n.id.length>26?'…'+n.id.slice(-23):n.id;g.addEventListener('click',()=>document.getElementById('details').textContent=n.id+'\nDepth: '+n.depth+'\nType: '+n.kind)});
+ data.nodes.forEach(n=>{
+  const p=pos.get(n.id),g=el('g',{class:'node '+n.kind,transform:'translate('+p.x+','+p.y+')',tabindex:'0',role:'button','aria-label':n.id});
+  el('rect',{width:190,height:42},g);
+  const t=el('text',{x:10,y:25},g);t.textContent=n.id.length>26?'…'+n.id.slice(-23):n.id;
+  const show=()=>{document.getElementById('details').textContent=n.id+String.fromCharCode(10)+'Depth: '+n.depth+String.fromCharCode(10)+'Type: '+n.kind};
+  g.addEventListener('click',show);
+  g.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();show()}});
+ });
 }
 document.getElementById('fit').addEventListener('click',draw);draw();
 </script></html>"""
