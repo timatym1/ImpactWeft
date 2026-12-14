@@ -80,7 +80,7 @@ jobs:
           git -C "$flask_dir" remote add origin https://github.com/pallets/flask.git
           git -C "$flask_dir" fetch --depth 1 origin "$FLASK_DEMO_SHA"
           git -C "$flask_dir" checkout --detach FETCH_HEAD
-          impactweft "$flask_dir" --changed src/flask/ctx.py --output "$RUNNER_TEMP/flask-impact"
+          impactweft "$flask_dir/src" --changed flask/ctx.py --output "$RUNNER_TEMP/flask-impact"
           python - <<'PY'
           import json
           import os
@@ -90,7 +90,7 @@ jobs:
           report = json.loads(report_path.read_text())
           impact = report["change_impact"]
           direct = set(impact["direct_dependents"])
-          expected = {"src/flask/app.py", "src/flask/templating.py"}
+          expected = {"flask/app.py", "flask/templating.py"}
           assert expected <= direct, f"Missing expected dependents: {expected - direct}"
           assert impact["affected_files"] >= len(expected)
           PY
@@ -133,8 +133,8 @@ jobs:
           git -C "$flask_dir" fetch --depth 1 origin "$FLASK_DEMO_SHA"
           git -C "$flask_dir" checkout --detach FETCH_HEAD
           test "$(git -C "$flask_dir" rev-parse HEAD)" = "$FLASK_DEMO_SHA"
-          echo "IMPACTWEFT_DEMO_REPOSITORY=$flask_dir" >> "$GITHUB_ENV"
-          echo "IMPACTWEFT_DEMO_CHANGED_PATH=src/flask/ctx.py" >> "$GITHUB_ENV"
+          echo "IMPACTWEFT_DEMO_REPOSITORY=$flask_dir/src" >> "$GITHUB_ENV"
+          echo "IMPACTWEFT_DEMO_CHANGED_PATH=flask/ctx.py" >> "$GITHUB_ENV"
           echo "IMPACTWEFT_DEMO_REVISION=${FLASK_DEMO_SHA:0:7}" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
       - name: Install asciinema GIF renderer
