@@ -3,7 +3,10 @@ import json
 from pathlib import Path
 
 
-def build_report(root: Path, files: list[dict], stack: list[str], edges: list[dict]) -> dict:
+def build_report(
+    root: Path, files: list[dict], stack: list[str], edges: list[dict],
+    impact: dict | None = None
+) -> dict:
     languages = {}
     for item in files:
         if item["language"] != "Other":
@@ -23,6 +26,7 @@ def build_report(root: Path, files: list[dict], stack: list[str], edges: list[di
             "local_edges_resolved": sum(edge["resolved"] for edge in edges),
             "edges": edges
         },
+        "change_impact": impact,
         "limitations": [
             "Import extraction is heuristic and does not execute project code.",
             "Python module references are listed but not resolved to local files.",
@@ -51,12 +55,24 @@ def to_markdown(report: dict) -> str:
     lines += ["", "## Dependency references", ""]
     if report["dependencies"]["edges"]:
         lines.extend(
-            f"- `{edge['source']}` → `{edge['reference']}`"
+            f"- `{edge['source']}` -> `{edge['reference']}`"
             + (f" (resolved: `{edge['target']}`)" if edge["resolved"] else " (unresolved)")
             for edge in report["dependencies"]["edges"]
         )
     else:
         lines.append("No supported import references found.")
+
+    impact = report.get("change_impact")
+    if impact is not None:
+        lines += ["", "## Change impact", ""]
+        lines.append(f"- Changed files: {', '.join(f'`{p}`' for p in impact['changed_files'])}")
+        lines.append(f"- Direct dependents: {impact['direct_dependents'] or 'None detected'}")
+        lines.append(f"- Transitive dependents: {impact['transitive_dependents'] or 'None detected'}")
+        lines.append(f"- Affected files: **{impact['affected_files']}**")
+        lines.append(f"- Evidence scope: `{impact['confidence']}`")
+        lines += ["", "### Impact limitations", ""]
+        lines.extend(f"- {item}" for item in impact["limitations"])
+
     lines += ["", "## Limitations", ""]
     lines.extend(f"- {item}" for item in report["limitations"])
     return "\n".join(lines) + "\n"
