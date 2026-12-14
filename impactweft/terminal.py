@@ -23,7 +23,7 @@ def render_summary(report: dict, max_rows: int = 20) -> str:
         return "\n".join(lines)
 
     changed = impact["changed_files"]
-    lines.extend(["", f"Changed: {', '.join(changed) if changed else 'none detected'}"])
+    lines.extend(["", "Change impact", f"Changed: {', '.join(changed) if changed else 'none detected'}"])
     lines.append(f"Affected files: {impact['affected_files']}")
     if not impact["impact_evidence"]:
         lines.extend(["", "No resolved dependent files found."])
