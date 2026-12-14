@@ -6,6 +6,8 @@
 <p align="center"><strong>Trace code changes. Show the evidence.</strong></p>
 <p align="center">A lightweight, local-first dependency impact engine for coding agents.</p>
 
+**Latest release:** [v0.3.0](https://github.com/timatym1/RepoMind/releases/tag/v0.3.0)
+
 ## What it does
 
 RepoMind builds a bounded inventory of a local repository, resolves supported static imports, and explains which files depend on a change. Every resolved edge records its source file, import expression, line number, and resolver. Impact reports include the import chain behind each affected file.
