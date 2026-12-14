@@ -38,6 +38,7 @@ jobs:
         if: matrix.python-version == '3.12'
         run: |
           python benchmarks/benchmark_scan.py --files 1000
+          python benchmarks/benchmark_scan.py --files 1000 --fan-in 20
           python benchmarks/benchmark_scan.py --path .
       - name: Build source and wheel distributions
         run: |
