@@ -1,9 +1,11 @@
 # ImpactWeft Status
 
 ## Product goal
+
 Local-first dependency impact analysis that explains supported change paths with inspectable static-import evidence.
 
 ## Current implementation
+
 - [x] Python package namespace, distribution, and CLI use `impactweft`.
 - [x] CLI provides concise terminal output and optional Markdown/JSON reports.
 - [x] Python AST and token-based JavaScript/TypeScript import discovery.
@@ -23,6 +25,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Python build artifacts ignored by Git: `build/`, `dist/`, and `*.egg-info/`.
 
 ## Merged work and release
+
 - [x] PR #15 merged: https://github.com/timatym1/ImpactWeft/pull/15
 - [x] PR #16 merged: https://github.com/timatym1/ImpactWeft/pull/16
 - [x] PR #17 merged: https://github.com/timatym1/ImpactWeft/pull/17
@@ -33,6 +36,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Browser-tested generated HTML at 390×844, 768×1024, and 1440×900; graph interaction worked with no page errors or horizontal overflow.
 
 ## Current architecture
+
 - `impactweft/scanner.py`: bounded local inventory, nested project stack markers, and package-manifest framework detection.
 - `impactweft/imports.py`: Python AST import extraction, npm manifest inspection, and dependency-edge orchestration.
 - `impactweft/js_ts.py`: token-based JS/TS import discovery, tsconfig/jsconfig alias resolution, and explainable import classification.
@@ -47,6 +51,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - `impactweft/cli.py`: CLI parsing and orchestration.
 
 ## Known limitations
+
 - JS/TS scanning is a lightweight lexer, not a complete ECMAScript/TypeScript parser.
 - Computed imports, template-literal imports, inherited tsconfig chains, project references, package exports maps, and bundler-specific resolution are not implemented.
 - Declared npm dependencies are classified from scanned package manifests; installation and runtime availability are not checked.
@@ -61,6 +66,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - PR comments are posted only for same-repository pull requests; fork PRs remain read-only.
 
 ## CI and verification
+
 - PR #19 Python 3.10/3.11/3.12 matrix, unit/CLI tests, package build, wheel install, demo fixture, PyPI clean-install check, Flask impact assertions, and SVG validation passed: https://github.com/timatym1/ImpactWeft/actions/runs/49315079703
 - PR #20 release-candidate matrix and impact workflow passed: https://github.com/timatym1/ImpactWeft/actions/runs/49316630921 and https://github.com/timatym1/ImpactWeft/actions/runs/49316630937.
 - Main run for 0.6.1 commit: all Python 3.10/3.11/3.12 matrix jobs passed; demo refresh was still running at the last check: https://github.com/timatym1/ImpactWeft/actions/runs/49316751740.
@@ -71,6 +77,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - Historical CI: PR #15 https://github.com/timatym1/ImpactWeft/actions/runs/49302751846; PR #16 https://github.com/timatym1/ImpactWeft/actions/runs/49304958356; PR #17 https://github.com/timatym1/ImpactWeft/actions/runs/49305728817; PR #18 https://github.com/timatym1/ImpactWeft/actions/runs/49307167100.
 
 ## Release state
+
 - Version metadata and runtime version `0.6.1` are merged into `main` through PR #20.
 - GitHub Release `v0.6.0`: https://github.com/timatym1/ImpactWeft/releases/tag/v0.6.0
 - PyPI `0.6.0` was published successfully through Trusted Publishing in workflow run 49306140401.
@@ -81,12 +88,13 @@ Local-first dependency impact analysis that explains supported change paths with
 - No PyPI API token is stored in the repository.
 
 ## Public-readiness checklist
+
 - [x] Detect nested project stacks and classify JS/TS import outcomes.
 - [x] Add regression tests for Worker project detection, aliases, external packages, built-ins, and unresolved imports.
 - [x] Separate untrusted PR analysis from the write-enabled PR comment job.
 - [x] Add a public support guide and correct the pull-request checklist.
 - [x] Correct the PyPI release instructions to match the actual release automation.
-- [x] Remove internal competitor, naming, product-audit, and maintainer planning documents from the current file tree.
+- [x] Remove internal competitor, naming, product-audit, and maintainer-planning documents from the current file tree.
 - [ ] Review the full Git history for credentials, private data, and accidentally committed artifacts. Deleting files from the current tree does not erase their earlier commits.
 - [ ] Decide how to handle personal email metadata found in the inspected commit history before making the repository public. No history rewrite was performed.
 - [ ] Change repository visibility to Public in GitHub Settings. The connected GitHub integration used in this session does not expose the visibility mutation.
@@ -97,12 +105,14 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Confirm merged-main demo refresh jobs completed successfully.
 
 ## Current main
+
 - Diagnostics and public-readiness changes from PR #19 are on `main`.
 - Release candidate 0.6.1 from PR #20 is on `main`.
 - Repository visibility is still Private.
 - The full Git-history secret/privacy audit has not been completed; public launch is not yet cleared.
 
 ## 0.6.1 static audit (2026-12-14)
+
 - [x] Reviewed `README.md`, `pyproject.toml`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `STATUS.md`, and the test, release, and PyPI publishing workflows.
 - [x] Reviewed CLI, scanner, Python/JS import extraction, JS/TS resolver, path handling, Git change discovery, impact traversal, risk scoring, and Markdown/JSON/HTML report code.
 - [x] Reviewed available CLI, scanner, and JS/TS regression test files.
@@ -114,4 +124,5 @@ Local-first dependency impact analysis that explains supported change paths with
 - [ ] Recheck the full Git history for secrets and personal metadata before any public-visibility change.
 
 ## Audit scope and caveat
+
 This was a static source/configuration review of the files listed above, not a complete dynamic security audit. The two opened issues are supported by direct code paths, but neither has been fixed or regression-tested in this audit.
