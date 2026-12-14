@@ -46,7 +46,7 @@ class CliTests(unittest.TestCase):
             markdown = (output / "repomind-report.md").read_text()
             self.assertIn("## Change impact", markdown)
 
-    def test_cli_rejects_unknown_changed_path(self):
+    def test_cli_rejects_path_traversal(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             project = base / "sample"
@@ -58,6 +58,19 @@ class CliTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 2)
             self.assertIn("changed path must stay inside repository", result.stderr)
+
+    def test_cli_rejects_unknown_changed_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            project = base / "sample"
+            project.mkdir()
+            (project / "main.py").write_text("pass\\n")
+            result = subprocess.run(
+                [sys.executable, "-m", "repomind", str(project), "--changed", "missing.py"],
+                capture_output=True, text=True
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("changed path(s) not found", result.stderr)
 
     def test_missing_path_returns_error(self):
         with tempfile.TemporaryDirectory() as tmp:
