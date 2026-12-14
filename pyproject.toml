@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "repomind"
-version = "0.1.0"
-description = "Local-first repository intelligence for AI coding agents."
+version = "0.2.0"
+description = "Local-first deterministic change impact analysis for AI coding agents."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
