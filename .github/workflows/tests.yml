@@ -96,10 +96,24 @@ jobs:
           python -m pip install .
           sudo apt-get update
           sudo apt-get install -y asciinema
+      - name: Fetch pinned Flask source for real-world demo
+        env:
+          FLASK_DEMO_SHA: 49943b5a94413a530761350f04e896f76e8d620e
+        run: |
+          flask_dir="$RUNNER_TEMP/flask-demo"
+          mkdir -p "$flask_dir"
+          git -C "$flask_dir" init
+          git -C "$flask_dir" remote add origin https://github.com/pallets/flask.git
+          git -C "$flask_dir" fetch --depth 1 origin "$FLASK_DEMO_SHA"
+          git -C "$flask_dir" checkout --detach FETCH_HEAD
+          test "$(git -C "$flask_dir" rev-parse HEAD)" = "$FLASK_DEMO_SHA"
+          echo "IMPACTWEFT_DEMO_REPOSITORY=$flask_dir" >> "$GITHUB_ENV"
+          echo "IMPACTWEFT_DEMO_CHANGED_PATH=src/flask/ctx.py" >> "$GITHUB_ENV"
+          echo "IMPACTWEFT_DEMO_REVISION=${FLASK_DEMO_SHA:0:7}" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
       - name: Install asciinema GIF renderer
         run: cargo install --locked --git https://github.com/asciinema/agg
-      - name: Record a real CLI session and render GIF
+      - name: Record a real Flask analysis and render GIF
         run: |
           mkdir -p assets
           asciinema rec --overwrite --quiet --idle-time-limit 1 \
