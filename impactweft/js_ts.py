@@ -5,6 +5,14 @@ from pathlib import Path, PurePosixPath
 
 
 JS_EXTENSIONS = (".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs")
+NODE_BUILTINS = {
+    "assert", "async_hooks", "buffer", "child_process", "cluster", "console",
+    "constants", "crypto", "dgram", "diagnostics_channel", "dns", "domain",
+    "events", "fs", "http", "http2", "https", "module", "net", "os", "path",
+    "perf_hooks", "process", "punycode", "querystring", "readline", "repl",
+    "stream", "string_decoder", "sys", "timers", "tls", "trace_events",
+    "tty", "url", "util", "v8", "vm", "wasi", "worker_threads", "zlib"
+}
 _TOKEN = re.compile(r"[A-Za-z_$][\w$]*")
 
 
@@ -76,7 +84,6 @@ def extract_js_imports(source: str) -> list[tuple[str, int]]:
         previous = tokens[index - 1][1]
         before = tokens[index - 2][1] if index > 1 else ""
         if previous == "(" and before in {"import", "require"}:
-            # Ignore object methods such as obj.require("./x") and obj.import("./x").
             if index > 2 and tokens[index - 3][1] in {".", "?"}:
                 continue
             found.append((token[1], token[3]))
@@ -144,54 +151,86 @@ def _inside_root(path: Path, root: Path) -> str | None:
         return None
 
 
+def _matches_paths(reference: str, paths: dict) -> list[str]:
+    matches = []
+    for pattern, destinations in paths.items():
+        if not isinstance(pattern, str) or not isinstance(destinations, list):
+            continue
+        if "*" in pattern:
+            prefix, suffix = pattern.split("*", 1)
+            if not reference.startswith(prefix) or not reference.endswith(suffix):
+                continue
+            middle = reference[len(prefix):len(reference) - len(suffix) if suffix else None]
+        elif reference == pattern:
+            middle = None
+        else:
+            continue
+        matches.extend(
+            destination.replace("*", middle or "")
+            for destination in destinations if isinstance(destination, str)
+        )
+    return matches
+
+
+def resolve_js_reference_details(
+    root: Path, relative_path: str, reference: str, known: set[str],
+    package_names: set[str] | None = None
+) -> tuple[str | None, str, str]:
+    """Return target, classification, and an explainable resolution reason."""
+    root = root.resolve()
+    if not reference:
+        return None, "unresolved", "empty_specifier"
+    builtin = reference.removeprefix("node:")
+    if reference.startswith("node:") or builtin in NODE_BUILTINS:
+        return None, "builtin", "node_builtin"
+    if reference.startswith((".", "/")):
+        base = (PurePosixPath(relative_path).parent / reference).as_posix()
+        target = _candidates(base, known)
+        return (target, "local", "resolved_relative") if target else (
+            None, "unresolved", "local_target_not_found"
+        )
+
+    config = _config_for(root, relative_path)
+    alias_matched = False
+    if config:
+        config_dir, options = config
+        paths = options.get("paths", {})
+        if not isinstance(paths, dict):
+            paths = {}
+        destinations = _matches_paths(reference, paths)
+        alias_matched = bool(destinations)
+        base_url = options.get("baseUrl", ".")
+        if not isinstance(base_url, str):
+            base_url = "."
+        base_root = (config_dir / base_url).resolve()
+        if _inside_root(base_root, root) is None:
+            return None, "unresolved", "base_url_outside_repository"
+        for destination in destinations:
+            relative = _inside_root(base_root / destination, root)
+            if relative is not None:
+                target = _candidates(relative, known)
+                if target:
+                    return target, "local", "resolved_tsconfig_alias"
+        if options.get("baseUrl"):
+            relative = _inside_root(base_root / reference, root)
+            if relative is not None:
+                target = _candidates(relative, known)
+                if target:
+                    return target, "local", "resolved_base_url"
+
+    if alias_matched:
+        return None, "unresolved", "alias_target_not_found"
+    package_name = reference.split("/", 2)[0]
+    if reference.startswith("@"):
+        package_name = "/".join(reference.split("/")[:2])
+    if package_names and package_name in package_names:
+        return None, "external", "declared_package_dependency"
+    return None, "unresolved", "unclassified_bare_specifier"
+
+
 def resolve_js_reference(
     root: Path, relative_path: str, reference: str, known: set[str]
 ) -> str | None:
-    """Resolve relative paths, tsconfig/jsconfig aliases, baseUrl, and index barrels."""
-    root = root.resolve()
-    if not reference or reference.startswith(("node:", "#")):
-        return None
-    bases = []
-    if reference.startswith("."):
-        bases.append((PurePosixPath(relative_path).parent / reference).as_posix())
-    else:
-        config = _config_for(root, relative_path)
-        if config:
-            config_dir, options = config
-            paths = options.get("paths", {})
-            if not isinstance(paths, dict):
-                paths = {}
-            base_url = options.get("baseUrl", ".")
-            if not isinstance(base_url, str):
-                base_url = "."
-            base_root = (config_dir / base_url).resolve()
-            if _inside_root(base_root, root) is None:
-                return None
-            for pattern, destinations in paths.items():
-                if not isinstance(pattern, str) or not isinstance(destinations, list):
-                    continue
-                if "*" in pattern:
-                    prefix, suffix = pattern.split("*", 1)
-                    if not reference.startswith(prefix) or not reference.endswith(suffix):
-                        continue
-                    middle = reference[len(prefix):len(reference) - len(suffix) if suffix else None]
-                elif reference == pattern:
-                    middle = None
-                else:
-                    continue
-                for destination in destinations:
-                    if not isinstance(destination, str):
-                        continue
-                    mapped = destination.replace("*", middle or "")
-                    relative = _inside_root(base_root / mapped, root)
-                    if relative is not None:
-                        bases.append(relative)
-            if options.get("baseUrl"):
-                relative = _inside_root(base_root / reference, root)
-                if relative is not None:
-                    bases.append(relative)
-    for base in bases:
-        target = _candidates(base, known)
-        if target:
-            return target
-    return None
+    """Compatibility wrapper returning only a resolved local target."""
+    target, _, _ = resolve_js_reference_details(root, relative_path, reference, known)
+    return target
