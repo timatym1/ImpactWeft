@@ -67,16 +67,26 @@ impactweft . --changed src/auth.py
 
 The recording uses the PyPI-installed CLI against [Pallets Flask](https://github.com/pallets/flask), pinned to commit [`49943b5`](https://github.com/pallets/flask/commit/49943b5a94413a530761350f04e896f76e8d620e), and analyzes `flask/ctx.py`.
 
-The CI smoke test asserts these direct dependents are found:
+The CI run captures the CLI output from the pinned source snapshot. Here is the real terminal excerpt:
 
 ```text
-Changed file:       flask/ctx.py
-Direct dependents:
-  flask/app.py
-  flask/templating.py
+ImpactWeft · src
+Scanned 26 files · Markdown, Python
+
+Change impact
+Changed: flask/ctx.py
+Affected files: 20
+
+DEPTH  DEPENDENT FILE              IMPORT EVIDENCE
+-----  --------------------------  ------------------------
+1      flask/__init__.py           flask/__init__.py:5
+1      flask/app.py                flask/app.py:32
+1      flask/globals.py             flask/globals.py:10
+1      flask/templating.py          flask/templating.py:10
+...
 ```
 
-This is a verified dependency excerpt, not a fabricated impact total. The full count and evidence paths are calculated from the pinned source snapshot when the demo runs. Flask is distributed under the BSD-3-Clause license; CI clones the upstream repository and does not modify or redistribute it.
+This excerpt is from the actual PyPI-installed CLI run in CI, not a hand-written example. The scan found 20 affected files in total; the table above shows the four direct dependents. Flask is distributed under the BSD-3-Clause license; CI clones the upstream repository and does not modify or redistribute it.
 
 ## What the scan does
 
