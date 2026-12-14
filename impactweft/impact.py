@@ -56,7 +56,7 @@ def analyze_change_impact(
         "limitations": [
             "Only resolved static import edges are traversed.",
             "Deleted or unscanned changed files may have no resolvable incoming edges.",
-            "Dynamic imports, runtime calls, reflection, namespace packages, and unresolved aliases are not included.",
+            "Dynamic imports, runtime calls, reflection, namespace packages, and non-literal dynamic imports, bundler-only aliases, and package export maps are not included.",
             "Affected files are candidates for review, not proof of a defect."
         ],
     }
