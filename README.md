@@ -4,12 +4,12 @@
 
 **Local dependency impact analysis with source-line evidence.**
 
-[![CI](https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml)
 [![PyPI version](https://img.shields.io/pypi/v/impactweft)](https://pypi.org/project/impactweft/)
-[![Latest GitHub release](https://img.shields.io/github/v/release/timatym1/ImpactWeft?display_name=tag)](https://github.com/timatym1/ImpactWeft/releases)
+[![Python versions](https://img.shields.io/pypi/pyversions/impactweft)](https://pypi.org/project/impactweft/)
+[![GitHub stars](https://img.shields.io/github/stars/timatym1/ImpactWeft?style=flat)](https://github.com/timatym1/ImpactWeft/stargazers)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/timatym1/ImpactWeft/blob/main/LICENSE)
 
-[PyPI](https://pypi.org/project/impactweft/) · [Releases](https://github.com/timatym1/ImpactWeft/releases) · [Contributing](https://github.com/timatym1/ImpactWeft/blob/main/CONTRIBUTING.md) · [Support](https://github.com/timatym1/ImpactWeft/blob/main/SUPPORT.md) · [Security](https://github.com/timatym1/ImpactWeft/blob/main/SECURITY.md) · [Issues](https://github.com/timatym1/ImpactWeft/issues)
+[PyPI](https://pypi.org/project/impactweft/) · [Contributing](https://github.com/timatym1/ImpactWeft/blob/main/CONTRIBUTING.md) · [Support](https://github.com/timatym1/ImpactWeft/blob/main/SUPPORT.md) · [Security](https://github.com/timatym1/ImpactWeft/blob/main/SECURITY.md) · [Issues](https://github.com/timatym1/ImpactWeft/issues)
 
 ---
 
