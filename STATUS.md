@@ -69,7 +69,7 @@ Local-first dependency impact analysis that explains supported change paths with
 
 - PR #19 Python 3.10/3.11/3.12 matrix, unit/CLI tests, package build, wheel install, demo fixture, PyPI clean-install check, Flask impact assertions, and SVG validation passed: https://github.com/timatym1/ImpactWeft/actions/runs/49315079703
 - PR #20 release-candidate matrix and impact workflow passed: https://github.com/timatym1/ImpactWeft/actions/runs/49316630921 and https://github.com/timatym1/ImpactWeft/actions/runs/49316630937.
-- Main run for 0.6.1 commit: all Python 3.10/3.11/3.12 matrix jobs passed; demo refresh was still running at the last check: https://github.com/timatym1/ImpactWeft/actions/runs/49316751740.
+- Main run for 0.6.1 commit: Python 3.10/3.11/3.12 tests, source/wheel build, wheel install, CLI smoke test, demo fixture, and Flask impact assertions passed. The PyPI check explicitly reported 0.6.1 was not published; the demo refresh job was cancelled during recording: https://github.com/timatym1/ImpactWeft/actions/runs/49316751740.
 - PR #19 isolated impact analysis and artifact-based comment workflow passed: https://github.com/timatym1/ImpactWeft/actions/runs/49315079634
 - Merged-main CI run #179: https://github.com/timatym1/ImpactWeft/actions/runs/49315214330
 - Merged-main run #179 completed successfully, including all Python matrix jobs and the real Flask demo refresh: https://github.com/timatym1/ImpactWeft/actions/runs/49315214330.
@@ -81,10 +81,10 @@ Local-first dependency impact analysis that explains supported change paths with
 - Version metadata and runtime version `0.6.1` are merged into `main` through PR #20.
 - GitHub Release `v0.6.0`: https://github.com/timatym1/ImpactWeft/releases/tag/v0.6.0
 - PyPI `0.6.0` was published successfully through Trusted Publishing in workflow run 49306140401.
-- Package page: https://pypi.org/project/impactweft/0.6.0/
-- GitHub release/tag `v0.6.1` is expected after the successful main test workflow completes; verify before publishing.
-- PyPI `0.6.1` has not been published yet. Publishing is a separate manual workflow dispatch and requires approval of the protected `pypi` environment.
-- The CI check for unpublished versions was fixed and verified on the PR branch; it now exits before attempting a nonexistent PyPI install.
+- GitHub tag `v0.6.1` exists and points to package metadata version `0.6.1`.
+- The `publish-pypi.yml` workflow is manual (`workflow_dispatch`), validates that the tag matches `pyproject.toml`, builds and checks distributions, publishes through PyPI Trusted Publishing, then performs a clean install check.
+- The connected GitHub actions available in this session do not include workflow dispatch. Therefore the PyPI publish job was not started from this session.
+- Workflow run 49316751740 queried the PyPI JSON API and explicitly reported `ImpactWeft 0.6.1 is not published yet`; the clean PyPI install was skipped. This is the latest direct publication check available in this session.
 - No PyPI API token is stored in the repository.
 
 ## Public-readiness checklist
@@ -94,7 +94,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Separate untrusted PR analysis from the write-enabled PR comment job.
 - [x] Add a public support guide and correct the pull-request checklist.
 - [x] Correct the PyPI release instructions to match the actual release automation.
-- [x] Remove internal competitor research, name research, product audit, and maintainer planning documents from the current file tree.
+- [x] Remove internal competitor, naming, product-audit, and maintainer-planning documents from the current file tree.
 - [ ] Review the full Git history for credentials, private data, and accidentally committed artifacts. Deleting files from the current tree does not erase their earlier commits.
 - [ ] Decide how to handle personal email metadata found in the inspected commit history before making the repository public. No history rewrite was performed.
 - [ ] Change repository visibility to Public in GitHub Settings. The connected GitHub integration used in this session does not expose the visibility mutation.
@@ -110,3 +110,21 @@ Local-first dependency impact analysis that explains supported change paths with
 - Release candidate 0.6.1 from PR #20 is on `main`.
 - Repository visibility is still Private.
 - The full Git-history secret/privacy audit has not been completed; public launch is not yet cleared.
+
+## 0.6.1 static audit (2026-12-14)
+
+- [x] Reviewed `README.md`, `pyproject.toml`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `STATUS.md`, and the test, release, and PyPI publishing workflows.
+- [x] Reviewed CLI, scanner, Python/JS import extraction, JS/TS resolver, path handling, Git change discovery, impact traversal, risk scoring, and Markdown/JSON/HTML report code.
+- [x] Reviewed available CLI, scanner, import, path, Git, HTML, risk, and graph regression test files.
+- [x] Inspected the Python 3.12 job logs for run 49316751740 and confirmed the 0.6.1 PyPI check reported the version was not published.
+- [x] Opened Issue #21: https://github.com/timatym1/ImpactWeft/issues/21 (monorepo package dependency declarations are incorrectly merged across package boundaries).
+- [x] Opened Issue #22: https://github.com/timatym1/ImpactWeft/issues/22 (`max_files` does not bound traversal or prune ignored directories).
+- [x] Opened Issue #24: https://github.com/timatym1/ImpactWeft/issues/24 (common JavaScript/JSX test suffixes are misclassified as production dependents).
+- [ ] Run the full test suite and build from a fresh checkout in an execution environment. This session had GitHub file/issue access but no repository checkout or test runner.
+- [ ] Verify the live PyPI release and install `impactweft==0.6.1`.
+- [ ] Start the manual `publish-pypi.yml` workflow with tag `v0.6.1` and approve the protected `pypi` environment if required.
+- [ ] Recheck the full Git history for secrets and personal metadata before any public-visibility change.
+
+## Audit scope and caveat
+
+This was a static source/configuration review of the files listed above, not a complete dynamic security audit. The two opened issues are supported by direct code paths, but neither has been fixed or regression-tested in this audit.
