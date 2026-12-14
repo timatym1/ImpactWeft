@@ -25,6 +25,7 @@ A local-first dependency impact engine that explains supported change paths with
 - [x] Disable persisted checkout credentials in CI.
 - [x] Add CI concurrency cancellation and a job timeout.
 - [x] Keep Python 3.10, 3.11, and 3.12 test matrix with CLI smoke checks.
+- [x] Build source and wheel distributions in CI, then install the wheel and smoke-test both CLI commands.
 - [x] Add weekly Dependabot checks for Python and GitHub Actions dependencies.
 - [x] Add Homepage, Repository, Issues, and Changelog metadata to pyproject.toml.
 - [x] Confirm the latest hardening commit passes all three CI matrix jobs (run 49267016782).
