@@ -91,13 +91,20 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Explain unresolved relative paths, configured aliases, and unclassified bare specifiers in reports.
 - [x] Add regression tests for nested Worker projects and the three import classes.
 - [x] Remove stale README text claiming the published UX features are unavailable on PyPI.
-- [ ] Run the full Python test suite and compile checks in CI.
-- [ ] Review the generated OC-Projects report against the user's actual project files.
+- [x] Run the full Python test suite and compile checks in CI for Python 3.10, 3.11, and 3.12.
+- [ ] Review the generated OC-Projects report against the user's actual project files; the project itself was not available in this repository session.
 - [ ] Confirm whether additional alias rules are needed for the user's Worker project.
+
+## Diagnostics PR verification
+
+- PR #19: https://github.com/timatym1/ImpactWeft/pull/19
+- Python test matrix, unit/CLI tests, compile checks, package build, wheel install, demo fixture, and Flask impact assertions passed: https://github.com/timatym1/ImpactWeft/actions/runs/49313308085
+- PR impact workflow passed: https://github.com/timatym1/ImpactWeft/actions/runs/49313308089
+- The demo-refresh job was skipped because this was a pull-request event.
 
 ## Next steps
 
-1. Review and merge the diagnostics PR only after its CI matrix passes.
+1. Review and merge diagnostics PR #19.
 2. Validate the updated report against a representative nested TypeScript/Cloudflare Worker project.
 3. Verify Codex and Claude Code Skill discovery in their actual host applications.
 4. Add broader JS/TS fixture coverage before expanding supported syntax claims.
