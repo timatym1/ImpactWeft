@@ -13,17 +13,20 @@ A local-first dependency impact engine that explains supported change paths with
 - [x] Resolve relative imports, tsconfig/jsconfig `paths`, `baseUrl`, common extensions, and `index.*` barrels.
 - [x] Add regression tests for comments, aliases, barrel files, and `.mts` targets.
 - [x] Add a manual PyPI Trusted Publisher workflow using OIDC.
+- [x] Harden publishing: validate tag/version match, build wheel and sdist, run `twine check`, use a protected `pypi` environment.
+- [x] Document the exact PyPI owner setup in `docs/PYPI_PUBLISHING.md`.
 - [x] Add a labelled illustrative README demo graphic.
 - [x] Pass CI on Python 3.10, 3.11, and 3.12, including tests, compile check, wheel/sdist build, wheel namespace assertion, wheel install, and CLI smoke test.
 - [x] Merge PR #2 into main: https://github.com/timatym1/ImpactWeft/pull/2
 - [x] Publish GitHub Release v0.5.0: https://github.com/timatym1/ImpactWeft/releases/tag/v0.5.0
-- [ ] Configure the `pypi` GitHub environment and Trusted Publisher on PyPI.
-- [ ] Verify `impactweft` name availability on PyPI and publish after owner approval.
+- [ ] PyPI account owner registers the pending publisher and configures the GitHub `pypi` environment with required reviewers.
+- [ ] Verify the package name is available, run the trusted upload, then verify clean installs via pipx/uvx.
 
 ## Release verification
 
 - Main CI: https://github.com/timatym1/ImpactWeft/actions/runs/49273587400
 - Release workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49273660404
+- Latest documentation CI before this publishing-preparation commit: https://github.com/timatym1/ImpactWeft/actions/runs/49273807360
 - Release commit: `64623e99f238b5cb781f7e43c35ca98f5cff859d`
 
 ## Current architecture
@@ -44,7 +47,6 @@ A local-first dependency impact engine that explains supported change paths with
 - Python namespace packages and runtime path mutation are not resolved.
 - Static import evidence is not proof of runtime execution.
 - No vulnerability detection, secret scanning, call graph, test mapping, or calibrated risk scoring is implemented.
-- PyPI publishing still requires a registered project and owner-configured Trusted Publisher.
 - The demo SVG is illustrative, not a real captured terminal recording.
 
 ## Repository state
@@ -52,14 +54,15 @@ A local-first dependency impact engine that explains supported change paths with
 - Repository: https://github.com/timatym1/ImpactWeft
 - Default branch: main.
 - Repository remains private.
-- The former `repomind/` package path returns 404; the distribution and Python namespace are now both `impactweft`.
-- GitHub About Website still needs to be updated from v0.4.1 to v0.5.0.
-- No PyPI publication has been performed.
+- The former `repomind/` package path is removed; distribution and Python namespace are both `impactweft`.
+- GitHub About Website still needs to be updated to v0.5.0.
+- PyPI publication has not happened. No PyPI credentials or API token are stored in the repository.
 
 ## Next steps
 
-1. Configure PyPI Trusted Publishing and verify package-name availability.
-2. Publish to PyPI, then validate `pipx install impactweft` and `uvx impactweft` from a clean environment.
-3. Replace the illustrative SVG with a genuine terminal recording after clean-install verification.
-4. Validate Skill discovery in real Codex and Claude Code installations.
-5. Enable branch protection or a ruleset for main and require the test matrix.
+1. Owner registers the pending PyPI publisher and configures protected GitHub environment `pypi`.
+2. Run the `publish-pypi` workflow with `v0.5.0` after verifying project-name availability.
+3. Verify package metadata and clean `pipx install impactweft` / `uvx impactweft` installs.
+4. Replace the illustrative SVG with a genuine terminal recording after clean-install verification.
+5. Validate Skill discovery in real Codex and Claude Code installations.
+6. Enable branch protection or a ruleset for main and require the test matrix.

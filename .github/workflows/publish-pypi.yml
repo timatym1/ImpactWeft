@@ -4,13 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing, CI-verified release tag (for example v0.5.0)"
+        description: "CI-verified release tag, for example v0.5.0"
         required: true
         type: string
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   publish:
@@ -19,20 +18,40 @@ jobs:
     environment:
       name: pypi
       url: https://pypi.org/p/impactweft
+    permissions:
+      id-token: write
     steps:
       - name: Check out the tagged release
         uses: actions/checkout@v4
         with:
           ref: ${{ inputs.tag }}
           persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build distributions
+
+      - name: Verify tag matches package version
         run: |
-          python -m pip install --upgrade build
+          python - "${{ inputs.tag }}" <<'PY'
+          import sys
+          import tomllib
+          from pathlib import Path
+
+          tag = sys.argv[1]
+          version = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+          expected = f"v{version}"
+          if tag != expected:
+              raise SystemExit(f"Refusing to publish: tag {tag!r} does not match package version {expected!r}")
+          PY
+
+      - name: Build and validate distributions
+        run: |
+          python -m pip install --upgrade build twine
           python -m build
+          python -m twine check dist/*
+
       - name: Publish with PyPI Trusted Publishing
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
