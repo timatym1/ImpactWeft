@@ -22,4 +22,5 @@ jobs:
       - name: Install package and smoke-test CLI
         run: |
           python -m pip install --no-deps .
+          impactweft --version
           repomind --version
