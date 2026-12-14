@@ -137,6 +137,22 @@ impactweft --view
 impactweft --git-diff --format github-pr
 ```
 
+## Visual tour
+
+The diagrams below explain the workflow and the evidence model. They are original, illustrative project graphics rather than screenshots of a particular repository scan.
+
+<p align="center">
+  <img src="assets/overview.svg" alt="ImpactWeft workflow: discover changed files, extract imports, resolve dependencies, and report impact" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/impact-path.svg" alt="Illustration of direct and transitive dependency paths with source-line evidence" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/report-preview.svg" alt="Illustrative ImpactWeft terminal report with affected files and import evidence" width="100%">
+</p>
+
 ## What the scan does
 
 1. Inventories supported source files within configured scan limits.

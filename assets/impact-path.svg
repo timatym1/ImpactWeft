@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="t d">
+<title id="t">Direct and transitive dependency paths</title><desc id="d">An illustrative graph shows how one changed module can affect direct importers and files that depend on those importers.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#091525"/><stop offset="1" stop-color="#15354a"/></linearGradient><linearGradient id="line"><stop stop-color="#5eead4"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs>
+<rect width="1200" height="540" rx="24" fill="url(#bg)"/>
+<text x="64" y="76" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="700">Follow the dependency chain</text>
+<text x="64" y="112" fill="#a9bdce" font-family="Inter,Arial,sans-serif" font-size="18">Each edge can be traced to the importing file and source line.</text>
+<g stroke="url(#line)" stroke-width="3" fill="none"><path d="M260 264H420"/><path d="M600 180L760 132"/><path d="M600 264H760"/><path d="M600 348L760 396"/><path d="M940 132L1030 204"/><path d="M940 264H1030"/><path d="M940 396L1030 324"/></g>
+<g font-family="ui-monospace,Consolas,monospace">
+ <rect x="64" y="218" width="196" height="92" rx="14" fill="#0c3440" stroke="#5eead4" stroke-width="2"/><text x="84" y="247" fill="#99f6e4" font-size="12">CHANGED</text><text x="84" y="282" fill="#f8fafc" font-size="19" font-weight="700">core.py</text>
+ <rect x="420" y="218" width="180" height="92" rx="14" fill="#102b3c" stroke="#5d7890"/><text x="440" y="247" fill="#99f6e4" font-size="12">DEPTH 1</text><text x="440" y="282" fill="#f8fafc" font-size="19">api.py</text>
+ <rect x="760" y="88" width="180" height="88" rx="14" fill="#102b3c" stroke="#5d7890"/><text x="780" y="116" fill="#99f6e4" font-size="12">DEPTH 2</text><text x="780" y="148" fill="#f8fafc" font-size="18">cli.py</text>
+ <rect x="760" y="220" width="180" height="88" rx="14" fill="#102b3c" stroke="#5d7890"/><text x="780" y="248" fill="#99f6e4" font-size="12">DEPTH 2</text><text x="780" y="280" fill="#f8fafc" font-size="18">web.py</text>
+ <rect x="760" y="352" width="180" height="88" rx="14" fill="#102b3c" stroke="#5d7890"/><text x="780" y="380" fill="#99f6e4" font-size="12">DEPTH 2</text><text x="780" y="412" fill="#f8fafc" font-size="18">worker.py</text>
+ <rect x="1030" y="174" width="132" height="180" rx="14" fill="#123746" stroke="#5eead4"/><text x="1048" y="208" fill="#99f6e4" font-size="12">EVIDENCE</text><text x="1048" y="246" fill="#f8fafc" font-size="15">file.py:12</text><text x="1048" y="276" fill="#f8fafc" font-size="15">file.py:28</text><text x="1048" y="306" fill="#f8fafc" font-size="15">file.py:41</text>
+</g>
+<g fill="#5eead4"><path d="M410 255l10 9-10 9M750 123l10 9-10 9M750 255l10 9-10 9M750 387l10 9-10 9"/></g>
+<text x="64" y="490" fill="#7f9bb0" font-family="Inter,Arial,sans-serif" font-size="14">Illustrative graph only. Real output is generated from the scanned repository snapshot.</text>
+</svg>

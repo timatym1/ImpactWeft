@@ -112,6 +112,16 @@ Local-first dependency impact analysis that explains supported change paths with
 - Repository visibility is still Private.
 - The full Git-history secret/privacy audit has not been completed; public launch is not yet cleared.
 
+
+## README visual refresh
+
+- [x] Replaced `assets/banner.svg` with a refreshed ImpactWeft hero graphic.
+- [x] Added `assets/overview.svg`, `assets/impact-path.svg`, and `assets/report-preview.svg`.
+- [x] Added a README visual-tour section with descriptive alt text and explicit labels identifying the graphics as illustrative.
+- [x] Kept the repository name, package name, and project links unchanged.
+- [ ] Verify the published `impactweft==0.6.1` release directly against PyPI; the PyPI project/API endpoints were not readable through the available web lookup in this session.
+
+
 ## 0.6.1 static audit (2026-12-14)
 
 - [x] Reviewed `README.md`, `pyproject.toml`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `STATUS.md`, and the test, release, and PyPI publishing workflows.
