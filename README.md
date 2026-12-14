@@ -1,28 +1,19 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="ImpactWeft: see which files depend on the code you're changing" width="100%">
-</p>
+# ImpactWeft
 
-<p align="center">Local dependency impact analysis with source-line evidence.</p>
+![ImpactWeft banner](https://raw.githubusercontent.com/timatym1/ImpactWeft/main/assets/banner.svg)
 
-<p align="center">
-  <a href="https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml"><img src="https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://pypi.org/project/impactweft/"><img src="https://img.shields.io/pypi/v/impactweft" alt="PyPI version"></a>
-  <a href="https://github.com/timatym1/ImpactWeft/releases"><img src="https://img.shields.io/github/v/release/timatym1/ImpactWeft?display_name=tag" alt="Latest GitHub release"></a>
-  <a href="https://github.com/timatym1/ImpactWeft/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-</p>
+**Local dependency impact analysis with source-line evidence.**
 
-<p align="center">
-  <a href="https://pypi.org/project/impactweft/"><strong>PyPI</strong></a> ·
-  <a href="https://github.com/timatym1/ImpactWeft/releases"><strong>Releases</strong></a> ·
-  <a href="CONTRIBUTING.md"><strong>Contribute</strong></a> ·
-  <a href="SUPPORT.md"><strong>Support</strong></a> ·
-  <a href="SECURITY.md"><strong>Security</strong></a> ·
-  <a href="https://github.com/timatym1/ImpactWeft/issues"><strong>Issues</strong></a>
-</p>
+[![CI](https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml)
+[![PyPI version](https://img.shields.io/pypi/v/impactweft)](https://pypi.org/project/impactweft/)
+[![Latest GitHub release](https://img.shields.io/github/v/release/timatym1/ImpactWeft?display_name=tag)](https://github.com/timatym1/ImpactWeft/releases)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/timatym1/ImpactWeft/blob/main/LICENSE)
+
+[PyPI](https://pypi.org/project/impactweft/) · [Releases](https://github.com/timatym1/ImpactWeft/releases) · [Contributing](https://github.com/timatym1/ImpactWeft/blob/main/CONTRIBUTING.md) · [Support](https://github.com/timatym1/ImpactWeft/blob/main/SUPPORT.md) · [Security](https://github.com/timatym1/ImpactWeft/blob/main/SECURITY.md) · [Issues](https://github.com/timatym1/ImpactWeft/issues)
 
 ---
 
-## A one-file change can have a repository-wide blast radius.
+## Know what a code change can affect
 
 AI coding agents can edit quickly. The hard part is knowing what else depends on the file they touched.
 
@@ -40,19 +31,20 @@ Use it before accepting an AI-generated refactor, reviewing a pull request, or c
 - **Work across stacks:** Python AST imports plus token-based JavaScript/TypeScript import discovery.
 - **Fit agent workflows:** included Skill instructions for Codex and Claude Code.
 
-## Start in seconds
-
-Install the published package:
+## Install
 
 ```bash
 python -m pip install --upgrade impactweft
 ```
 
-From anywhere inside a Git checkout, inspect current changes with the short default command:
+## Quick start
+
+From anywhere inside a Git checkout, inspect current changes:
 
 ```bash
 impactweft
-# or: iw
+# or
+iw
 ```
 
 Pass changed files directly. Paths are resolved from the repository root; unique basenames and Windows-style separators are accepted:
@@ -68,11 +60,11 @@ The legacy `--changed` and explicit repository-directory forms remain supported.
 
 ## Real-world demo: Pallets Flask
 
-![ImpactWeft analyzing a real Flask source snapshot](assets/demo.gif)
+![ImpactWeft analyzing a real Flask source snapshot](https://raw.githubusercontent.com/timatym1/ImpactWeft/main/assets/demo.gif)
 
 The recording uses the PyPI-installed CLI against [Pallets Flask](https://github.com/pallets/flask), pinned to commit [`49943b5`](https://github.com/pallets/flask/commit/49943b5a94413a530761350f04e896f76e8d620e), and analyzes `flask/ctx.py`.
 
-The CI run captures the CLI output from the pinned source snapshot. Here is the real terminal excerpt, including both direct and transitive evidence:
+The captured scan found **4 direct** and **16 transitive** dependents (20 affected files total). This is output from the PyPI-installed CLI in CI, not a hand-written illustration. Flask is distributed under the BSD-3-Clause license; CI clones the upstream repository and does not modify or redistribute it.
 
 ```text
 Change impact
@@ -90,11 +82,9 @@ DEPTH  DEPENDENT FILE              IMPORT EVIDENCE
 ... and 14 more affected file(s)
 ```
 
-The captured scan found **4 direct** and **16 transitive** dependents (20 affected files total). The excerpt shows two of the transitive paths; the complete terminal report lists all 20. This is output from the PyPI-installed CLI in CI, not a hand-written illustration. Flask is distributed under the BSD-3-Clause license; CI clones the upstream repository and does not modify or redistribute it.
-
 ## JavaScript / TypeScript example
 
-The JS/TS resolver is exercised with a TypeScript path alias and an `index.ts` barrel. This small fixture is covered by the CLI integration tests:
+The JS/TS resolver is exercised with a TypeScript path alias and an `index.ts` barrel. This fixture is covered by the CLI integration tests:
 
 ```text
 src/
@@ -119,6 +109,16 @@ DEPTH  DEPENDENT FILE             IMPORT EVIDENCE
 
 This demonstrates the supported alias-and-barrel path, not full TypeScript compiler compatibility. The resolver remains intentionally conservative.
 
+## Visual tour
+
+These original project graphics explain the workflow and evidence model. They are illustrative diagrams, not screenshots of a particular repository scan.
+
+![ImpactWeft workflow: discover changed files, extract imports, resolve dependencies, and report impact](https://raw.githubusercontent.com/timatym1/ImpactWeft/main/assets/overview.svg)
+
+![Illustration of direct and transitive dependency paths with source-line evidence](https://raw.githubusercontent.com/timatym1/ImpactWeft/main/assets/impact-path.svg)
+
+![Illustrative ImpactWeft terminal report with affected files and import evidence](https://raw.githubusercontent.com/timatym1/ImpactWeft/main/assets/report-preview.svg)
+
 ## CLI experience
 
 - Automatically detects the nearest Git or project root when file paths are supplied.
@@ -136,22 +136,6 @@ impactweft --html impact.html
 impactweft --view
 impactweft --git-diff --format github-pr
 ```
-
-## Visual tour
-
-The diagrams below explain the workflow and the evidence model. They are original, illustrative project graphics rather than screenshots of a particular repository scan.
-
-<p align="center">
-  <img src="assets/overview.svg" alt="ImpactWeft workflow: discover changed files, extract imports, resolve dependencies, and report impact" width="100%">
-</p>
-
-<p align="center">
-  <img src="assets/impact-path.svg" alt="Illustration of direct and transitive dependency paths with source-line evidence" width="100%">
-</p>
-
-<p align="center">
-  <img src="assets/report-preview.svg" alt="Illustrative ImpactWeft terminal report with affected files and import evidence" width="100%">
-</p>
 
 ## What the scan does
 
@@ -217,7 +201,7 @@ ImpactWeft analyzes resolved static-import relationships in the scanned snapshot
 - **Codex:** `.agents/skills/impactweft/`
 - **Claude Code:** `.claude/skills/impactweft/`
 
-The root `SKILL.md` is the canonical workflow.
+The root [`SKILL.md`](https://github.com/timatym1/ImpactWeft/blob/main/SKILL.md) is the canonical workflow.
 
 ## Development
 
@@ -234,10 +218,11 @@ CI tests Python 3.10, 3.11, and 3.12, builds source and wheel distributions, che
 
 - [Install from PyPI](https://pypi.org/project/impactweft/)
 - [Latest GitHub releases](https://github.com/timatym1/ImpactWeft/releases)
-- [Changelog](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
+- [Changelog](https://github.com/timatym1/ImpactWeft/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/timatym1/ImpactWeft/blob/main/CONTRIBUTING.md)
+- [Security policy](https://github.com/timatym1/ImpactWeft/blob/main/SECURITY.md)
+- [Issue tracker](https://github.com/timatym1/ImpactWeft/issues)
 
 ## License
 
-ImpactWeft is released under the [MIT License](LICENSE).
+ImpactWeft is released under the [MIT License](https://github.com/timatym1/ImpactWeft/blob/main/LICENSE).
