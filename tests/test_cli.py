@@ -85,13 +85,13 @@ class CliTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (project / "src/components/button.tsx").write_text(
-                "export const Button = 1;\\n", encoding="utf-8"
+                "export const Button = 1;\n", encoding="utf-8"
             )
             (project / "src/components/index.ts").write_text(
-                "export { Button } from './button';\\n", encoding="utf-8"
+                "export { Button } from './button';\n", encoding="utf-8"
             )
             (project / "src/pages/home.tsx").write_text(
-                "import { Button } from '@/components';\\n", encoding="utf-8"
+                "import { Button } from '@/components';\n", encoding="utf-8"
             )
             env = dict(os.environ)
             env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1])
