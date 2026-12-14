@@ -1,11 +1,16 @@
 """Heuristic blast-radius summary; this is not a security or defect detector."""
-from pathlib import Path\nimport shlex
+import shlex
+from pathlib import Path
 
 
 def is_test_file(path: str) -> bool:
     parts = {part.lower() for part in Path(path).parts}
     name = Path(path).name.lower()
-    return bool(parts & {"test", "tests", "__tests__", "spec", "specs"}) or name.startswith(("test_", "spec_")) or name.endswith(("_test.py", ".spec.ts", ".spec.tsx", ".test.ts", ".test.tsx"))
+    return (
+        bool(parts & {"test", "tests", "__tests__", "spec", "specs"})
+        or name.startswith(("test_", "spec_"))
+        or name.endswith(("_test.py", ".spec.ts", ".spec.tsx", ".test.ts", ".test.tsx"))
+    )
 
 
 def assess_impact(impact: dict) -> dict:
@@ -18,7 +23,10 @@ def assess_impact(impact: dict) -> dict:
     suggested = tests[:12]
     if not suggested:
         suggested = [path for path in impact.get("changed_files", []) if is_test_file(path)][:12]
-    command = "pytest " + " ".join(shlex.quote(path) for path in suggested) if suggested else "Run the test suite configured by your project"
+    command = (
+        "pytest " + " ".join(shlex.quote(path) for path in suggested)
+        if suggested else "Run the test suite configured by your project"
+    )
     return {
         "level": level,
         "production_files": production,
