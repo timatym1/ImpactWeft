@@ -4,6 +4,8 @@ ImpactWeft is published at [pypi.org/project/impactweft](https://pypi.org/projec
 
 ## Publish a new release
 
+The README and project metadata are packaged into each release. PyPI does not automatically mirror later GitHub README edits; publish a new version to refresh the PyPI description and its embedded images.
+
 1. Update `project.version` in `pyproject.toml`.
 2. Update `CHANGELOG.md` and run the local test/build checks.
 3. Create and push a matching version tag, for example `v0.6.0`.
