@@ -17,12 +17,14 @@ A local-first dependency impact engine that explains supported change paths with
 - [x] Add issue and pull-request templates.
 - [x] Replace generic SECURITY.md placeholder with project-specific guidance.
 - [x] Verify final rebrand commit on Python 3.10, 3.11, and 3.12 CI (run 49265755759).
-- [ ] Confirm automated GitHub Release v0.4.1 after successful CI.
+- [x] Publish GitHub Release v0.4.1 after successful CI: https://github.com/timatym1/ImpactWeft/releases/tag/v0.4.1
 
 ## Release history
 
-- v0.4.1: complete brand migration; release pending CI.
+- v0.4.1: complete brand migration; published after CI passed.
 - v0.4.0: interim metadata-only package rename, superseded by v0.4.1.
+- v0.4.1 release commit: `d3350e8ea776c7aac5d034e6a7c1f367302d00fe`.
+- v0.4.1 release workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49265978527
 - v0.3.0: https://github.com/timatym1/ImpactWeft/releases/tag/v0.3.0
 
 ## v0.3.0 verification history
