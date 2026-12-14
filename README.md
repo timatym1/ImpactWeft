@@ -32,6 +32,7 @@ Use it before accepting an AI-generated refactor, reviewing a pull request, or c
 
 - **See downstream impact:** identify files that directly or transitively import changed files.
 - **Inspect the evidence:** follow resolved import paths with source file names and line numbers.
+- **Understand unresolved imports:** distinguish local paths, declared npm dependencies, Node.js built-ins, and imports that still need investigation.
 - **Stay local:** no API keys, model calls, source uploads, or third-party runtime dependencies.
 - **Review Git changes:** discover staged, unstaged, deleted, and untracked paths with `--git-diff`.
 - **Work across stacks:** Python AST imports plus token-based JavaScript/TypeScript import discovery.
@@ -39,10 +40,10 @@ Use it before accepting an AI-generated refactor, reviewing a pull request, or c
 
 ## Start in seconds
 
-Install:
+Install the published package:
 
 ```bash
-python -m pip install impactweft
+python -m pip install --upgrade impactweft
 ```
 
 From anywhere inside a Git checkout, inspect current changes with the short default command:
@@ -59,7 +60,7 @@ impactweft cli.py
 impactweft src/store.py src/api/client.ts
 ```
 
-The legacy `--changed` and explicit repository-directory forms remain supported. The UX 2.0 features on this branch are not on PyPI yet; to try this checkout, run `python -m pip install .`.
+The legacy `--changed` and explicit repository-directory forms remain supported.
 
 **No output directory is required.** ImpactWeft prints a concise impact summary in the terminal by default. Add `--output ./impactweft-output` when you also want Markdown and JSON reports written to disk.
 
@@ -139,8 +140,9 @@ impactweft --git-diff --format github-pr
 1. Inventories supported source files within configured scan limits.
 2. Extracts Python imports using the Python AST and JavaScript/TypeScript imports using a lightweight token scanner.
 3. Resolves supported local paths, including common extensions, barrel files, and configured `tsconfig`/`jsconfig` aliases.
-4. Builds a reverse dependency graph and traces direct and transitive dependents of changed files.
-5. Prints a terminal summary or writes Markdown and JSON evidence reports.
+4. Classifies declared npm dependencies and Node.js built-ins separately from local dependency edges; unresolved bare imports include a diagnostic reason.
+5. Builds a reverse dependency graph and traces direct and transitive dependents of changed files.
+6. Prints a terminal summary or writes Markdown and JSON evidence reports.
 
 ## Useful commands
 
@@ -183,13 +185,14 @@ Use `impactweft --help` for all options. Git is required only for `--git-diff`; 
 | Area | Supported behavior |
 |---|---|
 | Python | AST import extraction and conservative local module/package resolution |
-| JavaScript / TypeScript | Literal imports, re-exports, dynamic imports, literal `require()`, relative paths, common extensions, `index.*` barrels, and configured `paths`/`baseUrl` aliases |
+| JavaScript / TypeScript | Literal imports, re-exports, dynamic imports, literal `require()`, relative paths, common extensions, `index.*` barrels, configured `paths`/`baseUrl` aliases, declared npm dependency and Node.js built-in classification |
+| Stack detection | Root and nested `package.json`, lockfiles, TypeScript config files, common framework dependencies, and Wrangler config markers |
 | Change discovery | Staged, unstaged, deleted, and untracked Git paths; optional base-ref comparison |
 | Impact | Direct and transitive reverse-dependency traversal with source-line evidence |
 | Reports | Colored terminal tree, Markdown, JSON, Graphviz DOT, and standalone SVG/HTML |
 | Agent workflows | Codex and Claude Code Skill instructions |
 
-ImpactWeft analyzes resolved static-import relationships in the scanned snapshot. It is not a runtime call graph: computed imports, full TypeScript compiler semantics, inherited tsconfig chains, project references, package export maps, bundler-specific resolution, Python namespace packages, and runtime path mutation are not currently covered. A listed dependent is a review candidate, not proof that a runtime defect exists.
+ImpactWeft analyzes resolved static-import relationships in the scanned snapshot. It is not a runtime call graph: computed imports, full TypeScript compiler semantics, inherited tsconfig chains, project references, package export maps, bundler-specific resolution, Python namespace packages, and runtime path mutation are not currently covered. Declared package dependencies are identified from scanned manifests; package installation and runtime availability are not verified. A listed dependent is a review candidate, not proof that a runtime defect exists.
 
 ## Agent Skills
 
