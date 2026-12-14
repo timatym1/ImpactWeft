@@ -75,7 +75,13 @@ Local-first dependency impact analysis that explains supported change paths with
 - HTML graph layout is a lightweight dependency view, not a force-directed graph; large repositories may require future layout optimization.
 - GitHub integration writes Actions summaries and annotations; it does not post a PR conversation comment.
 
-## CI debugging notes\n\n- First PR run exposed a literal newline escape in `risk.py`; fixed.\n- Second PR run exposed two test-fixture strings containing literal `\\n` text and an output assertion expecting the historical ` -> ` evidence separator; corrected both.\n- The PR-impact workflow completed its analysis and posted/updated the bot comment successfully on the second run.\n\n## Release and verification notes
+## CI debugging notes
+
+- First PR run exposed a literal newline escape in `risk.py`; fixed.
+- Second PR run exposed test fixtures with escaped newline text and a terminal evidence-chain compatibility assertion; corrected both.
+- The PR-impact workflow completed analysis and posted/updated the bot comment successfully on the second run.
+
+## Release and verification notes
 
 - README/visual refresh merged: https://github.com/timatym1/ImpactWeft/pull/6
 - Real Flask demo merged: https://github.com/timatym1/ImpactWeft/pull/9
