@@ -18,7 +18,7 @@ from impactweft.imports import build_dependency_edges
 from impactweft.scanner import scan_repository
 
 
-def benchmark(file_count: int) -> dict:
+def benchmark(file_count: int, fan_in: int = 1) -> dict:
     with tempfile.TemporaryDirectory(prefix="impactweft-bench-") as temporary:
         root = Path(temporary) / "repo"
         root.mkdir()
