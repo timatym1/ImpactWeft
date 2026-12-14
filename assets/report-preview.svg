@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="t d">
+<title id="t">ImpactWeft report formats</title><desc id="d">A stylized terminal report preview with changed file, affected file count, dependency depth and import line evidence.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#081321"/><stop offset="1" stop-color="#142d42"/></linearGradient></defs>
+<rect width="1200" height="540" rx="24" fill="url(#bg)"/>
+<text x="64" y="76" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="700">Evidence you can review</text>
+<text x="64" y="112" fill="#a9bdce" font-family="Inter,Arial,sans-serif" font-size="18">Readable terminal output, Markdown, JSON and standalone HTML/SVG.</text>
+<rect x="64" y="154" width="1072" height="316" rx="18" fill="#07101c" stroke="#38546a" stroke-width="2"/>
+<path d="M64 204H1136" stroke="#294258"/><circle cx="94" cy="180" r="7" fill="#fb7185"/><circle cx="120" cy="180" r="7" fill="#fbbf24"/><circle cx="146" cy="180" r="7" fill="#34d399"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="19">
+ <text x="100" y="246" fill="#99f6e4" font-weight="700">Change impact</text><text x="100" y="282" fill="#e2e8f0">Changed: src/core.py</text><text x="100" y="316" fill="#e2e8f0">Affected files: 8</text>
+ <text x="100" y="366" fill="#7dd3fc">DEPTH   DEPENDENT FILE          IMPORT EVIDENCE</text>
+ <text x="100" y="400" fill="#e2e8f0">1       src/api.py              src/api.py:12</text>
+ <text x="100" y="432" fill="#e2e8f0">2       src/web.py              src/api.py:12 → src/web.py:8</text>
+</g>
+<text x="64" y="510" fill="#7f9bb0" font-family="Inter,Arial,sans-serif" font-size="14">Stylized preview, not a captured terminal screenshot. Output fields reflect the documented report format.</text>
+</svg>
