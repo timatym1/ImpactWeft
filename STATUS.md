@@ -151,3 +151,11 @@ This was a static source/configuration review of the files listed above, not a c
 - [ ] Confirm the rendered result on the live PyPI description after the README change is included in a new release.
 
 The PyPI project description is generated from the README embedded in the published distribution. Updating the GitHub README alone does not retroactively change the description of an already-uploaded release; a new package release is required for the new long description to appear on PyPI.
+
+
+## README badge cleanup
+
+- [x] Removed the clickable GitHub Actions `tests.yml` badge/link from the README header.
+- [x] Replaced the GitHub Release badge with a GitHub Stars badge.
+- [x] Added a Python-version compatibility badge sourced from PyPI metadata.
+- [x] Kept the canonical PyPI project URL unchanged; the live PyPI description still requires a new package release to pick up README changes.
