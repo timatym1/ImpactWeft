@@ -44,7 +44,8 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Add a pull-request workflow and focused tests for paths, risk, HTML, and CLI behavior.
 - [x] Add an idempotent bot PR comment for same-repository pull requests; fork PRs remain read-only.
 - [x] Full Python 3.10/3.11/3.12 CI matrix passed after fixing the `risk.py` import syntax, correcting fixture newlines, and preserving the legacy evidence-chain separator.
-- [x] GitHub Actions PR impact job passed: generated HTML/JSON/Markdown artifacts, Actions summary/annotations, and bot PR comment all completed successfully.\n- [ ] Inspect the generated HTML in a real browser at different viewport sizes.
+- [x] GitHub Actions PR impact job passed: generated HTML/JSON/Markdown artifacts, Actions summary/annotations, and bot PR comment all completed successfully.
+- [ ] Inspect the generated HTML in a real browser at different viewport sizes.
 - [ ] Merge only after CI passes; publish 0.6.0 separately after release checks.
 
 ## Current architecture
@@ -79,7 +80,9 @@ Local-first dependency impact analysis that explains supported change paths with
 
 - First PR run exposed a literal newline escape in `risk.py`; fixed.
 - Second PR run exposed test fixtures with escaped newline text and a terminal evidence-chain compatibility assertion; corrected both.
-- The PR-impact workflow completed analysis and posted/updated the bot comment successfully on the second run.\n- Final verification run `49302573547` passed all matrix jobs (Python 3.10, 3.11, 3.12), package builds, wheel installs, CLI smoke tests, clean PyPI install, Flask impact assertions, and SVG validation.\n- PR impact run `49302573556` passed analysis, comment update, and artifact upload.
+- The PR-impact workflow completed analysis and posted/updated the bot comment successfully on the second run.
+- Final verification run `49302573547` passed all matrix jobs (Python 3.10, 3.11, 3.12), package builds, wheel installs, CLI smoke tests, clean PyPI install, Flask impact assertions, and SVG validation.
+- PR impact run `49302573556` passed analysis, comment update, and artifact upload.
 
 ## Release and verification notes
 
