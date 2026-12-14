@@ -44,7 +44,7 @@ def render_summary(report: dict, max_rows: int = 40, color: bool = False) -> str
             shown = group[:max_rows]
             for index, proof in enumerate(shown):
                 prefix = "└── " if index == len(shown) - 1 else "├── "
-                evidence = " → ".join(_location(edge) for edge in proof["chain"])
+                evidence = " -> ".join(_location(edge) for edge in proof["chain"])
                 lines.append(prefix + proof["file"] + "  ← " + evidence)
             if len(group) > len(shown):
                 lines.append(f"… and {len(group) - len(shown)} more")
