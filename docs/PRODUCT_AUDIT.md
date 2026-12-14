@@ -13,52 +13,41 @@
 | Description | Configured | Describes static dependency analysis and change-impact mapping for Python, JavaScript, and TypeScript. |
 | Topics | Configured | Covers change-impact, dependency-graph, static-analysis, code intelligence, Python, JavaScript, TypeScript, CLI, Git, and Graphviz. |
 | License | MIT | Present. |
-| CI | Python 3.10, 3.11, 3.12 | Unit tests, package installation, and both CLI smoke checks run in the matrix. |
-| Release | v0.5.0 (unreleased) | Complete ImpactWeft brand migration published after CI passed. |
-| Package registry | Not published | PyPI publication remains a separate, deliberate release task. |
+| CI | Python 3.10, 3.11, 3.12 | PR #2 passed unit tests, wheel/sdist build, wheel installation, and CLI smoke checks on all three versions. |
+| Latest published release | v0.4.1 | v0.5.0 is proposed in PR #2 and is not yet released. |
+| Package registry | Not published | PyPI publication remains a deliberate owner-approved action. |
 | Dependency updates | Dependabot configured | Weekly checks cover pip and GitHub Actions. |
 
 ## Code and architecture review
 
-The code is split by responsibility: scanner, import resolution, impact traversal, Git integration, graph export, report serialization, and CLI orchestration. Runtime code uses the Python standard library.
+The package is separated by responsibility: scanner, language-specific import discovery, impact traversal, Git integration, graph export, report serialization, and CLI orchestration. Runtime code uses the Python standard library.
 
-The key product differentiator is evidence provenance. Resolved dependency edges carry source file, import expression, line, target, and resolver identity. Impact reports expose the chain behind each affected file.
+Resolved dependency edges retain source file, import expression, line, target, and resolver identity. Impact reports expose the evidence chain behind each affected file.
 
-## Repository hardening changes
+## v0.5.0 changes proposed in PR #2
 
-- The test workflow now requests only `contents: read`.
-- Checkout does not persist credentials into later build steps.
-- CI runs have a bounded timeout and cancel superseded runs for the same branch or pull request.
-- Python test coverage remains on 3.10, 3.11, and 3.12.
-- Dependabot checks Python and GitHub Actions dependencies weekly.
-- Package metadata exposes Homepage, Repository, Issues, and Changelog links.
+- Rename the Python package namespace to `impactweft` and remove the old `repomind/` tree and CLI alias.
+- Replace JS/TS regex extraction with a lightweight token scanner.
+- Resolve relative imports, tsconfig/jsconfig `paths`, `baseUrl`, extension variants, and `index.*` barrels.
+- Add regression tests for comments, static imports, re-exports, dynamic imports, aliases, and barrels.
+- Add a manual PyPI Trusted Publishing workflow using OIDC.
+- Add an explicitly illustrative README demo SVG.
 
 ## Risks and limitations
 
+- The JS/TS scanner is not a complete ECMAScript/TypeScript parser.
+- Computed imports, template-literal imports, inherited tsconfig chains, project references, package exports maps, and bundler-specific resolution may be missed.
 - Python namespace packages and runtime path mutation are not resolved.
-- JavaScript/TypeScript import extraction is token-based.
-- Dynamic imports, aliases, TS path mappings, and framework-specific resolution may be missed.
-- Git changes to deleted files can be identified, but dependencies into deleted modules cannot be fully reconstructed.
+- Static impact paths do not prove runtime execution.
 - No vulnerability detection, secret scanning, call graph, test mapping, or calibrated risk score is implemented.
-- Actual Skill discovery has not been validated in Codex or Claude Code.
+- Actual Codex and Claude Code Skill discovery has not been validated.
 - Branch protection and the GitHub About Website field still need owner-side configuration.
-- PyPI package-name availability and clean installation from a built distribution have not been verified.
-
-## Recommended next actions
-
-1. [x] CI run triggered by the hardening changes passed all three matrix jobs: https://github.com/timatym1/ImpactWeft/actions/runs/49267016782.
-2. Enable branch protection or a ruleset for main and require the test workflow.
-3. Update the GitHub About Website field to the v0.5.0 (unreleased) release:
-   https://github.com/timatym1/ImpactWeft/releases/tag/v0.5.0 (unreleased)
-4. Validate Codex and Claude Code Skill discovery in their actual host applications.
-5. Build and inspect wheel/sdist artifacts, test a clean installation, and check PyPI name availability before publishing.
-6. Add test-to-source mapping only after building a measurable evaluation set.
+- PyPI project-name availability and Trusted Publisher setup remain unverified.
 
 ## Verification evidence
 
-- Complete rebrand CI matrix: https://github.com/timatym1/ImpactWeft/actions/runs/49266059015
-- Latest documentation CI before hardening: https://github.com/timatym1/ImpactWeft/actions/runs/49266414499
-- Repository hardening CI: https://github.com/timatym1/ImpactWeft/actions/runs/49267016782
-- v0.5.0 (unreleased) release: https://github.com/timatym1/ImpactWeft/releases/tag/v0.5.0 (unreleased)
+- PR: https://github.com/timatym1/ImpactWeft/pull/2
+- PR CI, Python 3.10/3.11/3.12, package build and install: https://github.com/timatym1/ImpactWeft/actions/runs/49273188543
+- Previous hardening CI: https://github.com/timatym1/ImpactWeft/actions/runs/49267016782
+- Latest published release: https://github.com/timatym1/ImpactWeft/releases/tag/v0.4.1
 
-The latest hardening commit passed the Python 3.10, 3.11, and 3.12 matrix, including unit tests, package installation, and both CLI smoke checks (run 49267016782).
