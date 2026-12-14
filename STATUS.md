@@ -53,7 +53,7 @@ A local-first dependency impact engine that explains supported change paths with
 
 ## Public-readiness audit (2026-12-14)
 
-- [x] Confirm GitHub repository visibility is public via the repository API.
+- [x] Check repository visibility via the GitHub API; current state is private.
 - [x] Replace the dynamic GitHub license badge with a stable MIT badge.
 - [x] Put the working source installation ahead of the PyPI section in README.
 - [x] Add a reproducible synthetic Python import-chain benchmark and support benchmarking an existing repository checkout.
@@ -73,7 +73,7 @@ A local-first dependency impact engine that explains supported change paths with
 
 - Repository: https://github.com/timatym1/ImpactWeft
 - Default branch: main.
-- Repository visibility is public (confirmed from GitHub repository metadata).
+- Repository visibility is currently private (confirmed from GitHub repository metadata at 2026-12-14T12:10Z). Public launch is blocked until the owner explicitly changes visibility.
 - The former `repomind/` package path is removed; distribution and Python namespace are both `impactweft`.
 - GitHub About Website still needs to be updated to v0.5.0.
 - The owner reports that the PyPI pending publisher has been registered; the first upload is not yet confirmed. The public PyPI project page could not be verified during this audit. No PyPI credentials or API token are stored in the repository.
