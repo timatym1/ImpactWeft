@@ -61,6 +61,15 @@ jobs:
           impactweft --version
       - name: Smoke-test reproducible demo fixture
         run: bash scripts/demo_session.sh
+      - name: Validate README SVG assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          for asset in (Path('assets/banner.svg'), Path('assets/architecture.svg')):
+              ElementTree.parse(asset)
+          PY
 
   demo:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

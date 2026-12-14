@@ -14,10 +14,9 @@ Thanks for helping improve ImpactWeft. The project prioritizes small, reviewable
 
 ```bash
 python -m unittest discover -s tests -v
-python -m compileall -q repomind
+python -m compileall -q impactweft
 python -m pip install --no-deps .
 impactweft --version
-repomind --version
 ```
 
 ## Design constraints

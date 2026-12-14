@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="620" viewBox="0 0 1440 620" role="img" aria-labelledby="title desc">
+<title id="title">How ImpactWeft traces dependency impact</title>
+<desc id="desc">A five-stage diagram from local repository scan through import extraction, conservative resolution, evidence graph, and affected-file report.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1422"/><stop offset="1" stop-color="#142b42"/></linearGradient>
+ <linearGradient id="line"><stop stop-color="#5eead4"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1440" height="620" rx="28" fill="url(#bg)"/>
+<g opacity=".12" fill="#5eead4" filter="url(#soft)"><circle cx="700" cy="300" r="180"/></g>
+<text x="72" y="82" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="700">From changed file to explainable impact</text>
+<text x="74" y="120" fill="#9fb2c6" font-family="Inter,Arial,sans-serif" font-size="18">A conservative pipeline. Every resolved edge keeps its source evidence.</text>
+<g stroke="url(#line)" stroke-width="4" fill="none" stroke-linecap="round"><path d="M290 300H330M560 300H600M830 300H870M1100 300H1140"/></g>
+<g fill="#5eead4"><path d="M320 291l12 9-12 9zM590 291l12 9-12 9zM860 291l12 9-12 9zM1130 291l12 9-12 9z"/></g>
+<g>
+ <rect x="60" y="205" width="230" height="190" rx="18" fill="#12283c" stroke="#35536d" stroke-width="2"/>
+ <rect x="330" y="205" width="230" height="190" rx="18" fill="#12283c" stroke="#35536d" stroke-width="2"/>
+ <rect x="600" y="205" width="230" height="190" rx="18" fill="#12283c" stroke="#35536d" stroke-width="2"/>
+ <rect x="870" y="205" width="230" height="190" rx="18" fill="#12283c" stroke="#35536d" stroke-width="2"/>
+ <rect x="1140" y="205" width="240" height="190" rx="18" fill="#12283c" stroke="#5eead4" stroke-width="2"/>
+</g>
+<g fill="#5eead4" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">
+ <text x="84" y="244">01 / INPUT</text><text x="354" y="244">02 / EXTRACT</text><text x="624" y="244">03 / RESOLVE</text><text x="894" y="244">04 / TRACE</text><text x="1164" y="244">05 / REVIEW</text>
+</g>
+<g fill="#f1f5f9" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="650">
+ <text x="84" y="290">Local repo</text><text x="354" y="290">Static imports</text><text x="624" y="290">Local paths</text><text x="894" y="290">Evidence graph</text><text x="1164" y="290">Affected files</text>
+</g>
+<g fill="#a9bbcc" font-family="Inter,Arial,sans-serif" font-size="16">
+ <text x="84" y="328">Changed files</text><text x="84" y="352">Git worktree</text>
+ <text x="354" y="328">Python AST</text><text x="354" y="352">JS / TS lexer</text>
+ <text x="624" y="328">Conservative</text><text x="624" y="352">resolution</text>
+ <text x="894" y="328">Reverse dependency</text><text x="894" y="352">chains</text>
+ <text x="1164" y="328">Markdown + JSON</text><text x="1164" y="352">Graphviz DOT</text>
+</g>
+<g fill="none" stroke="#52718d" stroke-width="2">
+ <path d="M100 450h124M370 450h150M640 450h150M910 450h150M1180 450h155"/>
+</g>
+<g fill="#8fa8bf" font-family="Inter,Arial,sans-serif" font-size="16">
+ <text x="72" y="495">No project code execution</text>
+ <text x="72" y="522">No source upload</text>
+ <text x="720" y="495">Every resolved edge records file, line, expression, target, and resolver.</text>
+ <text x="720" y="522">Static import evidence is not proof of runtime execution.</text>
+</g>
+<text x="72" y="580" fill="#5eead4" font-family="Inter,Arial,sans-serif" font-size="14" letter-spacing="2">IMPACTWEFT / EVIDENCE-FIRST CHANGE REVIEW</text>
+</svg>
