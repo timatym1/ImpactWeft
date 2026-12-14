@@ -180,7 +180,7 @@ def resolve_js_reference_details(
     root = root.resolve()
     if not reference:
         return None, "unresolved", "empty_specifier"
-    builtin = reference.removeprefix("node:")
+    builtin = reference.removeprefix("node:").split("/", 1)[0]
     if reference.startswith("node:") or builtin in NODE_BUILTINS:
         return None, "builtin", "node_builtin"
     if reference.startswith((".", "/")):
