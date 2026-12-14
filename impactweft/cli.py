@@ -1,5 +1,6 @@
 """Command-line interface."""
 import argparse
+import html
 import os
 import sys
 import webbrowser
@@ -60,7 +61,8 @@ def _github_summary(report: dict) -> None:
         "",
     ]
     for proof in impact.get("impact_evidence", []):
-        lines.append(f"- `{proof['file']}` (depth {proof['depth']})")
+        safe_path = html.escape(proof['file'].replace(chr(10), ' ').replace(chr(13), ' '))
+        lines.append(f"- `{safe_path}` (depth {proof['depth']})")
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as stream:
@@ -69,7 +71,8 @@ def _github_summary(report: dict) -> None:
         print("\n".join(lines))
     for proof in impact.get("impact_evidence", []):
         if proof["depth"] == 1:
-            print(f"::notice file={proof['file']}::Direct dependent of changed code")
+            safe_path = proof['file'].replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A').replace(':', '%3A').replace(',', '%2C')
+            print(f"::notice file={safe_path}::Direct dependent of changed code")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -102,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.format == "github-pr":
             _github_summary(report)
         else:
-            print(render_summary(report, color=sys.stdout.isatty()))
+            print(render_summary(report, color=sys.stdout.isatty() and 'NO_COLOR' not in os.environ))
         if args.output:
             print(f"Reports: {json_path} and {md_path}")
         if args.graph_dot:
