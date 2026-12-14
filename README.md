@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml"><img src="https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://img.shields.io/pypi/v/impactweft"><img src="https://img.shields.io/pypi/v/impactweft" alt="PyPI version"></a>
+  <a href="https://pypi.org/project/impactweft/"><img src="https://img.shields.io/pypi/v/impactweft" alt="PyPI version"></a>
   <a href="https://github.com/timatym1/ImpactWeft/releases"><img src="https://img.shields.io/github/v/release/timatym1/ImpactWeft?display_name=tag" alt="Latest GitHub release"></a>
   <a href="https://github.com/timatym1/ImpactWeft/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
 </p>
