@@ -200,6 +200,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. See [open
 ## Project links
 
 - [Latest releases](https://github.com/timatym1/ImpactWeft/releases)
+- [Changelog](CHANGELOG.md)
 - [Competitive analysis](docs/COMPETITIVE_ANALYSIS.md)
 - [Name research](docs/NAME_RESEARCH.md)
 - [Product audit](docs/PRODUCT_AUDIT.md)
