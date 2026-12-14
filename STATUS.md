@@ -30,7 +30,23 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] README removes the repeated title/slogan and uses an existing repository file in its changed-file example.
 - [x] PR #13 CI passed Python 3.10, 3.11, and 3.12, wheel build/install, clean PyPI install, Flask dependency assertions, and SVG validation: https://github.com/timatym1/ImpactWeft/actions/runs/49293874292
 
-## UX 2.0 implementation — feat/cli-ux-2\n\n- [x] Create an isolated feature branch; `main` remains untouched.\n- [x] Add nearest Git/project root detection and safe path normalization.\n- [x] Accept positional changed-file paths, unique basenames, and Windows separators; report ambiguous matches and close suggestions.\n- [x] Default an argument-free invocation to Git worktree changes.\n- [x] Register the `iw` console-script alias and bump development metadata to `0.6.0`.\n- [x] Add ANSI/Unicode depth tree output with plain-text fallback for non-TTY output.\n- [x] Add production/test dependent separation, documented heuristic risk tiers, and suggested pytest commands.\n- [x] Add standalone HTML/SVG output and `--view` browser opening.\n- [x] Add `--format github-pr` for GitHub Actions summaries and direct-dependent annotations.\n- [x] Add a pull-request workflow and focused tests for paths, risk, HTML, and CLI behavior.\n- [ ] Run the full Python 3.10/3.11/3.12 CI matrix on the feature PR and fix any failures.\n- [ ] Review generated HTML in a real browser and verify GitHub Actions summary/annotations on a PR.\n- [ ] Merge only after CI passes; publish 0.6.0 separately after release checks.\n\n## Current architecture
+## UX 2.0 implementation — feat/cli-ux-2
+
+- [x] Create an isolated feature branch; `main` remains untouched.
+- [x] Add nearest Git/project root detection and safe path normalization.
+- [x] Accept positional changed-file paths, unique basenames, and Windows separators; report ambiguous matches and close suggestions.
+- [x] Default an argument-free invocation to Git worktree changes.
+- [x] Register the `iw` console-script alias and bump development metadata to `0.6.0`.
+- [x] Add ANSI/Unicode depth tree output with plain-text fallback for non-TTY output.
+- [x] Add production/test dependent separation, documented heuristic risk tiers, and suggested pytest commands.
+- [x] Add standalone HTML/SVG output and `--view` browser opening.
+- [x] Add `--format github-pr` for GitHub Actions summaries and direct-dependent annotations.
+- [x] Add a pull-request workflow and focused tests for paths, risk, HTML, and CLI behavior.
+- [ ] Run the full Python 3.10/3.11/3.12 CI matrix on the feature PR and fix any failures.
+- [ ] Review generated HTML in a real browser and verify GitHub Actions summary/annotations on a PR.
+- [ ] Merge only after CI passes; publish 0.6.0 separately after release checks.
+
+## Current architecture
 
 - `impactweft/scanner.py`: bounded local inventory and stack markers.
 - `impactweft/imports.py`: Python AST import extraction and dependency-edge orchestration.
@@ -39,7 +55,11 @@ Local-first dependency impact analysis that explains supported change paths with
 - `impactweft/git_changes.py`: read-only Git change discovery.
 - `impactweft/graph.py`: escaped Graphviz DOT output.
 - `impactweft/report.py`: JSON and Markdown serialization.
-- `impactweft/paths.py`: Git/project root discovery and safe changed-file resolution.\n- `impactweft/risk.py`: production/test split and transparent blast-radius heuristic.\n- `impactweft/terminal.py`: ANSI/Unicode tree renderer.\n- `impactweft/html_report.py`: self-contained interactive SVG/HTML report.\n- `impactweft/cli.py`: CLI parsing and orchestration.
+- `impactweft/paths.py`: Git/project root discovery and safe changed-file resolution.
+- `impactweft/risk.py`: production/test split and transparent blast-radius heuristic.
+- `impactweft/terminal.py`: ANSI/Unicode tree renderer.
+- `impactweft/html_report.py`: self-contained interactive SVG/HTML report.
+- `impactweft/cli.py`: CLI parsing and orchestration.
 
 ## Known limitations
 
@@ -48,7 +68,11 @@ Local-first dependency impact analysis that explains supported change paths with
 - Python namespace packages and runtime path mutation are not resolved.
 - Static import evidence is not proof of runtime execution.
 - Skill package checks do not verify discovery inside every Codex or Claude Code host installation.
-- No vulnerability detection, secret scanning, or runtime call graph is implemented.\n- Test suggestions are path-convention heuristics, not verified test-to-code coverage.\n- Risk tiers are blast-radius heuristics based on production dependent counts, not calibrated defect probabilities.\n- HTML graph layout is a lightweight dependency view, not a force-directed graph; large repositories may require future layout optimization.\n- GitHub integration writes Actions summaries and annotations; it does not post a PR conversation comment.
+- No vulnerability detection, secret scanning, or runtime call graph is implemented.
+- Test suggestions are path-convention heuristics, not verified test-to-code coverage.
+- Risk tiers are blast-radius heuristics based on production dependent counts, not calibrated defect probabilities.
+- HTML graph layout is a lightweight dependency view, not a force-directed graph; large repositories may require future layout optimization.
+- GitHub integration writes Actions summaries and annotations; it does not post a PR conversation comment.
 
 ## Release and verification notes
 
