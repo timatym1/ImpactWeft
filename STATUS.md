@@ -69,7 +69,8 @@ Local-first dependency impact analysis that explains supported change paths with
 - PR #19 Python 3.10/3.11/3.12 matrix, unit/CLI tests, package build, wheel install, demo fixture, PyPI clean-install check, Flask impact assertions, and SVG validation passed: https://github.com/timatym1/ImpactWeft/actions/runs/49315079703
 - PR #19 isolated impact analysis and artifact-based comment workflow passed: https://github.com/timatym1/ImpactWeft/actions/runs/49315079634
 - Merged-main CI run #179: https://github.com/timatym1/ImpactWeft/actions/runs/49315214330
-- In merged-main run #179, all three Python test jobs passed. The real Flask demo refresh job was still running at the last status check.
+- Merged-main run #179 completed successfully, including all Python matrix jobs and the real Flask demo refresh: https://github.com/timatym1/ImpactWeft/actions/runs/49315214330.
+- Follow-up documentation commit CI run #180 also completed successfully, including the demo refresh: https://github.com/timatym1/ImpactWeft/actions/runs/49315554277.
 - Historical CI: PR #15 https://github.com/timatym1/ImpactWeft/actions/runs/49302751846; PR #16 https://github.com/timatym1/ImpactWeft/actions/runs/49304958356; PR #17 https://github.com/timatym1/ImpactWeft/actions/runs/49305728817; PR #18 https://github.com/timatym1/ImpactWeft/actions/runs/49307167100.
 
 ## Release state
@@ -96,7 +97,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - [ ] Configure a main-branch ruleset requiring the Python test workflow after visibility is Public.
 - [ ] Validate the updated diagnostics against the actual OC-Projects source tree.
 - [ ] Verify Codex and Claude Code Skill discovery in their actual host applications.
-- [ ] Confirm the merged-main demo refresh job completed successfully.
+- [x] Confirm merged-main demo refresh jobs completed successfully.
 
 ## Current main
 
