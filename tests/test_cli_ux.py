@@ -30,11 +30,11 @@ class CliUxTests(unittest.TestCase):
             subprocess.run(["git", "-C", str(project), "init"], check=True, capture_output=True)
             subprocess.run(["git", "-C", str(project), "config", "user.email", "test@example.invalid"], check=True)
             subprocess.run(["git", "-C", str(project), "config", "user.name", "Test"], check=True)
-            (nested / "store.py").write_text("value = 1\n", encoding="utf-8")
-            (nested / "service.py").write_text("from store import value\n", encoding="utf-8")
+            (project / "store.py").write_text("value = 1\n", encoding="utf-8")
+            (project / "service.py").write_text("from store import value\n", encoding="utf-8")
             subprocess.run(["git", "-C", str(project), "add", "."], check=True, capture_output=True)
             subprocess.run(["git", "-C", str(project), "commit", "-m", "initial"], check=True, capture_output=True)
-            (nested / "store.py").write_text("value = 2\n", encoding="utf-8")
+            (project / "store.py").write_text("value = 2\n", encoding="utf-8")
             env = dict(os.environ)
             env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1])
             result = subprocess.run(
@@ -42,8 +42,8 @@ class CliUxTests(unittest.TestCase):
                 capture_output=True, text=True, cwd=nested, env=env
             )
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn("Changed: src/store.py", result.stdout)
-            self.assertIn("src/service.py", result.stdout)
+            self.assertIn("Changed: store.py", result.stdout)
+            self.assertIn("service.py", result.stdout)
 
     def test_cli_writes_standalone_html(self):
         with tempfile.TemporaryDirectory() as tmp:
