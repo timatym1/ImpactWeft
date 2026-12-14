@@ -28,7 +28,7 @@ jobs:
           BASE_REF: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
         run: |
           git fetch origin "$BASE_REF"
-          impactweft --git-diff --base "origin/$BASE_REF" --format github-pr
+          impactweft --git-diff --base "origin/$BASE_REF" --format github-pr --html impactweft-impact.html --output impactweft-output
       - name: Upload machine-readable report
         if: always()
         uses: actions/upload-artifact@v4
