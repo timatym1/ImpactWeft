@@ -48,7 +48,7 @@ def to_markdown(report: dict) -> str:
     langs = summary["languages"] or {"No recognized source files": 0}
     stack = report["detected_stack"] or ["No known stack markers detected"]
     lines = [
-        f"# RepoMind report: {report['repository']}", "",
+        f"# ImpactWeft report: {report['repository']}", "",
         "## Executive summary", "",
         f"- Files scanned: **{summary['files_scanned']}**",
         f"- Total scanned size: **{summary['total_size_bytes']} bytes**",
@@ -108,8 +108,8 @@ def to_markdown(report: dict) -> str:
 
 def write_reports(report: dict, output: Path) -> tuple[Path, Path]:
     output.mkdir(parents=True, exist_ok=True)
-    json_path = output / "repomind-report.json"
-    md_path = output / "repomind-report.md"
+    json_path = output / "impactweft-report.json"
+    md_path = output / "impactweft-report.md"
     json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     md_path.write_text(to_markdown(report), encoding="utf-8")
     return json_path, md_path
