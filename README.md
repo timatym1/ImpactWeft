@@ -123,7 +123,8 @@ This demonstrates the supported alias-and-barrel path, not full TypeScript compi
 - Prints a colored Unicode dependency tree when stdout is an interactive terminal; plain output is used in pipes and CI.
 - Separates production and test dependents and reports a transparent LOW / MEDIUM / HIGH blast-radius heuristic. This is not a defect probability or security rating.
 - Generates a self-contained SVG-based HTML report with `--html` or opens it with `--view`. No Graphviz, server, or runtime dependency is needed.
-- Registers both `impactweft` and the shorter `iw` executable.\n- The PR workflow posts or updates one bot comment for same-repository pull requests, in addition to the Actions summary and annotations.
+- Registers both `impactweft` and the shorter `iw` executable.
+- The PR workflow posts or updates one bot comment for same-repository pull requests, in addition to the Actions summary and annotations.
 
 Examples:
 
