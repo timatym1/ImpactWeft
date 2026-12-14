@@ -1,8 +1,9 @@
 """Static import extraction and conservative local module resolution."""
 import ast
+import json
 from pathlib import Path, PurePosixPath
 
-from impactweft.js_ts import extract_js_imports, resolve_js_reference
+from impactweft.js_ts import extract_js_imports, resolve_js_reference_details
 
 PYTHON_SUFFIXES = {".py", ".pyi"}
 JS_SUFFIXES = {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts"}
@@ -106,7 +107,6 @@ def _python_targets(relative_path: str, spec: tuple, known: set[str],
         return _module_targets(reference.split("."), reference, line, modules) or [
             (reference, None, line)
         ]
-
     module_name = reference.lstrip(".")
     if level:
         package = _package_parts(relative_path, known)
@@ -125,10 +125,28 @@ def _python_targets(relative_path: str, spec: tuple, known: set[str],
     return sorted(unique) or [(reference, None, line)]
 
 
+def _declared_js_packages(root: Path, known: set[str]) -> set[str]:
+    packages = set()
+    manifest_paths = (path for path in known if PurePosixPath(path).name == "package.json")
+    for relative in manifest_paths:
+        try:
+            manifest = json.loads((root / relative).read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            continue
+        if not isinstance(manifest, dict):
+            continue
+        for section in ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies"):
+            dependencies = manifest.get(section, {})
+            if isinstance(dependencies, dict):
+                packages.update(name for name in dependencies if isinstance(name, str))
+    return packages
+
+
 def build_dependency_edges(root: Path, scanned_files: list[dict]) -> list[dict]:
-    """Resolve supported local Python and JS/TS imports to scanned source files."""
+    """Resolve supported local imports and explain unresolved JS/TS references."""
     known = {item["path"] for item in scanned_files}
     modules = _module_index(known)
+    package_names = _declared_js_packages(root, known)
     edges = []
     for item in scanned_files:
         rel = item["path"]
@@ -144,10 +162,13 @@ def build_dependency_edges(root: Path, scanned_files: list[dict]) -> list[dict]:
                     })
         elif suffix in JS_SUFFIXES:
             for reference, line in extract_js_imports(source):
-                target = resolve_js_reference(root, rel, reference, known)
+                target, kind, reason = resolve_js_reference_details(
+                    root, rel, reference, known, package_names
+                )
                 edges.append({
                     "source": rel, "reference": reference, "target": target,
-                    "line": line,
-                    "resolved": target is not None, "resolver": "js-ts-lexer"
+                    "line": line, "resolved": target is not None,
+                    "resolver": "js-ts-lexer", "kind": kind,
+                    "resolution_reason": reason
                 })
     return edges

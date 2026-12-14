@@ -7,17 +7,22 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
-  issues: write
+
+concurrency:
+  group: impactweft-pr-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   impact:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -26,19 +31,56 @@ jobs:
           BASE_REF: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
           PYTHONPATH: .
         run: |
-          git fetch origin "$BASE_REF"
+          git rev-parse --verify "origin/$BASE_REF"
           python -m impactweft --git-diff --base "origin/$BASE_REF" --format github-pr --html impactweft-impact.html --output impactweft-output
+      - name: Upload machine-readable report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: impactweft-report
+          path: |
+            impactweft-impact.html
+            impactweft-output/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  comment:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    needs: impact
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Download analysis artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: impactweft-report
+          path: impactweft-artifact
       - name: Comment impact summary on pull request
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
-            const report = JSON.parse(fs.readFileSync('impactweft-output/impactweft-report.json', 'utf8'));
+            const reportPath = 'impactweft-artifact/impactweft-output/impactweft-report.json';
+            if (!fs.existsSync(reportPath)) {
+              core.notice('ImpactWeft report was not produced; no PR comment was posted.');
+              return;
+            }
+            const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
             const impact = report.change_impact || {};
             const risk = impact.risk || {};
-            const code = value => '`' + String(value).replace(/`/g, '&#96;').replace(/[\r\n]/g, ' ') + '`';
-            const list = values => values.length ? values.slice(0, 12).map(value => '- ' + code(value)).join('\n') : '- None detected';
+            const code = value => '`' + String(value)
+              .replace(/[`]/g, 'ˋ')
+              .replace(/[\u0000-\u001f\u007f]/g, ' ')
+              .slice(0, 200) + '`';
+            const list = values => values.length
+              ? values.slice(0, 12).map(value => '- ' + code(value)).join('\n')
+              : '- None detected';
             const marker = '<!-- impactweft-pr-impact -->';
             const body = [
               marker,
@@ -57,20 +99,25 @@ jobs:
               '### Transitive dependents',
               list(impact.transitive_dependents || [])
             ].join('\n');
-            const params = { owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number };
-            const { data: comments } = await github.rest.issues.listComments({ ...params, per_page: 100 });
-            const previous = comments.find(comment => comment.user && comment.user.type === 'Bot' && comment.body && comment.body.includes(marker));
+            const params = {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number
+            };
+            const { data: comments } = await github.rest.issues.listComments({
+              ...params,
+              per_page: 100
+            });
+            const previous = comments.find(comment =>
+              comment.user && comment.user.type === 'Bot' &&
+              comment.body && comment.body.includes(marker)
+            );
             if (previous) {
-              await github.rest.issues.updateComment({ ...params, comment_id: previous.id, body });
+              await github.rest.issues.updateComment({
+                ...params,
+                comment_id: previous.id,
+                body
+              });
             } else {
               await github.rest.issues.createComment({ ...params, body });
             }
-      - name: Upload machine-readable report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: impactweft-report
-          path: |
-            impactweft-impact.html
-            impactweft-output/
-          if-no-files-found: ignore

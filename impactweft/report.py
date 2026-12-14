@@ -3,6 +3,24 @@ import json
 from pathlib import Path
 
 
+REASON_LABELS = {
+    "resolved_relative": "resolved relative path",
+    "resolved_tsconfig_alias": "resolved tsconfig/jsconfig alias",
+    "resolved_base_url": "resolved through baseUrl",
+    "local_target_not_found": "relative target is absent from scanned files",
+    "alias_target_not_found": "configured alias matched, but its target was not found",
+    "declared_package_dependency": "declared in a scanned package.json; external package",
+    "node_builtin": "Node.js built-in module",
+    "unclassified_bare_specifier": "not matched to a local alias or declared package",
+    "base_url_outside_repository": "configured baseUrl points outside the repository",
+    "empty_specifier": "empty import specifier",
+}
+
+
+def _edge_kind(edge: dict) -> str:
+    return edge.get("kind") or ("local" if edge.get("resolved") else "unresolved")
+
+
 def build_report(
     root: Path, files: list[dict], stack: list[str], edges: list[dict],
     impact: dict | None = None
@@ -12,11 +30,14 @@ def build_report(
         if item["language"] != "Other":
             languages[item["language"]] = languages.get(item["language"], 0) + 1
     resolver_counts = {}
+    classifications = {}
     for edge in edges:
         resolver = edge.get("resolver", "unknown")
         resolver_counts.setdefault(resolver, {"references": 0, "resolved": 0})
         resolver_counts[resolver]["references"] += 1
         resolver_counts[resolver]["resolved"] += int(edge["resolved"])
+        kind = _edge_kind(edge)
+        classifications[kind] = classifications.get(kind, 0) + 1
     return {
         "repository": root.name,
         "root": str(root),
@@ -30,6 +51,7 @@ def build_report(
         "dependencies": {
             "references_found": len(edges),
             "local_edges_resolved": sum(edge["resolved"] for edge in edges),
+            "classifications": dict(sorted(classifications.items())),
             "resolvers": resolver_counts,
             "edges": edges
         },
@@ -37,37 +59,58 @@ def build_report(
         "limitations": [
             "Python resolution uses static AST imports and scanned package/module paths only.",
             "Namespace packages, runtime path mutation, dynamic imports and plugin loading may be missed.",
-            "JavaScript/TypeScript imports use token scanning and conservative tsconfig/jsconfig path resolution; computed imports and unsupported bundler rules may be missed.",
+            "JavaScript/TypeScript imports use token scanning and conservative tsconfig/jsconfig path resolution; computed imports, inherited config chains, package exports maps, and bundler-specific rules may be missed.",
+            "Declared package dependencies are classified as external; package installation and runtime availability are not verified.",
             "Security findings are not produced by this tool."
         ]
     }
+
+
+def _describe_edge(edge: dict) -> str:
+    kind = _edge_kind(edge)
+    reason = edge.get("resolution_reason")
+    if edge.get("resolved"):
+        return f" (local: {edge['target']})"
+    if kind == "external":
+        return " (external package)"
+    if kind == "builtin":
+        return " (Node.js built-in)"
+    if reason:
+        return f" (unresolved: {REASON_LABELS.get(reason, reason)})"
+    return " (unresolved; reason not classified)"
 
 
 def to_markdown(report: dict) -> str:
     summary = report["summary"]
     langs = summary["languages"] or {"No recognized source files": 0}
     stack = report["detected_stack"] or ["No known stack markers detected"]
+    dependencies = report["dependencies"]
     lines = [
         f"# ImpactWeft report: {report['repository']}", "",
         "## Executive summary", "",
         f"- Files scanned: **{summary['files_scanned']}**",
         f"- Total scanned size: **{summary['total_size_bytes']} bytes**",
-        f"- Dependency references: **{report['dependencies']['references_found']}**",
-        f"- Resolved local edges: **{report['dependencies']['local_edges_resolved']}**",
+        f"- Dependency references: **{dependencies['references_found']}**",
+        f"- Resolved local edges: **{dependencies['local_edges_resolved']}**",
         "", "## Detected stack", ""
     ]
     lines.extend(f"- {item}" for item in stack)
     lines += ["", "## Languages", ""]
     lines.extend(f"- {name}: {count} file(s)" for name, count in langs.items())
     lines += ["", "## Dependency resolution", ""]
-    for resolver, counts in sorted(report["dependencies"]["resolvers"].items()):
-        lines.append(f"- {resolver}: {counts['resolved']}/{counts['references']} resolved")
-    lines += ["", "## Dependency references", ""]
-    if report["dependencies"]["edges"]:
+    for resolver, counts in sorted(dependencies["resolvers"].items()):
+        lines.append(f"- {resolver}: {counts['resolved']}/{counts['references']} local references resolved")
+    if dependencies.get("classifications"):
+        lines += ["", "## Dependency classification", ""]
         lines.extend(
-            f"- {edge['source']} -> {edge['reference']}"
-            + (f" (resolved: {edge['target']})" if edge["resolved"] else " (unresolved)")
-            for edge in report["dependencies"]["edges"]
+            f"- {kind}: {count}"
+            for kind, count in dependencies["classifications"].items()
+        )
+    lines += ["", "## Dependency references", ""]
+    if dependencies["edges"]:
+        lines.extend(
+            f"- {edge['source']}:{edge['line']} -> {edge['reference']}{_describe_edge(edge)}"
+            for edge in dependencies["edges"]
         )
     else:
         lines.append("No supported import references found.")
@@ -95,7 +138,7 @@ def to_markdown(report: dict) -> str:
                     steps.append(
                         f"{edge['source']}{location} imports it via {edge['reference']}"
                     )
-                lines.append(f"- **{proof['file']}**: " + " ← ".join(steps))
+                lines.append(f"- **{proof['file']}**: " + " <- ".join(steps))
         else:
             lines.append("No resolved dependency path was found.")
         lines += ["", "### Impact limitations", ""]
