@@ -65,26 +65,25 @@ impactweft . --changed impactweft/cli.py
 
 The recording uses the PyPI-installed CLI against [Pallets Flask](https://github.com/pallets/flask), pinned to commit [`49943b5`](https://github.com/pallets/flask/commit/49943b5a94413a530761350f04e896f76e8d620e), and analyzes `flask/ctx.py`.
 
-The CI run captures the CLI output from the pinned source snapshot. Here is the real terminal excerpt:
+The CI run captures the CLI output from the pinned source snapshot. Here is the real terminal excerpt, including both direct and transitive evidence:
 
 ```text
-ImpactWeft · src
-Scanned 26 files · Markdown, Python
-
 Change impact
 Changed: flask/ctx.py
 Affected files: 20
 
 DEPTH  DEPENDENT FILE              IMPORT EVIDENCE
------  --------------------------  ------------------------
+-----  --------------------------  -----------------------------------------------
 1      flask/__init__.py           flask/__init__.py:5
 1      flask/app.py                flask/app.py:32
-1      flask/globals.py             flask/globals.py:10
-1      flask/templating.py          flask/templating.py:10
-...
+1      flask/globals.py            flask/globals.py:10
+1      flask/templating.py         flask/templating.py:10
+2      flask/__main__.py           flask/__init__.py:5 -> flask/__main__.py:1
+2      flask/blueprints.py         flask/__init__.py:5 -> flask/blueprints.py:7
+... and 14 more affected file(s)
 ```
 
-This excerpt is from the actual PyPI-installed CLI run in CI, not a hand-written example. The scan found 20 affected files in total; the table above shows the four direct dependents. Flask is distributed under the BSD-3-Clause license; CI clones the upstream repository and does not modify or redistribute it.
+The captured scan found **4 direct** and **16 transitive** dependents (20 affected files total). The excerpt shows two of the transitive paths; the complete terminal report lists all 20. This is output from the PyPI-installed CLI in CI, not a hand-written illustration. Flask is distributed under the BSD-3-Clause license; CI clones the upstream repository and does not modify or redistribute it.
 
 ## JavaScript / TypeScript example
 
