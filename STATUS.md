@@ -159,3 +159,21 @@ The PyPI project description is generated from the README embedded in the publis
 - [x] Replaced the GitHub Release badge with a GitHub Stars badge.
 - [x] Added a Python-version compatibility badge sourced from PyPI metadata.
 - [x] Kept the canonical PyPI project URL unchanged; the live PyPI description still requires a new package release to pick up README changes.
+
+## Follow-up repository audit (2026-12-14)
+
+- [x] Removed the GitHub Stars badge from the README header.
+- [x] Re-reviewed the current source tree, Python/JS/TS resolvers, scanner, CLI, report generation, tests, and GitHub Actions workflows.
+- [x] Confirmed the previously reported issues remain open: #21 (monorepo npm dependency scope), #22 (unbounded traversal despite max_files), and #24 (JavaScript test suffix classification).
+- [x] Opened #28: TypeScript .js specifiers are not mapped to matching .ts/.tsx source files under NodeNext-style resolution.
+- [x] Opened #29: suggested test commands are hard-coded to pytest even for JS/TS projects.
+- [x] Opened #30: Markdown reports do not escape repository-controlled paths and import references.
+- [x] Opened #31: PyPI publishing validates tag/version text but does not verify tested-commit provenance.
+- [x] Opened #32: the demo job installs the latest PyPI package instead of the tested checkout.
+- [ ] Implement fixes and add regression tests for #21, #22, #24, and #28–#32.
+- [ ] Run the complete Python 3.10/3.11/3.12 CI matrix after fixes.
+- [ ] Validate release workflow behavior with safe negative cases before changing publishing permissions or release policy.
+
+### Audit scope and confidence
+
+This was a static review of the repository's current source, tests, packaging metadata, and workflow definitions. Findings are actionable code/configuration observations, not proof of exploitation. No repository code was executed in this review, no local test suite was run, and no dynamic security scan or live PyPI publishing test was performed. Issues #28–#32 are newly filed for triage; severity should be assigned during implementation planning.
