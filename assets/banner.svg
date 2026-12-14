@@ -1,10 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
-<title id="title">RepoMind</title><desc id="desc">Understand any codebase. Instantly.</desc>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#172d45"/></linearGradient><linearGradient id="accent"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs>
+<title id="title">RepoMind</title>
+<desc id="desc">Trace code changes. Show the evidence.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#172d45"/></linearGradient>
+  <linearGradient id="accent"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+</defs>
 <rect width="1200" height="320" rx="28" fill="url(#bg)"/>
-<g fill="none" stroke="url(#accent)" stroke-width="3"><path d="M820 85h110v65H820zM1000 85h110v65h-110zM910 205h110v65H910zM930 118h70M965 150v30l-30 25M1060 150v30l-30 25"/></g>
+<g fill="none" stroke="url(#accent)" stroke-width="3">
+  <path d="M820 85h110v65H820zM1000 85h110v65h-110zM910 205h110v65H910zM930 118h70M965 150v30l-30 25M1060 150v30l-30 25"/>
+</g>
 <g fill="#dbeafe"><circle cx="875" cy="118" r="8"/><circle cx="1055" cy="118" r="8"/><circle cx="965" cy="238" r="8"/></g>
 <text x="84" y="145" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="68" font-weight="700">RepoMind</text>
-<text x="88" y="205" fill="#a5f3fc" font-family="Inter,Arial,sans-serif" font-size="28">Understand any codebase. Instantly.</text>
-<text x="88" y="250" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="18">Local-first repository intelligence for AI coding agents</text>
+<text x="88" y="205" fill="#a5f3fc" font-family="Inter,Arial,sans-serif" font-size="28">Trace code changes. Show the evidence.</text>
+<text x="88" y="250" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="18">Local-first dependency impact for coding agents</text>
 </svg>

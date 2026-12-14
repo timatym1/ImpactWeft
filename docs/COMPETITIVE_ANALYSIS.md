@@ -1,72 +1,50 @@
-# Competitive Analysis and Positioning
+# Competitive Analysis and Product Positioning
 
-**Research snapshot:** 2026-12-14. Public repository descriptions and READMEs were reviewed. Features can change; this is a point-in-time positioning note, not an exhaustive market census.
+Research snapshot: 2026-12-14. This is a point-in-time review of public project descriptions and READMEs, not a complete market census.
 
-## What the name collision means
+## Direct and adjacent competitors
 
-"RepoMind" is already used by multiple unrelated GitHub projects. This creates search and identity friction. The repository should keep a distinctive one-line description and a clear feature identity now; consider a rename before a public release. Any replacement name must be checked for GitHub, package-registry, domain, and trademark conflicts before adoption.
-
-## Representative projects
-
-| Project | Publicly described focus | Positioning implication |
+| Project | Publicly described strengths | Implication |
 |---|---|---|
-| [403errors/repomind](https://github.com/403errors/repomind) | Hosted/browser-first AI analysis of public GitHub repositories, chat, architecture maps, and security scanning | Do not compete on "chat with any repo" or broad dashboard claims |
-| [Nei-Xin/repomind](https://github.com/Nei-Xin/repomind) | Evidence-backed repository memory across agent sessions, with module narratives and reusable knowledge | Do not position this project as another persistent agent-memory store |
-| [gynnash/RepoMind](https://github.com/gynnash/RepoMind) | Research and extraction of reusable implementation and architecture patterns from public repositories | Do not make cross-repository pattern search the core promise |
-| [lilibbz/repomind](https://github.com/lilibbz/repomind) | Task-specific context-load plans that rank files and modules for an AI coding task | Go beyond "which files should I read" by tracing reverse dependencies from changed files |
+| [RepoRipple](https://github.com/adiarora06/RepoRipple) | Local-first deterministic impact analysis for Python, JS, and TS; Git diff, test suggestions, risk areas, CI/PR gating, HTML impact map, optional LLM explanation | Closest direct competitor. Git-diff impact and language count alone are not unique. |
+| [CodeGraph](https://github.com/colbymchenry/codegraph) | Local graph engine, symbol/call edges, 30+ languages, framework-aware relationships, affected CLI, broad agent integrations | Do not compete on language breadth or full symbol-level graphs in this lightweight release. |
+| [GitNexus](https://github.com/abhigyanpatwari/GitNexus) | Knowledge graph, call chains, impact analysis, Git diff, MCP tools, graph UI, agent integrations | Broad graph and agent workflow platform. |
+| [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) | Persistent code knowledge graph, Tree-sitter, broad language support, hybrid LSP resolution, MCP tools | Stronger persistent graph and language breadth. |
+| [codemap](https://github.com/kogriv/codemap) | Python source-only static code graph, architecture/change review, multiple graph renderers, evidence-labelled capability claims | Closest Python-focused adjacent tool; evidence discipline is shared. |
+| [BlastScope](https://github.com/rahulbansalcs/BlastScope) | Git impact platform with symbol-level analysis, dashboard, graph, API endpoints, risk concepts | More expansive platform direction with more infrastructure complexity. |
 
-## Our product wedge
+Additional landscape references: [awesome-ai-tools](https://github.com/QAInsights/awesome-ai-tools) and [GitHub repo-map topic index](https://github.com/topics/repo-map).
 
-**RepoMind answers: "What else could this change affect, and what should I verify next?"**
+## What is different about RepoMind
 
-The first differentiator is not an LLM response. It is a reproducible graph traversal over supported static import edges:
+RepoMind should not pretend it has more language coverage or deeper analysis than mature graph engines. Its product wedge is a deliberately small and auditable workflow:
 
-1. User supplies one or more changed repository-relative paths.
-2. RepoMind validates those paths against the bounded local inventory.
-3. The engine follows reverse dependency edges.
-4. The report separates direct from transitive dependents.
-5. The report labels its evidence scope and lists what static analysis cannot see.
+1. Scan a local repository with bounded file count and size.
+2. Resolve only explicitly supported local static imports.
+3. Attach source path, line number, import expression, and resolver identity to every resolved edge.
+4. Trace the shortest discovered import chain from a changed file to each affected file.
+5. Mark deleted, unscanned, and unresolved paths rather than silently dropping uncertainty.
+6. Export Markdown, JSON, and a simple DOT graph without a service, model key, or runtime dependency.
 
-This makes the output useful before code review and test selection, while remaining local-first and model-independent.
+The user promise is: show the import evidence behind the impact result, not understand every possible runtime relationship.
 
-## What we must not claim yet
+## Honest coverage comparison
 
-- Complete architecture understanding.
-- Full dependency resolution across languages.
-- Runtime call-graph or data-flow analysis.
-- Security audit or vulnerability detection.
-- A reliable numeric change-risk score.
-- Automatic test selection until test-to-code mapping is implemented and evaluated.
+- RepoMind supports Python AST imports and heuristic JS/TS relative imports.
+- Python resolution is limited to scanned regular packages/modules; namespace packages and runtime path changes may be missed.
+- JS/TS extraction is regex-based and not a full parser.
+- RepoMind does not yet map tests to production modules, parse call graphs, infer runtime execution, or provide PR comments.
+- RepoMind does not perform vulnerability detection or produce a calibrated risk score.
 
-## Roadmap that strengthens the wedge
+## Strategy
 
-### Near term
-- Resolve Python imports to local modules.
-- Export the graph as JSON and Graphviz DOT.
-- Read changed paths from a Git diff.
-- Show dependency paths explaining why each file is affected.
-
-### Medium term
-- Add a CI / pull-request mode that posts affected files and suggested verification targets.
-- Map tests to source modules using explicit imports and conservative naming evidence.
-- Add language adapters behind a stable edge schema.
-
-### Later, only with evaluation
-- Historical change co-occurrence and ownership signals.
-- Calibrated change-risk estimates with a published evaluation set.
-- Optional LLM summaries that explain evidence but never replace the deterministic graph.
+Win on low setup cost, transparency, and a clear evidence trail. Avoid adding a dashboard, database, vector store, or mandatory LLM until user feedback and benchmarks justify the complexity.
 
 ## Success metrics
 
-- Precision of direct/transitive dependency edges on curated fixtures.
-- Recall against known imports in supported languages.
-- False-positive and false-negative rates for change-impact sets.
-- Time from changed-file list to actionable review checklist.
-- CI runtime and memory use on small, medium, and large repositories.
-
-## Research sources
-
-- https://github.com/403errors/repomind
-- https://github.com/Nei-Xin/repomind
-- https://github.com/gynnash/RepoMind
-- https://github.com/lilibbz/repomind
+- Precision and recall of local dependency edges on curated fixtures.
+- Percentage of impact results with a complete line-backed evidence path.
+- False-positive rate from external imports accidentally resolved as local.
+- Runtime and memory on small, medium, and large repositories.
+- Time required to produce a useful review checklist.
+- Test-selection precision/recall once test mapping exists.
