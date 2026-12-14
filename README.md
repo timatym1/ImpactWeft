@@ -15,6 +15,8 @@
   <a href="https://pypi.org/project/impactweft/"><strong>PyPI</strong></a> ·
   <a href="https://github.com/timatym1/ImpactWeft/releases"><strong>Releases</strong></a> ·
   <a href="CONTRIBUTING.md"><strong>Contribute</strong></a> ·
+  <a href="SUPPORT.md"><strong>Support</strong></a> ·
+  <a href="SECURITY.md"><strong>Security</strong></a> ·
   <a href="https://github.com/timatym1/ImpactWeft/issues"><strong>Issues</strong></a>
 </p>
 
