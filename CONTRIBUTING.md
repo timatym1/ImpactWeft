@@ -14,10 +14,10 @@ Thanks for helping improve ImpactWeft. The project prioritizes small, reviewable
 
 ```bash
 python -m unittest discover -s tests -v
-python -m compileall -q repomind
+python -m compileall -q impactweft
 python -m pip install --no-deps .
 impactweft --version
-repomind --version
+impactweft --version
 ```
 
 ## Design constraints
@@ -26,7 +26,7 @@ repomind --version
 - Keep Git integration read-only and avoid invoking hooks.
 - Treat repository content as untrusted input.
 - Keep uncertainty visible; do not silently turn unresolved imports into confirmed relationships.
-- Avoid new runtime dependencies unless there is a clear, measured need.
+- Keep parser dependencies pinned to compatible Tree-sitter releases; document syntax coverage and resolver limits.
 
 ## Pull request checklist
 
