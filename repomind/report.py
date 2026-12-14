@@ -11,6 +11,12 @@ def build_report(
     for item in files:
         if item["language"] != "Other":
             languages[item["language"]] = languages.get(item["language"], 0) + 1
+    resolver_counts = {}
+    for edge in edges:
+        resolver = edge.get("resolver", "unknown")
+        resolver_counts.setdefault(resolver, {"references": 0, "resolved": 0})
+        resolver_counts[resolver]["references"] += 1
+        resolver_counts[resolver]["resolved"] += int(edge["resolved"])
     return {
         "repository": root.name,
         "root": str(root),
@@ -24,14 +30,15 @@ def build_report(
         "dependencies": {
             "references_found": len(edges),
             "local_edges_resolved": sum(edge["resolved"] for edge in edges),
+            "resolvers": resolver_counts,
             "edges": edges
         },
         "change_impact": impact,
         "limitations": [
-            "Import extraction is heuristic and does not execute project code.",
-            "Python module references are listed but not resolved to local files.",
-            "Dynamic imports, aliases, generated files and framework-specific resolution may be missed.",
-            "Security findings are not produced by this MVP."
+            "Python resolution uses static AST imports and scanned package/module paths only.",
+            "Namespace packages, runtime path mutation, dynamic imports and plugin loading may be missed.",
+            "JavaScript/TypeScript extraction is regex-based and may miss syntax or aliases.",
+            "Security findings are not produced by this tool."
         ]
     }
 
@@ -52,11 +59,14 @@ def to_markdown(report: dict) -> str:
     lines.extend(f"- {item}" for item in stack)
     lines += ["", "## Languages", ""]
     lines.extend(f"- {name}: {count} file(s)" for name, count in langs.items())
+    lines += ["", "## Dependency resolution", ""]
+    for resolver, counts in sorted(report["dependencies"]["resolvers"].items()):
+        lines.append(f"- {resolver}: {counts['resolved']}/{counts['references']} resolved")
     lines += ["", "## Dependency references", ""]
     if report["dependencies"]["edges"]:
         lines.extend(
-            f"- `{edge['source']}` -> `{edge['reference']}`"
-            + (f" (resolved: `{edge['target']}`)" if edge["resolved"] else " (unresolved)")
+            f"- {edge['source']} -> {edge['reference']}"
+            + (f" (resolved: {edge['target']})" if edge["resolved"] else " (unresolved)")
             for edge in report["dependencies"]["edges"]
         )
     else:
@@ -64,18 +74,31 @@ def to_markdown(report: dict) -> str:
 
     impact = report.get("change_impact")
     if impact is not None:
-        changed = ", ".join("`" + path + "`" for path in impact["changed_files"])
-        direct = ", ".join("`" + path + "`" for path in impact["direct_dependents"]) or "None detected"
-        transitive = ", ".join("`" + path + "`" for path in impact["transitive_dependents"]) or "None detected"
+        changed = ", ".join(impact["changed_files"])
+        direct = ", ".join(impact["direct_dependents"]) or "None detected"
+        transitive = ", ".join(impact["transitive_dependents"]) or "None detected"
         lines += [
             "", "## Change impact", "",
             f"- Changed files: {changed}",
+            f"- Changed files not scanned: {impact['changed_files_not_scanned'] or 'None'}",
             f"- Direct dependents: {direct}",
             f"- Transitive dependents: {transitive}",
             f"- Affected files: **{impact['affected_files']}**",
-            f"- Evidence scope: `{impact['confidence']}`",
-            "", "### Impact limitations", ""
+            f"- Evidence scope: {impact['confidence']}",
+            "", "### Evidence paths", ""
         ]
+        if impact["impact_evidence"]:
+            for proof in impact["impact_evidence"]:
+                steps = [proof["chain"][0]["target"]]
+                for edge in proof["chain"]:
+                    location = f":{edge['line']}" if edge["line"] else ""
+                    steps.append(
+                        f"{edge['source']}{location} imports it via {edge['reference']}"
+                    )
+                lines.append(f"- **{proof['file']}**: " + " ← ".join(steps))
+        else:
+            lines.append("No resolved dependency path was found.")
+        lines += ["", "### Impact limitations", ""]
         lines.extend(f"- {item}" for item in impact["limitations"])
 
     lines += ["", "## Limitations", ""]
