@@ -1,8 +1,9 @@
 name: publish-pypi
 
 on:
-  release:
-    types: [published]
+  workflow_run:
+    workflows: ["release"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       tag:
@@ -15,30 +16,40 @@ permissions:
 
 jobs:
   publish:
-    if: github.event_name == 'release' || startsWith(inputs.tag, 'v')
+    if: (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name == 'workflow_dispatch' && startsWith(inputs.tag, 'v'))
     runs-on: ubuntu-latest
     environment:
       name: pypi
       url: https://pypi.org/project/impactweft/
     permissions:
+      contents: read
       id-token: write
     steps:
-      - name: Check out the tagged release
+      - name: Check out the tested release commit
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.release.tag_name || inputs.tag }}
-          persist-credentials: false
+          ref: ${{ github.event.workflow_run.head_sha || inputs.tag }}
+          persist-credentials: true
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Verify tag matches package version
+      - name: Resolve and validate the published tag
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          RELEASE_TAG_INPUT: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python - "$RELEASE_TAG" <<'PY'
+          if [ -n "$RELEASE_TAG_INPUT" ]; then
+            TAG="$RELEASE_TAG_INPUT"
+          else
+            VERSION="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+            TAG="v$VERSION"
+          fi
+          git fetch origin "refs/tags/$TAG:refs/tags/$TAG"
+          git checkout --detach "$TAG"
+          python - "$TAG" <<'PY'
           import sys
           import tomllib
           from pathlib import Path
@@ -49,6 +60,7 @@ jobs:
           if tag != expected:
               raise SystemExit(f"Refusing to publish: tag {tag!r} does not match package version {expected!r}")
           PY
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
 
       - name: Build and validate distributions
         run: |
