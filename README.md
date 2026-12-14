@@ -185,7 +185,7 @@ Use `impactweft --help` for all options. Git is required only for `--git-diff`; 
 | JavaScript / TypeScript | Literal imports, re-exports, dynamic imports, literal `require()`, relative paths, common extensions, `index.*` barrels, and configured `paths`/`baseUrl` aliases |
 | Change discovery | Staged, unstaged, deleted, and untracked Git paths; optional base-ref comparison |
 | Impact | Direct and transitive reverse-dependency traversal with source-line evidence |
-| Reports | Terminal summary, Markdown, JSON, and Graphviz DOT |
+| Reports | Colored terminal tree, Markdown, JSON, Graphviz DOT, and standalone SVG/HTML |
 | Agent workflows | Codex and Claude Code Skill instructions |
 
 ImpactWeft analyzes resolved static-import relationships in the scanned snapshot. It is not a runtime call graph: computed imports, full TypeScript compiler semantics, inherited tsconfig chains, project references, package export maps, bundler-specific resolution, Python namespace packages, and runtime path mutation are not currently covered. A listed dependent is a review candidate, not proof that a runtime defect exists.
