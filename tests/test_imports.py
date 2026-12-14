@@ -50,10 +50,10 @@ class ImportTests(unittest.TestCase):
             root = Path(tmp)
             source = root / "main.js"
             source.write_text(
-                "// import './missing';\\n"
-                'const text = "import \'./nope\'";\\n'
-                "const a = require('./a');\\n"
-                "const b = import('./b');\\n",
+                "// import './missing';\n"
+                'const text = "import \'./nope\'";\n'
+                "const a = require('./a');\n"
+                "const b = import('./b');\n",
                 encoding="utf-8"
             )
             self.assertEqual(extract_imports(source, "main.js"), ["./a", "./b"])
