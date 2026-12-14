@@ -18,7 +18,7 @@ class PathResolutionTests(unittest.TestCase):
         files = [{"path": "src/pkg/store.py"}, {"path": "src/pkg/api.py"}]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            self.assertEqual(resolve_changed_paths(["store.py", r"src\\pkg\\api.py"], root, files),
+            self.assertEqual(resolve_changed_paths(["store.py", "src" + chr(92) + "pkg" + chr(92) + "api.py"], root, files),
                              ["src/pkg/api.py", "src/pkg/store.py"])
 
     def test_rejects_ambiguous_basename_with_candidates(self):
