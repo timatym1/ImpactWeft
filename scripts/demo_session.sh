@@ -49,5 +49,7 @@ PY
   impactweft "$workspace" --changed src/store.py --output "$output"
 fi
 
-printf '\n$ sed -n "1,55p" <report-dir>/impactweft-report.md\n\n'
-sed -n '1,55p' "$output/impactweft-report.md"
+printf '\n$ report summary\n'
+sed -n '1,10p' "$output/impactweft-report.md"
+printf '\n$ change impact and evidence paths\n'
+awk '/^## Change impact/{show=1} /^## Limitations/{show=0} show {print}' "$output/impactweft-report.md"
