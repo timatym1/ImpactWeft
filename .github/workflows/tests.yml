@@ -90,9 +90,19 @@ jobs:
           report = json.loads(report_path.read_text())
           impact = report["change_impact"]
           direct = set(impact["direct_dependents"])
-          expected = {"flask/app.py", "flask/templating.py"}
-          assert expected <= direct, f"Missing expected dependents: {expected - direct}"
-          assert impact["affected_files"] >= len(expected)
+          expected_direct = {
+              "flask/__init__.py",
+              "flask/app.py",
+              "flask/globals.py",
+              "flask/templating.py",
+          }
+          expected_transitive = {"flask/__main__.py", "flask/blueprints.py"}
+          transitive = set(impact["transitive_dependents"])
+          assert direct == expected_direct, f"Unexpected direct dependents: {direct}"
+          assert expected_transitive <= transitive, (
+              f"Missing depth-two dependents: {expected_transitive - transitive}"
+          )
+          assert impact["affected_files"] == 20
           PY
       - name: Validate README SVG assets
         run: |
