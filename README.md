@@ -9,14 +9,13 @@
 <p align="center">
   <a href="https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml"><img src="https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://github.com/timatym1/ImpactWeft/releases"><img src="https://img.shields.io/github/v/release/timatym1/ImpactWeft?display_name=tag" alt="Latest release"></a>
-  <a href="https://github.com/timatym1/ImpactWeft/blob/main/LICENSE"><img src="https://img.shields.io/github/license/timatym1/ImpactWeft" alt="MIT License"></a>
+  <a href="https://github.com/timatym1/ImpactWeft/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB" alt="Python 3.10+"></a>
   <a href="https://github.com/timatym1/ImpactWeft"><img src="https://img.shields.io/badge/runtime%20dependencies-zero-brightgreen" alt="Zero runtime dependencies"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/timatym1/ImpactWeft/releases"><strong>Releases</strong></a> ·
-  <a href="docs/COMPETITIVE_ANALYSIS.md"><strong>Product positioning</strong></a> ·
   <a href="CONTRIBUTING.md"><strong>Contribute</strong></a> ·
   <a href="https://github.com/timatym1/ImpactWeft/issues"><strong>Issues</strong></a>
 </p>
@@ -45,6 +44,27 @@ It is built for developers and coding agents that need a fast, reviewable change
 
 The graphic is an illustrative walkthrough of the report format, not a captured execution session. The command examples below are runnable against a local repository.
 
+## Benchmark
+
+Run a reproducible synthetic benchmark from the repository root:
+
+```bash
+python benchmarks/benchmark_scan.py --files 1000
+# Or measure a real checkout without executing its code:
+python benchmarks/benchmark_scan.py --path .
+```
+
+It reports scan, dependency-graph, and impact-analysis timings, plus file and edge counts. CI runs both the generated 1,000-file chain and the ImpactWeft repository snapshot on Python 3.12. The synthetic workload is not a production-repository study; repository snapshots vary in size and composition. Timings depend on the runner and must not be read as a performance guarantee.
+
+A single CI run on 2026-12-14 (Ubuntu, CPython 3.12.16) measured:
+
+| Workload | Files | Resolved edges | Affected files | Scan | Graph | Impact | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Synthetic import chain | 1,000 | 999 | 999 | 0.040 s | 0.031 s | 0.116 s | 0.187 s |
+| ImpactWeft checkout | 34 | 37 | 10 | 0.009 s | 0.015 s | 0.00005 s | 0.024 s |
+
+These are single-run baselines on a GitHub-hosted runner, not production-repository results, a performance guarantee, or an SLA. Run the benchmark on the repository you care about before drawing conclusions.
+
 ## How it works
 
 ```mermaid
@@ -68,7 +88,7 @@ Each impact path is a static-import explanation, not proof that a runtime code p
 |---|---|
 | Repository scan | Bounded local inventory, generated/vendor exclusions, file-count and per-file size limits |
 | Python | AST import extraction; conservative resolution for scanned modules and regular packages |
-| JavaScript / TypeScript | Token-based import scanning; relative paths, `paths` aliases, `baseUrl`, extension and `index.*` resolution |
+| JavaScript / TypeScript | Lightweight token scanning for literal imports; relative paths, `paths` aliases, `baseUrl`, extension and `index.*` resolution |
 | Change discovery | Staged, unstaged, deleted, and untracked Git paths |
 | Impact analysis | Direct and transitive reverse-dependency traversal with shortest discovered evidence chains |
 | Evidence | Source file, import expression, line number, target, and resolver |
@@ -85,19 +105,9 @@ Each impact path is a static-import explanation, not proof that a runtime code p
 
 No environment variables, API keys, or `.env` file are required.
 
-### Install from PyPI
+### Install from source
 
-> PyPI publication is being prepared. These commands become available after the first trusted release is published.
-
-```bash
-pipx install impactweft
-# or
-uv tool install impactweft
-# one-shot execution
-uvx impactweft --version
-```
-
-### Install from a source checkout
+The source installation is available now:
 
 ```bash
 git clone https://github.com/timatym1/ImpactWeft.git
@@ -105,6 +115,16 @@ cd ImpactWeft
 python -m pip install .
 impactweft --version
 ```
+
+You can also install directly from the public Git repository:
+
+```bash
+python -m pip install "git+https://github.com/timatym1/ImpactWeft.git"
+```
+
+### Install from PyPI
+
+> **Not published yet.** The first PyPI upload has not been confirmed. Until the package page and clean-install check are available, use the source installation above.
 
 ### Analyze a repository
 
@@ -160,7 +180,7 @@ For a changed file, reverse traversal finds direct and transitive dependents. Ea
 ImpactWeft is deliberately conservative. It reports what it can support and leaves uncertain relationships unresolved.
 
 - Python resolution covers scanned regular packages and modules. Namespace packages and runtime path mutation are not resolved.
-- JavaScript/TypeScript uses a lightweight lexer, not a complete ECMAScript/TypeScript AST. Computed dynamic imports, template-string imports, complex syntax, package `exports` maps, and bundler-specific rules may be missed.
+- JavaScript/TypeScript uses a lightweight lexer, not the TypeScript compiler or a complete ECMAScript parser. It recognizes static imports, re-exports, literal `import()`, and literal `require()`. Computed imports, template-literal imports, parser-sensitive syntax, package `exports` maps, and bundler-specific rules may be missed. Treat unresolved edges as unknown, not as proof that no dependency exists.
 - `tsconfig.json` and `jsconfig.json` `compilerOptions.paths` and `baseUrl` are supported for literal path aliases; inherited configs and project-reference graphs are not yet resolved.
 - External dependencies are not installed or imported to improve resolution.
 - Deleted or unscanned changed files can be identified, but their incoming dependencies may no longer be reconstructable.
@@ -181,14 +201,13 @@ ImpactWeft/
 ├── .agents/skills/impactweft/   # Codex workflow
 ├── .claude/skills/impactweft/   # Claude Code workflow
 ├── .github/workflows/           # CI and release automation
-├── assets/banner.svg            # Project banner
-├── docs/                        # Research and product audit
+├── assets/                      # Banner and demo illustration
+├── benchmarks/                  # Reproducible synthetic benchmark
+├── docs/                        # Maintainer and product documentation
 ├── impactweft/                  # CLI, scanner, resolvers, impact engine, reports
 ├── tests/                       # Unit and CLI integration tests
 ├── README.md
-├── SKILL.md
-├── PLAN.md
-└── STATUS.md
+└── SKILL.md
 ```
 
 The Python import namespace, distribution, and executable all use `impactweft`.
@@ -219,11 +238,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. See [open
 
 - [Latest releases](https://github.com/timatym1/ImpactWeft/releases)
 - [Changelog](CHANGELOG.md)
-- [Competitive analysis](docs/COMPETITIVE_ANALYSIS.md)
-- [Name research](docs/NAME_RESEARCH.md)
-- [Product audit](docs/PRODUCT_AUDIT.md)
-- [Implementation plan](PLAN.md)
-- [Project status](STATUS.md)
+- [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 
 ## License

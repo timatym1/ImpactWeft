@@ -67,7 +67,7 @@ def _tokens(source: str):
 
 
 def extract_js_imports(source: str) -> list[tuple[str, int]]:
-    """Find static imports, re-exports, require(), and literal dynamic imports."""
+    """Find supported literal imports; this is not a full ECMAScript parser."""
     tokens = list(_tokens(source))
     found = []
     for index, token in enumerate(tokens):
@@ -76,6 +76,9 @@ def extract_js_imports(source: str) -> list[tuple[str, int]]:
         previous = tokens[index - 1][1]
         before = tokens[index - 2][1] if index > 1 else ""
         if previous == "(" and before in {"import", "require"}:
+            # Ignore object methods such as obj.require("./x") and obj.import("./x").
+            if index > 2 and tokens[index - 3][1] in {".", "?"}:
+                continue
             found.append((token[1], token[3]))
             continue
         if previous == "import":

@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from impactweft.imports import build_dependency_edges
+from impactweft.js_ts import extract_js_imports
 
 
 class JavaScriptResolutionTests(unittest.TestCase):
@@ -67,6 +68,14 @@ const required = require('./common');
                 root, [{"path": "main.js"}, {"path": "app/helper.mts"}]
             )
             self.assertEqual(edges[0]["target"], "app/helper.mts")
+
+    def test_ignores_property_methods_and_non_literal_dynamic_imports(self):
+        source = """obj.require('./not-a-module');
+obj.import('./also-not-a-module');
+const computed = import(`./chunk-${name}`);
+const literal = import('./literal');
+"""
+        self.assertEqual(extract_js_imports(source), [("./literal", 4)])
 
 
 if __name__ == "__main__":
