@@ -31,13 +31,25 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - name: Run unit and CLI tests
-        run: python -m unittest discover -s tests -v
+        run: |
+          python -m unittest discover -s tests -v
+          python -m compileall -q impactweft
       - name: Build source and wheel distributions
         run: |
           python -m pip install build
           python -m build
+      - name: Assert wheel contains only the new package namespace
+        run: |
+          python - <<'PY'
+          import glob
+          import zipfile
+          wheel = glob.glob("dist/*.whl")[0]
+          with zipfile.ZipFile(wheel) as archive:
+              names = archive.namelist()
+          assert any(name.startswith("impactweft/") for name in names)
+          assert not any(name.startswith("repomind/") for name in names)
+          PY
       - name: Install built wheel and smoke-test CLI
         run: |
           python -m pip install --no-deps dist/*.whl
           impactweft --version
-          repomind --version

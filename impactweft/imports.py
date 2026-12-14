@@ -1,13 +1,11 @@
 """Static import extraction and conservative local module resolution."""
 import ast
-import re
 from pathlib import Path, PurePosixPath
 
-JS_IMPORT = re.compile(
-    r"""(?:import\s+(?:[\w*\s{},]+\s+from\s+)?|export\s+[\w*\s{},]+\s+from\s+|require\()\s*['"]([^'"]+)['"]"""
-)
+from impactweft.js_ts import extract_js_imports, resolve_js_reference
+
 PYTHON_SUFFIXES = {".py", ".pyi"}
-JS_SUFFIXES = {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx"}
+JS_SUFFIXES = {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts"}
 
 
 def _read_source(path: Path) -> str:
@@ -40,7 +38,7 @@ def extract_imports(path: Path, relative_path: str) -> list[str]:
                 found.append("." * node.level + (node.module or ""))
         return sorted({item for item in found if item})
     if suffix in JS_SUFFIXES:
-        return sorted(set(JS_IMPORT.findall(source)))
+        return sorted({reference for reference, _ in extract_js_imports(source)})
     return []
 
 
@@ -127,18 +125,6 @@ def _python_targets(relative_path: str, spec: tuple, known: set[str],
     return sorted(unique) or [(reference, None, line)]
 
 
-def _resolve_js_reference(relative_path: str, reference: str, known: set[str]) -> str | None:
-    if not reference.startswith("."):
-        return None
-    base = (PurePosixPath(relative_path).parent / reference).as_posix()
-    candidates = [
-        base,
-        *(base + ext for ext in (".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs")),
-        *(base + "/index" + ext for ext in (".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs")),
-    ]
-    return next((candidate for candidate in candidates if candidate in known), None)
-
-
 def build_dependency_edges(root: Path, scanned_files: list[dict]) -> list[dict]:
     """Resolve supported local Python and JS/TS imports to scanned source files."""
     known = {item["path"] for item in scanned_files}
@@ -157,12 +143,11 @@ def build_dependency_edges(root: Path, scanned_files: list[dict]) -> list[dict]:
                         "resolver": "python-ast"
                     })
         elif suffix in JS_SUFFIXES:
-            for match in JS_IMPORT.finditer(source):
-                reference = match.group(1)
-                target = _resolve_js_reference(rel, reference, known)
+            for reference, line in extract_js_imports(source):
+                target = resolve_js_reference(root, rel, reference, known)
                 edges.append({
                     "source": rel, "reference": reference, "target": target,
-                    "line": source.count("\n", 0, match.start()) + 1,
-                    "resolved": target is not None, "resolver": "js-ts-regex"
+                    "line": line,
+                    "resolved": target is not None, "resolver": "js-ts-lexer"
                 })
     return edges

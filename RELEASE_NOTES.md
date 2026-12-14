@@ -1,39 +1,39 @@
-# ImpactWeft v0.4.1
-
-This is the complete ImpactWeft brand migration release. It supersedes the interim v0.4.0 metadata release.
+# ImpactWeft v0.5.0
 
 ## Highlights
 
-- Adopt ImpactWeft consistently across the project identity, README, SVG banner, documentation, and release workflow.
-- Publish the `impactweft` Python distribution.
-- Add `impactweft` as the primary CLI command.
-- Preserve `repomind` as a compatibility command and Python module namespace.
-- Rename generated reports to `impactweft-report.md` and `impactweft-report.json`.
-- Rename Codex and Claude Code Skill directories and metadata.
-- Add issue and pull-request templates.
-- Replace the generic security-policy placeholder with project-specific guidance.
+- Move the Python package namespace to `impactweft`; remove the former `repomind` package and CLI alias.
+- Replace regex-based JavaScript/TypeScript import matching with a lightweight token scanner.
+- Detect static imports, re-exports, literal dynamic imports, and literal `require()` calls while ignoring comments.
+- Resolve relative paths, common extensions, `index.*` barrels, and literal aliases configured through tsconfig/jsconfig `paths` and `baseUrl`.
+- Add regression coverage for aliases, barrel files, comments, dynamic imports, and `.mts` modules.
+- Prepare manual PyPI Trusted Publishing through GitHub Actions OIDC.
+- Add a clearly labelled illustrative README demo graphic.
 
 ## Install
 
-~~~bash
-git clone https://github.com/timatym1/ImpactWeft.git
-cd ImpactWeft
-python -m pip install .
-impactweft --version
-~~~
+After the package is published to PyPI:
+
+```bash
+pipx install impactweft
+# or
+uv tool install impactweft
+# one-shot
+uvx impactweft --version
+```
 
 ## Compatibility
 
 - Python 3.10+
-- No runtime third-party dependencies.
-- Existing `repomind` command and `repomind` Python module namespace remain available.
-- Git is needed only for `--git-diff`.
-- Graphviz is optional and needed only to render DOT output.
+- No third-party runtime dependencies.
+- Git is required only for `--git-diff`.
+- Graphviz is optional and required only to render DOT output.
 
 ## Known limitations
 
-- Python namespace packages and runtime path changes may be missed.
-- JavaScript/TypeScript import extraction remains regex-based.
-- Dynamic imports, aliases, TypeScript path mappings, and framework-specific resolution may be missed.
-- Impact results are static-import review evidence, not proof of runtime behavior.
+- The JS/TS scanner is a lightweight lexer, not a complete ECMAScript/TypeScript parser.
+- Computed dynamic imports, template-literal imports, inherited tsconfig chains, project references, package exports maps, and bundler-specific resolution are not implemented.
+- Python namespace packages and runtime path mutation are not resolved.
+- Static import evidence is not proof of runtime execution.
 - ImpactWeft is not a vulnerability scanner and does not calculate a calibrated risk score.
+- The demo SVG is an illustration, not a captured terminal recording.

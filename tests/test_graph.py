@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from repomind.graph import write_dot
+from impactweft.graph import write_dot
 
 
 class GraphTests(unittest.TestCase):

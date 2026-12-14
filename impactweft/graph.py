@@ -7,7 +7,7 @@ def to_dot(files: list[dict], edges: list[dict]) -> str:
     lines = [
         "digraph dependencies {",
         "  rankdir=LR;",
-        '  graph [label="RepoMind dependency graph", labelloc="t"];',
+        '  graph [label="ImpactWeft dependency graph", labelloc="t"];',
         '  node [shape=box, style="rounded"];',
     ]
     for item in sorted(files, key=lambda value: value["path"]):

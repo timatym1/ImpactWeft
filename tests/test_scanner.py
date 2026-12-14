@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from repomind.scanner import detect_stack, scan_repository
+from impactweft.scanner import detect_stack, scan_repository
 
 class ScannerTests(unittest.TestCase):
     def test_scans_and_ignores_generated_directories(self):
@@ -24,7 +24,7 @@ class ScannerTests(unittest.TestCase):
     def test_skips_symlink_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
-            outside=root.parent/"repomind-outside-test.txt"
+            outside=root.parent/"impactweft-outside-test.txt"
             outside.write_text("outside")
             try:
                 (root/"linked.txt").symlink_to(outside)

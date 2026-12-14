@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "impactweft"
-version = "0.4.1"
+version = "0.5.0"
 description = "Local-first dependency impact analysis with traceable static-import evidence."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -32,8 +32,7 @@ Issues = "https://github.com/timatym1/ImpactWeft/issues"
 Changelog = "https://github.com/timatym1/ImpactWeft/blob/main/CHANGELOG.md"
 
 [project.scripts]
-impactweft = "repomind.cli:main"
-repomind = "repomind.cli:main"
+impactweft = "impactweft.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["repomind*"]
+include = ["impactweft*"]

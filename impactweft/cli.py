@@ -3,13 +3,13 @@ import argparse
 import sys
 from pathlib import Path
 
-from repomind import __version__
-from repomind.git_changes import collect_changed_paths
-from repomind.graph import write_dot
-from repomind.impact import analyze_change_impact
-from repomind.imports import build_dependency_edges
-from repomind.report import build_report, write_reports
-from repomind.scanner import detect_stack, scan_repository
+from impactweft import __version__
+from impactweft.git_changes import collect_changed_paths
+from impactweft.graph import write_dot
+from impactweft.impact import analyze_change_impact
+from impactweft.imports import build_dependency_edges
+from impactweft.report import build_report, write_reports
+from impactweft.scanner import detect_stack, scan_repository
 
 
 def make_parser() -> argparse.ArgumentParser:
