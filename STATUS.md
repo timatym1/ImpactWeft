@@ -14,10 +14,13 @@ Local-first, evidence-backed codebase intelligence for AI coding agents, centere
 - [x] GitHub Actions matrix for Python 3.10, 3.11, and 3.12
 - [x] Deterministic direct/transitive change-impact engine
 - [x] CLI `--changed` support with repeated paths
+- [x] Normalize safe relative changed paths and reject traversal
 - [x] Reject unknown changed paths
 - [x] Report impact evidence scope and limitations
-- [ ] Run the complete test suite against the latest commit
-- [ ] Verify latest GitHub Actions run
+- [x] Competitive analysis and product positioning document
+- [x] Package version synchronized to 0.2.0
+- [x] Run 14 tests in the available local verification mirror
+- [x] Verify GitHub Actions on Python 3.10, 3.11, and 3.12 (all passed)
 - [ ] Resolve Python imports to local modules
 - [ ] Export dependency graph as DOT
 - [ ] Add Git diff path discovery
@@ -35,7 +38,9 @@ Local-first, evidence-backed codebase intelligence for AI coding agents, centere
 - Actual Skill discovery in Codex and Claude Code has not been validated.
 
 ## Verification
-The latest code and documentation changes are committed to GitHub. Fresh local and CI verification is still required before calling this iteration complete.
+- Local verification mirror: 14 tests passed.
+- GitHub Actions run [49254433028](https://github.com/timatym1/RepoMind/actions/runs/49254433028): passed on Python 3.10, 3.11, and 3.12.
+- Verified CI head commit: `c7dc04dbffc59ca48b95a08dd9a88a27af457999`.
 
 ## Next step
-Run the full test suite and verify the GitHub Actions matrix for the latest commit.
+Resolve Python imports to local modules, then add DOT graph export and Git diff discovery.
