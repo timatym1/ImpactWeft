@@ -7,23 +7,31 @@
 
 | Area | Observed state | Recommendation |
 |---|---|---|
-| Visibility | Private | Keep private while validating the product; publish only when ready. |
+| Visibility | Private | Keep private until public-launch checks and owner intent are clear. |
 | Default branch | main | Keep main as the release source. |
-| Branch protection | Not enabled at last audit | Require CI checks and pull-request review before public launch. |
-| Stars | 0 at last audit | Not a quality signal for a private project. |
-| Open issues / PRs | 0 / 0 at last audit | Add issue templates before inviting contributors. |
+| Branch protection | Not enabled at last audit | Require the test workflow before merging to main. |
 | Description | Configured | Describes static dependency analysis and change-impact mapping for Python, JavaScript, and TypeScript. |
-| Topics | Configured | Includes change-impact, dependency-graph, static-analysis, code-intelligence, Python, JavaScript, TypeScript, CLI, Git, and Graphviz topics. |
+| Topics | Configured | Covers change-impact, dependency-graph, static-analysis, code intelligence, Python, JavaScript, TypeScript, CLI, Git, and Graphviz. |
 | License | MIT | Present. |
-| CI | Python 3.10, 3.11, 3.12 | Rebrand commit must pass the matrix before v0.4.1 publication. |
-| Release | v0.4.0 interim | Metadata rename only; v0.4.1 contains the complete brand migration. |
-| Package registry | Not published | PyPI publication remains a separate release task. |
+| CI | Python 3.10, 3.11, 3.12 | Unit tests, package installation, and both CLI smoke checks run in the matrix. |
+| Release | v0.4.1 | Complete ImpactWeft brand migration published after CI passed. |
+| Package registry | Not published | PyPI publication remains a separate, deliberate release task. |
+| Dependency updates | Dependabot configured | Weekly checks cover pip and GitHub Actions. |
 
 ## Code and architecture review
 
 The code is split by responsibility: scanner, import resolution, impact traversal, Git integration, graph export, report serialization, and CLI orchestration. Runtime code uses the Python standard library.
 
 The key product differentiator is evidence provenance. Resolved dependency edges carry source file, import expression, line, target, and resolver identity. Impact reports expose the chain behind each affected file.
+
+## Repository hardening changes
+
+- The test workflow now requests only `contents: read`.
+- Checkout does not persist credentials into later build steps.
+- CI runs have a bounded timeout and cancel superseded runs for the same branch or pull request.
+- Python test coverage remains on 3.10, 3.11, and 3.12.
+- Dependabot checks Python and GitHub Actions dependencies weekly.
+- Package metadata exposes Homepage, Repository, Issues, and Changelog links.
 
 ## Risks and limitations
 
@@ -33,21 +41,23 @@ The key product differentiator is evidence provenance. Resolved dependency edges
 - Git changes to deleted files can be identified, but dependencies into deleted modules cannot be fully reconstructed.
 - No vulnerability detection, secret scanning, call graph, test mapping, or calibrated risk score is implemented.
 - Actual Skill discovery has not been validated in Codex or Claude Code.
-- Repository settings still need manual hardening.
+- Branch protection and the GitHub About Website field still need owner-side configuration.
+- PyPI package-name availability and clean installation from a built distribution have not been verified.
 
-## Recommended GitHub hardening
+## Recommended next actions
 
-1. Set repository description and focused topics.
-2. Enable branch protection for main with required CI checks.
-3. Add issue and pull-request templates.
-4. Add Dependabot configuration if workflow dependencies expand.
-5. Validate Codex and Claude Code Skill install paths.
-6. Verify clean installation from the published package before PyPI release.
+1. Verify the CI run triggered by the hardening changes.
+2. Enable branch protection or a ruleset for main and require the test workflow.
+3. Update the GitHub About Website field to the v0.4.1 release:
+   https://github.com/timatym1/ImpactWeft/releases/tag/v0.4.1
+4. Validate Codex and Claude Code Skill discovery in their actual host applications.
+5. Build and inspect wheel/sdist artifacts, test a clean installation, and check PyPI name availability before publishing.
+6. Add test-to-source mapping only after building a measurable evaluation set.
 
 ## Verification evidence
 
-- Previous v0.3.0 tests: https://github.com/timatym1/ImpactWeft/actions/runs/49259671287
-- Previous release workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49259739106
-- Previous release: https://github.com/timatym1/ImpactWeft/releases/tag/v0.3.0
+- Complete rebrand CI matrix: https://github.com/timatym1/ImpactWeft/actions/runs/49266059015
+- Latest documentation CI before hardening: https://github.com/timatym1/ImpactWeft/actions/runs/49266414499
+- v0.4.1 release: https://github.com/timatym1/ImpactWeft/releases/tag/v0.4.1
 
-Repository description and topics are configured. The Website field still points to the v0.3.0 release and should be updated to v0.4.1. Branch protection remains disabled.
+The latest hardening commits must pass their newly triggered CI runs before these changes are considered verified.
