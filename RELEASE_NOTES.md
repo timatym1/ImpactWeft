@@ -7,7 +7,7 @@ This is the complete ImpactWeft brand migration release. It supersedes the inter
 - Adopt ImpactWeft consistently across the project identity, README, SVG banner, documentation, and release workflow.
 - Publish the `impactweft` Python distribution.
 - Add `impactweft` as the primary CLI command.
-- Preserve `repomind` as a compatibility command and Python module namespace.
+- Preserve `impactweft` as a compatibility command and Python module namespace.
 - Rename generated reports to `impactweft-report.md` and `impactweft-report.json`.
 - Rename Codex and Claude Code Skill directories and metadata.
 - Add issue and pull-request templates.
@@ -26,7 +26,7 @@ impactweft --version
 
 - Python 3.10+
 - No runtime third-party dependencies.
-- Existing `repomind` command and `repomind` Python module namespace remain available.
+- Existing `impactweft` command and `impactweft` Python module namespace remain available.
 - Git is needed only for `--git-diff`.
 - Graphviz is optional and needed only to render DOT output.
 
