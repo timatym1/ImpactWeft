@@ -72,7 +72,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - Version metadata `0.6.0` is merged into `main`.
 - `RELEASE_NOTES.md` contains the v0.6.0 release notes consumed by the automatic GitHub Release workflow.
 - `.github/workflows/release.yml` creates a GitHub Release after successful `main` tests.
-- `.github/workflows/publish-pypi.yml` is a manual Trusted Publishing workflow. After the `v0.6.0` tag exists, dispatch it with input `tag=v0.6.0`; it checks the tag/version match, builds distributions, runs Twine validation, and publishes through PyPI OIDC.
+- `.github/workflows/publish-pypi.yml` supports both a published GitHub Release and manual dispatch; it checks tag/version equality, builds distributions, runs Twine validation, and publishes through PyPI Trusted Publishing (OIDC).
 - PyPI publication of `0.6.0` has not been performed or verified.
 - No PyPI API token is stored in the repository.
 - Repository visibility is private; review commit history for secrets/private data before considering any visibility change.
@@ -81,7 +81,7 @@ Local-first dependency impact analysis that explains supported change paths with
 
 1. Merge PR #16 after final CI verification.
 2. Confirm the automatic `v0.6.0` GitHub Release was created after the `main` CI run.
-3. Dispatch `publish-pypi.yml` with `tag=v0.6.0` and verify the published package from a clean environment.
+3. Confirm the `publish-pypi.yml` release-triggered workflow succeeds and verify the published package from a clean environment.
 4. Verify Codex and Claude Code Skill discovery in their actual host applications.
 5. Add broader JS/TS fixture coverage before expanding supported syntax claims.
 6. Add a branch ruleset requiring the Python test matrix.
