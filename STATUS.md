@@ -4,23 +4,29 @@
 
 A local-first dependency impact engine that explains supported change paths with static-import evidence.
 
-## v0.4.0 rebrand checklist
+## v0.4.1 rebrand checklist
 
 - [x] Adopt ImpactWeft as the public product and repository name.
 - [x] Rename Python distribution metadata to impactweft.
 - [x] Add the impactweft CLI entry point.
 - [x] Preserve repomind command and Python namespace for compatibility.
 - [x] Rename generated report files to impactweft-report.md and impactweft-report.json.
-- [x] Refresh professional README and SVG banner.
+- [x] Refresh professional README, SVG banner, and changelog.
 - [x] Rename Codex and Claude Code Skill directories and metadata.
 - [x] Update competitive research, name research, product audit, plan, and release notes.
+- [x] Add issue and pull-request templates.
 - [x] Replace generic SECURITY.md placeholder with project-specific guidance.
-- [ ] CI verification of the rebrand commit (Python 3.10, 3.11, 3.12).
-- [ ] Confirm automated GitHub Release v0.4.0 after successful CI.
+- [ ] Verify final rebrand commit on Python 3.10, 3.11, and 3.12 CI.
+- [ ] Confirm automated GitHub Release v0.4.1 after successful CI.
 
-## Previous release
+## Release history
 
+- v0.4.1: complete brand migration; release pending CI.
+- v0.4.0: interim metadata-only package rename, superseded by v0.4.1.
 - v0.3.0: https://github.com/timatym1/ImpactWeft/releases/tag/v0.3.0
+
+## v0.3.0 verification history
+
 - Release commit: `2bf32efe7101e023ef868d90f09045d75204c10c`
 - Historical CI: https://github.com/timatym1/ImpactWeft/actions/runs/49259671287
 - Historical release workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49259739106
@@ -53,13 +59,13 @@ A local-first dependency impact engine that explains supported change paths with
 - Visibility: private.
 - Default branch: main.
 - Branch protection is not enabled.
-- Repository description and GitHub topics have not yet been updated.
+- Repository description is configured; GitHub topics still need to be added.
 - MIT license is present.
 - Python distribution name is impactweft; Python module namespace repomind is retained for compatibility.
 
 ## Next steps
 
-1. Set repository description and focused GitHub topics in repository settings.
+1. Add focused GitHub topics in repository settings.
 2. Enable branch protection and require the CI check on main.
 3. Validate Skill discovery in real Codex and Claude Code installations.
 4. Add test-to-source mapping only after building a measurable evaluation set.
