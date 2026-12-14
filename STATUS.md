@@ -1,39 +1,41 @@
-# RepoMind Status
+# ImpactWeft Status
 
 ## Goal
 
 A local-first dependency impact engine that explains supported change paths with static-import evidence.
 
-## v0.3.0 checklist
+## v0.4.0 rebrand checklist
 
-- [x] Bounded local scanner and stack detection
-- [x] Python AST import extraction
-- [x] Conservative Python module/package resolution
-- [x] JS/TS relative import extraction and resolution
-- [x] Source-line and resolver provenance on dependency edges
-- [x] Direct/transitive impact with evidence chains
-- [x] Git changed-path discovery for staged, unstaged, deleted, and untracked files
-- [x] Base-ref comparison
-- [x] Graphviz DOT export
-- [x] JSON and Markdown reports
-- [x] Codex and Claude Code Skill updates
-- [x] CLI version flag
-- [x] Package version synchronized to 0.3.0
-- [x] Release automation gated on successful tests
-- [x] 27 local unit and CLI tests pass
-- [x] Local compileall and CLI version smoke checks
-- [x] SVG XML validation
-- [x] GitHub Actions Python 3.10, 3.11, and 3.12 matrix passed
-- [x] Package installation and installed CLI smoke test passed
-- [x] GitHub Release v0.3.0 published
+- [x] Adopt ImpactWeft as the public product and repository name.
+- [x] Rename Python distribution metadata to impactweft.
+- [x] Add the impactweft CLI entry point.
+- [x] Preserve repomind command and Python namespace for compatibility.
+- [x] Rename generated report files to impactweft-report.md and impactweft-report.json.
+- [x] Refresh professional README and SVG banner.
+- [x] Rename Codex and Claude Code Skill directories and metadata.
+- [x] Update competitive research, name research, product audit, plan, and release notes.
+- [x] Replace generic SECURITY.md placeholder with project-specific guidance.
+- [ ] CI verification of the rebrand commit (Python 3.10, 3.11, 3.12).
+- [ ] Confirm automated GitHub Release v0.4.0 after successful CI.
 
-## Release
+## Previous release
 
-- Release: https://github.com/timatym1/RepoMind/releases/tag/v0.3.0
-- Tag: v0.3.0
+- v0.3.0: https://github.com/timatym1/ImpactWeft/releases/tag/v0.3.0
 - Release commit: `2bf32efe7101e023ef868d90f09045d75204c10c`
-- Tests workflow: https://github.com/timatym1/RepoMind/actions/runs/49259671287
-- Release workflow: https://github.com/timatym1/RepoMind/actions/runs/49259739106
+- Historical CI: https://github.com/timatym1/ImpactWeft/actions/runs/49259671287
+- Historical release workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49259739106
+
+## Current capabilities
+
+- Bounded local scanner and stack detection.
+- Python AST import extraction and conservative regular-package resolution.
+- Heuristic JavaScript/TypeScript relative import extraction and resolution.
+- Source-line and resolver provenance on dependency edges.
+- Direct/transitive impact with evidence chains.
+- Git changed-path discovery for staged, unstaged, deleted, and untracked files.
+- Optional base-ref comparison.
+- Graphviz DOT export and JSON/Markdown reports.
+- Codex and Claude Code Skill instructions.
 
 ## Current limitations
 
@@ -42,21 +44,23 @@ A local-first dependency impact engine that explains supported change paths with
 - Dynamic imports, aliases, TypeScript path mappings, and framework-specific resolution may be missed.
 - Deleted or unscanned changed files are shown, but dependencies into deleted modules cannot be fully reconstructed.
 - Impact paths represent static imports, not runtime execution proof.
-- No vulnerability detection, secret scanning, or calibrated risk scoring is implemented.
+- No vulnerability detection, secret scanning, call graph, test mapping, or calibrated risk scoring is implemented.
 - Actual Codex Skill discovery and Claude Code Skill discovery have not been validated.
 
 ## GitHub repository audit
 
-- Repository remains private.
-- Default branch: main; one branch; branch protection is not enabled.
-- Stars: 0; open issues: 0; open pull requests: 0.
-- Repository description and GitHub topics are still unset.
+- Repository: https://github.com/timatym1/ImpactWeft
+- Visibility: private.
+- Default branch: main.
+- Branch protection is not enabled.
+- Repository description and GitHub topics have not yet been updated.
 - MIT license is present.
-- Repository and package name remain RepoMind pending brand approval.
+- Python distribution name is impactweft; Python module namespace repomind is retained for compatibility.
 
 ## Next steps
 
-1. Decide whether to adopt ImpactWeft as the public product name.
-2. Add GitHub repository description and topics before making the repository public.
+1. Set repository description and focused GitHub topics in repository settings.
+2. Enable branch protection and require the CI check on main.
 3. Validate Skill discovery in real Codex and Claude Code installations.
 4. Add test-to-source mapping only after building a measurable evaluation set.
+5. Publish to PyPI only after a clean-install review and package-name availability check.
