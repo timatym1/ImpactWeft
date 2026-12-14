@@ -69,7 +69,7 @@ Local-first dependency impact analysis that explains supported change paths with
 
 - PR #19 Python 3.10/3.11/3.12 matrix, unit/CLI tests, package build, wheel install, demo fixture, PyPI clean-install check, Flask impact assertions, and SVG validation passed: https://github.com/timatym1/ImpactWeft/actions/runs/49315079703
 - PR #20 release-candidate matrix and impact workflow passed: https://github.com/timatym1/ImpactWeft/actions/runs/49316630921 and https://github.com/timatym1/ImpactWeft/actions/runs/49316630937.
-- Main run for 0.6.1 commit: all Python 3.10/3.11/3.12 matrix jobs passed; demo refresh was still running at the last check: https://github.com/timatym1/ImpactWeft/actions/runs/49316751740.
+- Main run for 0.6.1 commit: Python 3.10/3.11/3.12 tests, source/wheel build, wheel install, CLI smoke test, demo fixture, and Flask impact assertions passed. The PyPI check explicitly reported 0.6.1 was not published; the demo refresh job was cancelled during recording: https://github.com/timatym1/ImpactWeft/actions/runs/49316751740.
 - PR #19 isolated impact analysis and artifact-based comment workflow passed: https://github.com/timatym1/ImpactWeft/actions/runs/49315079634
 - Merged-main CI run #179: https://github.com/timatym1/ImpactWeft/actions/runs/49315214330
 - Merged-main run #179 completed successfully, including all Python matrix jobs and the real Flask demo refresh: https://github.com/timatym1/ImpactWeft/actions/runs/49315214330.
@@ -84,7 +84,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - GitHub tag `v0.6.1` exists and points to package metadata version `0.6.1`.
 - The `publish-pypi.yml` workflow is manual (`workflow_dispatch`), validates that the tag matches `pyproject.toml`, builds and checks distributions, publishes through PyPI Trusted Publishing, then performs a clean install check.
 - The connected GitHub actions available in this session do not include workflow dispatch. Therefore the PyPI publish job was not started from this session.
-- The existing status before this audit recorded PyPI `0.6.1` as unpublished. Current live PyPI availability could not be independently verified in this session.
+- Workflow run 49316751740 queried the PyPI JSON API and explicitly reported `ImpactWeft 0.6.1 is not published yet`; the clean PyPI install was skipped. This is the latest direct publication check available in this session.
 - No PyPI API token is stored in the repository.
 
 ## Public-readiness checklist
@@ -116,6 +116,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Reviewed `README.md`, `pyproject.toml`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `STATUS.md`, and the test, release, and PyPI publishing workflows.
 - [x] Reviewed CLI, scanner, Python/JS import extraction, JS/TS resolver, path handling, Git change discovery, impact traversal, risk scoring, and Markdown/JSON/HTML report code.
 - [x] Reviewed available CLI, scanner, and JS/TS regression test files.
+- [x] Inspected the Python 3.12 job logs for run 49316751740 and confirmed the 0.6.1 PyPI check reported the version was not published.
 - [x] Opened Issue #21: https://github.com/timatym1/ImpactWeft/issues/21 (monorepo package dependency declarations are incorrectly merged across package boundaries).
 - [x] Opened Issue #22: https://github.com/timatym1/ImpactWeft/issues/22 (`max_files` does not bound traversal or prune ignored directories).
 - [ ] Run the full test suite and build from a fresh checkout in an execution environment. This session had GitHub file/issue access but no repository checkout or test runner.
