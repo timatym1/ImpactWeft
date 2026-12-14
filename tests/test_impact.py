@@ -20,7 +20,7 @@ class ChangeImpactTests(unittest.TestCase):
         self.assertEqual(result["affected_files"], 3)
         self.assertEqual(result["confidence"], "static-import-graph-only")
 
-    def test_deduplicates_changed_paths_and_ignores_unknown_paths(self):
+    def test_deduplicates_changed_paths_and_preserves_unique_inputs(self):
         result = analyze_change_impact(
             ["src/store.py", "src/store.py", "missing.py"], self.edges
         )
