@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "impactweft"
 version = "0.5.0"
-description = "Local-first dependency impact analysis with traceable static-import evidence."
+description = "Local-first dependency impact analysis for AI-assisted code review, with traceable import evidence."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = []
-keywords = ["dependency-analysis", "change-impact", "static-analysis", "python", "javascript", "typescript"]
+keywords = ["ai-agents", "code-review", "pull-request", "dependency-analysis", "change-impact", "static-analysis", "python", "javascript", "typescript"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
