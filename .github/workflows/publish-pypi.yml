@@ -1,10 +1,12 @@
 name: publish-pypi
 
 on:
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       tag:
-        description: "CI-verified release tag, for example v0.5.0"
+        description: "CI-verified release tag, for example v0.6.0"
         required: true
         type: string
 
@@ -13,18 +15,18 @@ permissions:
 
 jobs:
   publish:
-    if: startsWith(inputs.tag, 'v')
+    if: github.event_name == 'release' || startsWith(inputs.tag, 'v')
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/impactweft
+      url: https://pypi.org/project/impactweft/
     permissions:
       id-token: write
     steps:
       - name: Check out the tagged release
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag }}
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
           persist-credentials: false
 
       - name: Set up Python
@@ -33,8 +35,10 @@ jobs:
           python-version: "3.12"
 
       - name: Verify tag matches package version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
-          python - "${{ inputs.tag }}" <<'PY'
+          python - "$RELEASE_TAG" <<'PY'
           import sys
           import tomllib
           from pathlib import Path
