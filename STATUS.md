@@ -12,7 +12,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Merge README/visual refresh PR #6 and published-package smoke-test PR #7.
 - [x] README install path uses `python -m pip install impactweft`.
 - [x] Real terminal demo recorded from an actual CLI session in GitHub Actions.
-- [ ] Regenerate `assets/demo.gif` from the pinned Pallets Flask source snapshot after merge.
+- [ ] Regenerate `assets/demo.gif` from the pinned Pallets Flask source snapshot after merge; scan the package root under `src/` because the repository's `src/` directory is a namespace container.
 - [x] README banner and architecture illustration refreshed as source SVG assets.
 - [x] Remove outdated source-only/PyPI-not-available messaging.
 - [x] Fix stale `repomind` development instructions in CONTRIBUTING.
