@@ -20,6 +20,7 @@ class HtmlReportTests(unittest.TestCase):
         self.assertIn("src/store.py", output)
         self.assertIn("sample &lt;repo&gt;", output)
         self.assertNotIn("https://", output)
+        self.assertIn("String.fromCharCode(10)", output)
 
 
 if __name__ == "__main__":
