@@ -10,8 +10,6 @@
   <a href="https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml"><img src="https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://github.com/timatym1/ImpactWeft/releases"><img src="https://img.shields.io/github/v/release/timatym1/ImpactWeft?display_name=tag" alt="Latest release"></a>
   <a href="https://github.com/timatym1/ImpactWeft/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB" alt="Python 3.10+"></a>
-  <a href="https://github.com/timatym1/ImpactWeft"><img src="https://img.shields.io/badge/runtime%20dependencies-zero-brightgreen" alt="Zero runtime dependencies"></a>
 </p>
 
 <p align="center">
@@ -22,7 +20,7 @@
 
 ---
 
-## Understand the blast radius before you change the code.
+## Before an AI agent or PR changes a file, see what depends on it.
 
 ImpactWeft scans a local codebase, resolves supported static imports, and traces which files depend on a changed file. Instead of returning an unexplained list, it records the import statement, source line, resolver, and dependency chain behind each result.
 
@@ -40,30 +38,34 @@ It is built for developers and coding agents that need a fast, reviewable change
 
 ## Demo
 
-![ImpactWeft CLI and evidence graph demo](assets/demo.svg)
+![ImpactWeft real CLI terminal recording](assets/demo.gif)
 
-The graphic is an illustrative walkthrough of the report format, not a captured execution session. The command examples below are runnable against a local repository.
+This recording is generated from an actual ImpactWeft CLI run against a small sample repository in CI. The fixture is synthetic; the terminal output is real.
 
 ## Benchmark
 
-Run a reproducible synthetic benchmark from the repository root:
+Run reproducible benchmarks from the repository root:
 
 ```bash
+# 1,000-file linear dependency chain
 python benchmarks/benchmark_scan.py --files 1000
-# Or measure a real checkout without executing its code:
+
+# 1,000 files, up to 20 imports per file (dense dependency DAG)
+python benchmarks/benchmark_scan.py --files 1000 --fan-in 20
+
+# Measure a real checkout without executing its code
 python benchmarks/benchmark_scan.py --path .
 ```
 
-It reports scan, dependency-graph, and impact-analysis timings, plus file and edge counts. CI runs both the generated 1,000-file chain and the ImpactWeft repository snapshot on Python 3.12. The synthetic workload is not a production-repository study; repository snapshots vary in size and composition. Timings depend on the runner and must not be read as a performance guarantee.
+The benchmark reports scan, dependency-graph, and impact-analysis timings, file counts, resolved edges, and affected files. CI runs all three workloads on Python 3.12. The synthetic graphs exercise different shapes but are not substitutes for representative production repositories. Timings depend on the runner and are not a performance guarantee or SLA.
 
-A single CI run on 2026-12-14 (Ubuntu, CPython 3.12.16) measured:
+**CI baselines (Ubuntu, CPython 3.12.16, single run):**
 
-| Workload | Files | Resolved edges | Affected files | Scan | Graph | Impact | Total |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Synthetic import chain | 1,000 | 999 | 999 | 0.040 s | 0.031 s | 0.116 s | 0.187 s |
-| ImpactWeft checkout | 34 | 37 | 10 | 0.009 s | 0.015 s | 0.00005 s | 0.024 s |
+- **Linear chain:** 1,000 files, 999 resolved edges, 999 affected files; **0.471 s total** (scan 0.154 s, graph 0.099 s, impact 0.218 s).
+- **Dense DAG:** 1,000 files, up to 20 imports per file, 19,790 resolved edges, 999 affected files; **0.396 s total** (scan 0.158 s, graph 0.215 s, impact 0.023 s).
+- **ImpactWeft checkout:** 34 files, 86 references (37 resolved), 10 affected files; **0.053 s total** (scan 0.028 s, graph 0.025 s, impact 0.00007 s).
 
-These are single-run baselines on a GitHub-hosted runner, not production-repository results, a performance guarantee, or an SLA. Run the benchmark on the repository you care about before drawing conclusions.
+These are single-run synthetic/self-repository baselines, not production-repository claims or performance guarantees. Runner load and repository composition affect timings. Run the benchmark on the repository you care about before drawing conclusions.
 
 ## How it works
 
@@ -124,7 +126,7 @@ python -m pip install "git+https://github.com/timatym1/ImpactWeft.git"
 
 ### Install from PyPI
 
-> **Not published yet.** The first PyPI upload has not been confirmed. Until the package page and clean-install check are available, use the source installation above.
+PyPI installation is not available yet. Use the source installation above until the first upload and clean-install check are complete.
 
 ### Analyze a repository
 
@@ -161,7 +163,7 @@ impactweft ./my-project \
 
 The output directory contains `impactweft-report.md`, `impactweft-report.json`, and optionally `dependencies.dot`.
 
-The Python package and CLI are both named `impactweft`. The former `repomind` namespace was removed in v0.5.0.
+The Python package, distribution, and CLI are named `impactweft`.
 
 ## Reading the evidence
 
@@ -192,7 +194,7 @@ ImpactWeft is deliberately conservative. It reports what it can support and leav
 - **Codex:** `.agents/skills/impactweft/`
 - **Claude Code:** `.claude/skills/impactweft/`
 
-The root `SKILL.md` is the canonical workflow. Platform-specific copies should stay synchronized. Skill discovery has not yet been validated in every host installation.
+The root `SKILL.md` is the canonical workflow. Platform-specific copies are included for convenience. CI checks the files and package contents; it does not verify discovery behavior inside every host application.
 
 ## Project structure
 
@@ -201,7 +203,7 @@ ImpactWeft/
 ├── .agents/skills/impactweft/   # Codex workflow
 ├── .claude/skills/impactweft/   # Claude Code workflow
 ├── .github/workflows/           # CI and release automation
-├── assets/                      # Banner and demo illustration
+├── assets/                      # Banner and demo media
 ├── benchmarks/                  # Reproducible synthetic benchmark
 ├── docs/                        # Maintainer and product documentation
 ├── impactweft/                  # CLI, scanner, resolvers, impact engine, reports

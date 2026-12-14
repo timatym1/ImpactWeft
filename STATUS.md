@@ -49,15 +49,15 @@ A local-first dependency impact engine that explains supported change paths with
 - Python namespace packages and runtime path mutation are not resolved.
 - Static import evidence is not proof of runtime execution.
 - No vulnerability detection, secret scanning, call graph, test mapping, or calibrated risk scoring is implemented.
-- The demo SVG is illustrative, not a real captured terminal recording.
+- A real terminal recording workflow has been added to CI; it has not run on main yet, so `assets/demo.gif` is pending verification.
 
 ## Public-readiness audit (2026-12-14)
 
 - [x] Check repository visibility via the GitHub API; current state is private.
-- [x] Replace the dynamic GitHub license badge with a stable MIT badge.
+- [x] Keep only CI, release, and MIT badges; state Python support and zero runtime dependencies in prose.
 - [x] Put the working source installation ahead of the PyPI section in README.
-- [x] Add a reproducible synthetic Python import-chain benchmark and support benchmarking an existing repository checkout.
-- [x] Add both benchmark modes to the Python 3.12 CI job.
+- [x] Add reproducible linear and dense synthetic Python dependency graph benchmarks and support benchmarking an existing repository checkout.
+- [x] Add all three benchmark modes to the Python 3.12 CI job.
 - [x] Ignore property-method calls such as `obj.require()` and `obj.import()` in JS/TS import extraction.
 - [x] Add regression coverage for property methods and non-literal dynamic imports.
 - [x] Initial audit CI passed on Python 3.10, 3.11, and 3.12; 31 unit/CLI tests passed.
@@ -66,22 +66,27 @@ A local-first dependency impact engine that explains supported change paths with
 - [x] Re-run CI after adding the repository-snapshot benchmark mode and inspect both outputs.
 - [x] Record the single-run CI baselines in README with explicit synthetic/self-repository caveats.
 - [x] Clarify JS/TS lexer boundaries in the root, Codex, and Claude Code skills.
+- [x] Sharpen the README opening around the AI-agent/PR change-review use case.
+- [x] Replace wide benchmark table with compact workload summaries.
+- [x] Remove early sponsorship links and GitHub funding configuration.
+- [x] Replace the illustrative demo SVG with a CI-generated terminal recording workflow and reproducible fixture script.
 - [ ] Confirm the first PyPI upload and clean installation from the package index.
+- [ ] Merge the public-facing polish PR, then verify the CI-generated terminal GIF and dense-graph benchmark output.
 - [ ] Record a real terminal demo after package installation is verified.
 
 ## Repository state
 
 - Repository: https://github.com/timatym1/ImpactWeft
 - Default branch: main.
-- Repository visibility is currently private (confirmed from GitHub repository metadata at 2026-12-14T12:10Z). Public launch is blocked until the owner explicitly changes visibility.
+- Repository visibility is currently private (confirmed from GitHub repository metadata at 2026-12-14T17:18+05:00). The GitHub connector available in this session can read repository metadata and edit files, but cannot change repository visibility. Owner must use Settings → General → Danger Zone → Change visibility → Public.
 - The former `repomind/` package path is removed; distribution and Python namespace are both `impactweft`.
 - GitHub About Website still needs to be updated to v0.5.0.
 - The owner reports that the PyPI pending publisher has been registered; the first upload is not yet confirmed. The public PyPI project page could not be verified during this audit. No PyPI credentials or API token are stored in the repository.
 
 ## Next steps
 
-1. Owner registers the pending PyPI publisher and configures protected GitHub environment `pypi`.
-2. Run the `publish-pypi` workflow with `v0.5.0` after verifying project-name availability.
+1. Confirm the GitHub `pypi` environment and required reviewers are configured.
+2. Run the `publish-pypi` workflow with `v0.5.0` after the pending publisher is active.
 3. Verify package metadata and clean `pipx install impactweft` / `uvx impactweft` installs.
 4. Replace the illustrative SVG with a genuine terminal recording after clean-install verification.
 5. Validate Skill discovery in real Codex and Claude Code installations.
