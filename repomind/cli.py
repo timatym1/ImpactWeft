@@ -30,13 +30,19 @@ def main(argv: list[str] | None = None) -> int:
     try:
         files = scan_repository(root, max_files=args.max_files)
         resolved_root = root.resolve()
+        normalized_changed = []
+        for value in args.changed:
+            candidate = Path(value)
+            if candidate.is_absolute() or ".." in candidate.parts:
+                raise ValueError(f"changed path must stay inside repository: {value}")
+            normalized_changed.append(candidate.as_posix().removeprefix("./"))
         known_paths = {item["path"] for item in files}
-        unknown = sorted(set(args.changed) - known_paths)
+        unknown = sorted(set(normalized_changed) - known_paths)
         if unknown:
             raise ValueError(f"changed path(s) not found in scanned files: {', '.join(unknown)}")
         stack = detect_stack(resolved_root, files)
         edges = build_dependency_edges(resolved_root, files)
-        impact = analyze_change_impact(args.changed, edges) if args.changed else None
+        impact = analyze_change_impact(normalized_changed, edges) if normalized_changed else None
         report = build_report(resolved_root, files, stack, edges, impact=impact)
         json_path, md_path = write_reports(report, Path(args.output))
     except (OSError, ValueError) as exc:
