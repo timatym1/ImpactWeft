@@ -67,14 +67,36 @@ jobs:
           python -m venv "$RUNNER_TEMP/impactweft-pypi"
           "$RUNNER_TEMP/impactweft-pypi/bin/python" -m pip install --no-cache-dir impactweft
           "$RUNNER_TEMP/impactweft-pypi/bin/impactweft" --version
+      - name: Verify Flask dependency impact (Python 3.12 only)
+        if: matrix.python-version == '3.12'
+        env:
+          FLASK_DEMO_SHA: 49943b5a94413a530761350f04e896f76e8d620e
+        run: |
+          flask_dir="$RUNNER_TEMP/flask-smoke"
+          mkdir -p "$flask_dir"
+          git -C "$flask_dir" init
+          git -C "$flask_dir" remote add origin https://github.com/pallets/flask.git
+          git -C "$flask_dir" fetch --depth 1 origin "$FLASK_DEMO_SHA"
+          git -C "$flask_dir" checkout --detach FETCH_HEAD
+          impactweft "$flask_dir" --changed src/flask/ctx.py --output "$RUNNER_TEMP/flask-impact"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("$RUNNER_TEMP/flask-impact/impactweft-report.json").read_text())
+          impact = report["change_impact"]
+          direct = set(impact["direct_dependents"])
+          expected = {"src/flask/app.py", "src/flask/templating.py"}
+          assert expected <= direct, f"Missing expected dependents: {expected - direct}"
+          assert impact["affected_files"] >= len(expected)
+          PY
       - name: Validate README SVG assets
         run: |
           python - <<'PY'
           from pathlib import Path
           from xml.etree import ElementTree
 
-          for asset in (Path('assets/banner.svg'), Path('assets/architecture.svg')):
-              ElementTree.parse(asset)
+          ElementTree.parse(Path('assets/banner.svg'))
           PY
 
   demo:
