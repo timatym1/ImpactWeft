@@ -12,7 +12,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Merge README/visual refresh PR #6 and published-package smoke-test PR #7.
 - [x] README install path uses `python -m pip install impactweft`.
 - [x] Real terminal demo recorded from an actual CLI session in GitHub Actions.
-- [ ] Replace synthetic demo fixture with a pinned Pallets Flask source snapshot.
+- [ ] Regenerate `assets/demo.gif` from the pinned Pallets Flask source snapshot after merge.
 - [x] README banner and architecture illustration refreshed as source SVG assets.
 - [x] Remove outdated source-only/PyPI-not-available messaging.
 - [x] Fix stale `repomind` development instructions in CONTRIBUTING.
@@ -48,7 +48,7 @@ Local-first dependency impact analysis that explains supported change paths with
 
 - Current project metadata version: `0.5.0` (from `pyproject.toml`).
 - PyPI package installation from the public index passed in a fresh Python 3.12 virtual environment in CI run 49287545570.
-- The current GIF is a real terminal recording of the synthetic fixture. A new CI run is configured to replace it with a pinned Pallets Flask source snapshot.
+- The current GIF remains the synthetic-fixture recording until the post-merge demo job completes. The updated workflow is configured to scan Pallets Flask at a pinned commit.
 - CI run: https://github.com/timatym1/ImpactWeft/actions/runs/49285512473
 - PyPI does not sync the GitHub README automatically. The refreshed long description and SVG visuals will appear on the PyPI page after the next version is built and uploaded.
 
