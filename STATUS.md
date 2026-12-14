@@ -21,6 +21,8 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Fix stale `repomind` development instructions in CONTRIBUTING.
 - [x] Python CI matrix passed on 3.10, 3.11, and 3.12; CI also verifies a real Flask dependency path and a clean PyPI install.
 - [x] Real Flask demo recording completed successfully: https://github.com/timatym1/ImpactWeft/actions/runs/49290388522
+- [x] Default terminal output, optional report export, README pitch, and concrete Flask banner merged in PR #13.
+- [x] PR #13 CI passed Python 3.10, 3.11, and 3.12, wheel build/install, clean PyPI install, Flask dependency assertions, and SVG validation: https://github.com/timatym1/ImpactWeft/actions/runs/49293874292
 
 ## Current architecture
 
@@ -68,8 +70,7 @@ Local-first dependency impact analysis that explains supported change paths with
 
 ## Next steps
 
-1. Run the full Python test matrix against the terminal-output change and inspect the rendered README/banner in GitHub.
-2. Publish a patch release after the CLI behavior change is merged.
-3. Verify Codex and Claude Code Skill discovery in their actual host applications.
-4. Add broader JS/TS fixture coverage before expanding the supported syntax claims.
-5. Add a branch ruleset requiring the Python test matrix.
+1. Publish a patch release for the default-terminal-output CLI behavior and refreshed README metadata.
+2. Verify Codex and Claude Code Skill discovery in their actual host applications.
+3. Add broader JS/TS fixture coverage before expanding the supported syntax claims.
+4. Add a branch ruleset requiring the Python test matrix.
