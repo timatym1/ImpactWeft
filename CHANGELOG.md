@@ -4,22 +4,27 @@ All notable ImpactWeft changes are documented here.
 
 ## [Unreleased]
 
-- Document private vulnerability reporting and the scanner's security boundaries.
-- Show real depth-two Flask impact paths and assert direct/transitive results in CI.
-- Add a tested TypeScript path-alias and barrel-file CLI example.
-- Update the banner to show the four direct dependents and representative transitive dependents.
-- Remove duplicate README hero text and use a repository-local changed-file example.
+- Detect nested Node.js package manifests, lockfiles, TypeScript config files, common framework dependencies, and Wrangler markers.
+- Classify declared npm dependencies and Node.js built-ins separately from local imports.
+- Explain unresolved relative paths, configured aliases, and unclassified bare specifiers in Markdown and JSON reports.
+- Treat JSONC configuration files as JSON in repository inventories.
+- Add regression tests for nested project stack detection and import-resolution diagnostics.
+- Refresh README installation guidance and keep STATUS.md aligned with the current release and validation state.
+
+## [0.6.0] - 2026-12-14
+
 - Add automatic Git/project root detection, positional changed-file arguments, fuzzy suggestions, and the `iw` alias.
 - Add colored Unicode terminal trees, production/test impact grouping, heuristic blast-radius tiers, and suggested pytest commands.
 - Add standalone interactive SVG/HTML reports, GitHub Actions summaries/annotations, and an idempotent PR conversation comment.
 - Add path, risk, HTML, and concise CLI regression tests.
+- Fix HTML JavaScript newline handling and prevent generated build artifacts from polluting repository scans.
+- Publish the package to PyPI using Trusted Publishing and verify a clean install of the exact published version.
 
 ## [0.5.0] - 2026-12-14
 
 - Rename the Python package namespace to `impactweft` and remove the legacy `repomind` alias.
 - Add token-based JavaScript/TypeScript import discovery and common tsconfig/jsconfig alias resolution.
 - Add tests for barrel files, aliases, dynamic imports, and comment handling.
-- Publish the package to PyPI using the configured publishing workflow.
 - Add a CI-recorded real terminal demo and refresh the README visuals.
 
 ## [0.4.1] - 2026-12-14
