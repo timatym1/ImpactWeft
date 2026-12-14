@@ -2,8 +2,6 @@
   <img src="assets/banner.svg" alt="ImpactWeft: see which files depend on the code you're changing" width="100%">
 </p>
 
-<h1 align="center">ImpactWeft</h1>
-<p align="center"><strong>Know the blast radius before you or your AI coding agent change a file.</strong></p>
 <p align="center">Local dependency impact analysis with source-line evidence.</p>
 
 <p align="center">
@@ -56,7 +54,7 @@ impactweft . --git-diff
 Or check a specific changed file:
 
 ```bash
-impactweft . --changed src/auth.py
+impactweft . --changed impactweft/cli.py
 ```
 
 **No output directory is required.** ImpactWeft prints a concise impact summary in the terminal by default. Add `--output ./impactweft-output` when you also want Markdown and JSON reports written to disk.
@@ -87,6 +85,33 @@ DEPTH  DEPENDENT FILE              IMPORT EVIDENCE
 ```
 
 This excerpt is from the actual PyPI-installed CLI run in CI, not a hand-written example. The scan found 20 affected files in total; the table above shows the four direct dependents. Flask is distributed under the BSD-3-Clause license; CI clones the upstream repository and does not modify or redistribute it.
+
+## JavaScript / TypeScript example
+
+The JS/TS resolver is exercised with a TypeScript path alias and an `index.ts` barrel. This small fixture is covered by the CLI integration tests:
+
+```text
+src/
+  components/
+    button.tsx
+    index.ts       # export { Button } from './button'
+  pages/
+    home.tsx       # import { Button } from '@/components'
+tsconfig.json      # @/* -> src/*
+```
+
+With `src/components/button.tsx` marked as changed, the report follows the barrel to the page:
+
+```text
+Changed: src/components/button.tsx
+Affected files: 2
+
+DEPTH  DEPENDENT FILE             IMPORT EVIDENCE
+1      src/components/index.ts    src/components/index.ts:1
+2      src/pages/home.tsx         src/components/index.ts:1 -> src/pages/home.tsx:1
+```
+
+This demonstrates the supported alias-and-barrel path, not full TypeScript compiler compatibility. The resolver remains intentionally conservative.
 
 ## What the scan does
 
