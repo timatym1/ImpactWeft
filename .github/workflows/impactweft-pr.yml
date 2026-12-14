@@ -37,8 +37,8 @@ jobs:
             const report = JSON.parse(fs.readFileSync('impactweft-output/impactweft-report.json', 'utf8'));
             const impact = report.change_impact || {};
             const risk = impact.risk || {};
-            const code = value => '`' + String(value).replace(/`/g, '&#96;').replace(/[\\r\\n]/g, ' ') + '`';
-            const list = values => values.length ? values.slice(0, 12).map(value => '- ' + code(value)).join('\\n') : '- None detected';
+            const code = value => '`' + String(value).replace(/`/g, '&#96;').replace(/[\r\n]/g, ' ') + '`';
+            const list = values => values.length ? values.slice(0, 12).map(value => '- ' + code(value)).join('\n') : '- None detected';
             const marker = '<!-- impactweft-pr-impact -->';
             const body = [
               marker,
@@ -56,7 +56,7 @@ jobs:
               '',
               '### Transitive dependents',
               list(impact.transitive_dependents || [])
-            ].join('\\n');
+            ].join('\n');
             const params = { owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number };
             const { data: comments } = await github.rest.issues.listComments({ ...params, per_page: 100 });
             const previous = comments.find(comment => comment.user && comment.user.type === 'Bot' && comment.body && comment.body.includes(marker));
