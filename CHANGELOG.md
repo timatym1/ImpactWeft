@@ -4,16 +4,17 @@ All notable ImpactWeft changes are documented here.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-14
+
 - Detect nested Node.js package manifests, lockfiles, TypeScript config files, common framework dependencies, and Wrangler markers.
 - Classify declared npm dependencies and Node.js built-ins separately from local imports.
 - Explain unresolved relative paths, configured aliases, and unclassified bare specifiers in Markdown and JSON reports.
 - Treat JSONC configuration files as JSON in repository inventories.
 - Add regression tests for nested project stack detection and import-resolution diagnostics.
-- Refresh README installation guidance and keep STATUS.md aligned with the current release and validation state.
 - Split PR analysis and PR commenting into separate jobs so untrusted pull-request code never runs in the job with write permissions.
 - Disable persisted checkout credentials in the read-only analysis job and retain only a short-lived report artifact.
 - Add public support guidance, fix the pull-request template, and correct the documented PyPI release sequence.
-- Remove internal competitor, naming, product-audit, and maintainer-planning notes from the public-facing source tree.
+- Remove internal competitor, naming, product-audit, and maintainer-planning notes from the current source tree.
 
 ## [0.6.0] - 2026-12-14
 
