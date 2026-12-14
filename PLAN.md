@@ -8,19 +8,19 @@ A small, local-first dependency impact engine for coding agents. Every impact cl
 
 - [x] Adopt ImpactWeft as the repository and public product name.
 - [x] Rename distribution metadata and primary CLI command to impactweft.
-- [x] Preserve repomind CLI and Python module namespace as compatibility aliases.
+- [x] Preserve impactweft CLI and Python module namespace as compatibility aliases.
 - [x] Refresh README, banner, agent skills, release notes, security policy, and repository documentation.
 - [x] Keep feature claims aligned with implemented static-import analysis.
 
 ## Current architecture
 
-- repomind/scanner.py: bounded local inventory and stack markers.
-- repomind/imports.py: static Python AST extraction and conservative Python/JS/TS resolution.
-- repomind/impact.py: deterministic reverse-dependency traversal and evidence chains.
-- repomind/git_changes.py: read-only Git diff path collection.
-- repomind/graph.py: escaped Graphviz DOT output.
-- repomind/report.py: JSON and Markdown report serialization.
-- repomind/cli.py: CLI parsing and orchestration.
+- impactweft/scanner.py: bounded local inventory and stack markers.
+- impactweft/imports.py: static Python AST extraction and conservative Python/JS/TS resolution.
+- impactweft/impact.py: deterministic reverse-dependency traversal and evidence chains.
+- impactweft/git_changes.py: read-only Git diff path collection.
+- impactweft/graph.py: escaped Graphviz DOT output.
+- impactweft/report.py: JSON and Markdown report serialization.
+- impactweft/cli.py: CLI parsing and orchestration.
 - SKILL.md: canonical agent workflow; platform copies for Codex and Claude Code.
 - tests/: deterministic unit and CLI integration tests.
 
