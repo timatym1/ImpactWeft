@@ -9,12 +9,10 @@ All notable ImpactWeft changes are documented here.
 - Add a tested TypeScript path-alias and barrel-file CLI example.
 - Update the banner to show the four direct dependents and representative transitive dependents.
 - Remove duplicate README hero text and use a repository-local changed-file example.
-
-## [Unreleased]
-
-- Print a concise dependency-impact summary to stdout by default; report files are optional via `--output`.
-- Sharpen the README around downstream impact and add a verified Flask dependency excerpt.
-- Update the banner with real Flask source/dependent file names.
+- Add automatic Git/project root detection, positional changed-file arguments, fuzzy suggestions, and the `iw` alias.
+- Add colored Unicode terminal trees, production/test impact grouping, heuristic blast-radius tiers, and suggested pytest commands.
+- Add standalone interactive SVG/HTML reports, GitHub Actions summaries/annotations, and an idempotent PR conversation comment.
+- Add path, risk, HTML, and concise CLI regression tests.
 
 ## [0.5.0] - 2026-12-14
 

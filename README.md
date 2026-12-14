@@ -45,17 +45,21 @@ Install:
 python -m pip install impactweft
 ```
 
-From your repository, inspect the current Git worktree:
+From anywhere inside a Git checkout, inspect current changes with the short default command:
 
 ```bash
-impactweft . --git-diff
+impactweft
+# or: iw
 ```
 
-Or check a specific changed file:
+Pass changed files directly. Paths are resolved from the repository root; unique basenames and Windows-style separators are accepted:
 
 ```bash
-impactweft . --changed impactweft/cli.py
+impactweft cli.py
+impactweft src/store.py src/api/client.ts
 ```
+
+The legacy `--changed` and explicit repository-directory forms remain supported. The UX 2.0 features on this branch are not on PyPI yet; to try this checkout, run `python -m pip install .`.
 
 **No output directory is required.** ImpactWeft prints a concise impact summary in the terminal by default. Add `--output ./impactweft-output` when you also want Markdown and JSON reports written to disk.
 
@@ -112,6 +116,24 @@ DEPTH  DEPENDENT FILE             IMPORT EVIDENCE
 
 This demonstrates the supported alias-and-barrel path, not full TypeScript compiler compatibility. The resolver remains intentionally conservative.
 
+## CLI experience
+
+- Automatically detects the nearest Git or project root when file paths are supplied.
+- Suggests close matches for missing paths and reports ambiguous basenames instead of guessing.
+- Prints a colored Unicode dependency tree when stdout is an interactive terminal; plain output is used in pipes and CI.
+- Separates production and test dependents and reports a transparent LOW / MEDIUM / HIGH blast-radius heuristic. This is not a defect probability or security rating.
+- Generates a self-contained SVG-based HTML report with `--html` or opens it with `--view`. No Graphviz, server, or runtime dependency is needed.
+- Registers both `impactweft` and the shorter `iw` executable.
+- The PR workflow posts or updates one bot comment for same-repository pull requests, in addition to the Actions summary and annotations.
+
+Examples:
+
+```bash
+impactweft --html impact.html
+impactweft --view
+impactweft --git-diff --format github-pr
+```
+
 ## What the scan does
 
 1. Inventories supported source files within configured scan limits.
@@ -164,7 +186,7 @@ Use `impactweft --help` for all options. Git is required only for `--git-diff`; 
 | JavaScript / TypeScript | Literal imports, re-exports, dynamic imports, literal `require()`, relative paths, common extensions, `index.*` barrels, and configured `paths`/`baseUrl` aliases |
 | Change discovery | Staged, unstaged, deleted, and untracked Git paths; optional base-ref comparison |
 | Impact | Direct and transitive reverse-dependency traversal with source-line evidence |
-| Reports | Terminal summary, Markdown, JSON, and Graphviz DOT |
+| Reports | Colored terminal tree, Markdown, JSON, Graphviz DOT, and standalone SVG/HTML |
 | Agent workflows | Codex and Claude Code Skill instructions |
 
 ImpactWeft analyzes resolved static-import relationships in the scanned snapshot. It is not a runtime call graph: computed imports, full TypeScript compiler semantics, inherited tsconfig chains, project references, package export maps, bundler-specific resolution, Python namespace packages, and runtime path mutation are not currently covered. A listed dependent is a review candidate, not proof that a runtime defect exists.
@@ -185,7 +207,7 @@ python -m pip install --no-deps .
 impactweft --version
 ```
 
-CI tests Python 3.10, 3.11, and 3.12, builds source and wheel distributions, checks a clean PyPI install, and verifies a real Flask dependency path.
+CI tests Python 3.10, 3.11, and 3.12, builds source and wheel distributions, checks a clean PyPI install, and verifies a real Flask dependency path. The PR workflow adds an ImpactWeft summary to the GitHub Actions run and emits direct-dependent annotations.
 
 ## Project links
 
