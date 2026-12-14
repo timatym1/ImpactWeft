@@ -1,33 +1,32 @@
-# RepoMind v0.3.0
+# ImpactWeft v0.4.0
 
-RepoMind v0.3.0 adds package-aware Python dependency resolution and makes change-impact results traceable to exact import statements.
+ImpactWeft v0.4.0 adopts the new product identity and introduces a first-class `impactweft` command while preserving the previous CLI and Python namespace for compatibility.
 
 ## Highlights
 
-- Resolve Python imports to local modules in scanned regular packages using the standard-library AST.
-- Record source line, import reference, resolver, and resolved target for supported dependency edges.
-- Include shortest discovered import chains for direct and transitive impact results.
-- Discover staged, unstaged, deleted, and untracked Git changes without running project code or hooks.
-- Compare the worktree with a base ref using --git-diff --base.
-- Export resolved dependency edges to Graphviz DOT with --graph-dot.
-- Add CLI version reporting with --version.
-- Update Codex and Claude Code Skill instructions.
+- Rename the Python distribution from `repomind` to `impactweft`.
+- Add the `impactweft` executable as the primary CLI entry point.
+- Keep `repomind` as a compatibility command for existing scripts.
+- Refresh the project README, SVG banner, documentation, and agent Skill names.
+- Standardize generated report names as `impactweft-report.md` and `impactweft-report.json`.
+- Replace the generic security-policy placeholder with project-specific reporting guidance.
+- Keep the product scope unchanged: local static-import analysis with evidence-backed impact paths.
 
-## Example
+## Install
 
 ~~~bash
-repomind ./my-project \
-  --git-diff \
-  --base origin/main \
-  --graph-dot ./repomind-output/dependencies.dot \
-  --output ./repomind-output
+git clone https://github.com/timatym1/ImpactWeft.git
+cd ImpactWeft
+python -m pip install .
+impactweft --version
 ~~~
 
 ## Compatibility
 
 - Python 3.10+
 - No runtime third-party dependencies.
-- Git is needed only for --git-diff.
+- Existing `repomind` command and `repomind` Python module namespace remain available.
+- Git is needed only for `--git-diff`.
 - Graphviz is optional and needed only to render DOT output.
 
 ## Known limitations
@@ -36,4 +35,4 @@ repomind ./my-project \
 - JavaScript/TypeScript import extraction remains regex-based.
 - Dynamic imports, aliases, TypeScript path mappings, and framework-specific resolution may be missed.
 - Impact results are static-import review evidence, not proof of runtime behavior.
-- RepoMind is not a security scanner and does not calculate a calibrated risk score.
+- ImpactWeft is not a vulnerability scanner and does not calculate a calibrated risk score.
