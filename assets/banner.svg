@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="420" viewBox="0 0 1440 420" role="img" aria-labelledby="title desc">
-<title id="title">ImpactWeft — See the impact before the change lands</title>
+<title id="title">ImpactWeft — Find downstream impact before a code change</title>
 <desc id="desc">A dark technical illustration of connected source files and dependency paths, with the ImpactWeft name and product promise.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080f1d"/><stop offset=".55" stop-color="#10243a"/><stop offset="1" stop-color="#172d43"/></linearGradient>
@@ -31,8 +31,8 @@
 <circle cx="1070" cy="154" r="28" fill="#5eead4" opacity=".16" filter="url(#shadow)"/>
 <path d="M76 84h54" stroke="url(#mint)" stroke-width="5" stroke-linecap="round"/>
 <text x="76" y="178" fill="#f8fafc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="76" font-weight="750" letter-spacing="-2">ImpactWeft</text>
-<text x="80" y="236" fill="#99f6e4" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="600">See what breaks before the change lands.</text>
-<text x="80" y="286" fill="#b4c3d3" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20">Local-first dependency impact analysis</text>
+<text x="80" y="236" fill="#99f6e4" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="600">See which files depend on the code you're changing.</text>
+<text x="80" y="286" fill="#b4c3d3" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20">Dependency impact for AI-assisted code review</text>
 <text x="80" y="318" fill="#7f96ad" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17">Python · JavaScript · TypeScript · Evidence-first reports</text>
 <g fill="#5eead4"><circle cx="80" cy="365" r="4"/><circle cx="98" cy="365" r="4" opacity=".6"/><circle cx="116" cy="365" r="4" opacity=".3"/></g>
 </svg>
