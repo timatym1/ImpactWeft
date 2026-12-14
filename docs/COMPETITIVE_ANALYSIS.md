@@ -15,9 +15,9 @@ Research snapshot: 2026-12-14. This is a point-in-time review of public project 
 
 Additional landscape references: [awesome-ai-tools](https://github.com/QAInsights/awesome-ai-tools) and [GitHub repo-map topic index](https://github.com/topics/repo-map).
 
-## What is different about RepoMind
+## What is different about ImpactWeft
 
-RepoMind should not pretend it has more language coverage or deeper analysis than mature graph engines. Its product wedge is a deliberately small and auditable workflow:
+ImpactWeft should not pretend it has more language coverage or deeper analysis than mature graph engines. Its product wedge is a deliberately small and auditable workflow:
 
 1. Scan a local repository with bounded file count and size.
 2. Resolve only explicitly supported local static imports.
@@ -30,11 +30,11 @@ The user promise is: show the import evidence behind the impact result, not unde
 
 ## Honest coverage comparison
 
-- RepoMind supports Python AST imports and heuristic JS/TS relative imports.
+- ImpactWeft supports Python AST imports and heuristic JS/TS relative imports.
 - Python resolution is limited to scanned regular packages/modules; namespace packages and runtime path changes may be missed.
 - JS/TS extraction is regex-based and not a full parser.
-- RepoMind does not yet map tests to production modules, parse call graphs, infer runtime execution, or provide PR comments.
-- RepoMind does not perform vulnerability detection or produce a calibrated risk score.
+- ImpactWeft does not yet map tests to production modules, parse call graphs, infer runtime execution, or provide PR comments.
+- ImpactWeft does not perform vulnerability detection or produce a calibrated risk score.
 
 ## Strategy
 
