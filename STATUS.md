@@ -49,14 +49,27 @@ A local-first dependency impact engine that explains supported change paths with
 - No vulnerability detection, secret scanning, call graph, test mapping, or calibrated risk scoring is implemented.
 - The demo SVG is illustrative, not a real captured terminal recording.
 
+## Public-readiness audit (2026-12-14)
+
+- [x] Confirm GitHub repository visibility is public via the repository API.
+- [x] Replace the dynamic GitHub license badge with a stable MIT badge.
+- [x] Put the working source installation ahead of the PyPI section in README.
+- [x] Add a reproducible synthetic Python import-chain benchmark.
+- [x] Add the benchmark to the Python 3.12 CI job.
+- [x] Ignore property-method calls such as `obj.require()` and `obj.import()` in JS/TS import extraction.
+- [x] Add regression coverage for property methods and non-literal dynamic imports.
+- [ ] Run CI for this audit branch and inspect the benchmark output.
+- [ ] Confirm the first PyPI upload and clean installation from the package index.
+- [ ] Record a real terminal demo after package installation is verified.
+
 ## Repository state
 
 - Repository: https://github.com/timatym1/ImpactWeft
 - Default branch: main.
-- Repository remains private.
+- Repository visibility is public (confirmed from GitHub repository metadata).
 - The former `repomind/` package path is removed; distribution and Python namespace are both `impactweft`.
 - GitHub About Website still needs to be updated to v0.5.0.
-- PyPI publication has not happened. No PyPI credentials or API token are stored in the repository.
+- The owner reports that the PyPI publisher/project setup is pending; the first upload is not yet confirmed. The public PyPI project page could not be verified during this audit. No PyPI credentials or API token are stored in the repository.
 
 ## Next steps
 
