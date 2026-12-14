@@ -1,17 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
-<title id="title">ImpactWeft</title>
-<desc id="desc">Trace every change. Show every dependency.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="420" viewBox="0 0 1440 420" role="img" aria-labelledby="title desc">
+<title id="title">ImpactWeft — See the impact before the change lands</title>
+<desc id="desc">A dark technical illustration of connected source files and dependency paths, with the ImpactWeft name and product promise.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#142b43"/></linearGradient>
-  <linearGradient id="accent"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080f1d"/><stop offset=".55" stop-color="#10243a"/><stop offset="1" stop-color="#172d43"/></linearGradient>
+  <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5eead4"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#2dd4bf" stop-opacity=".22"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8ba4bf" stroke-opacity=".08"/></pattern>
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
 </defs>
-<rect width="1200" height="320" rx="28" fill="url(#bg)"/>
-<g fill="none" stroke="url(#accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="820" y="70" width="120" height="68" rx="12"/><rect x="1030" y="70" width="120" height="68" rx="12"/><rect x="925" y="205" width="120" height="68" rx="12"/>
-  <path d="M940 104h90M985 138v30l-30 37M1090 138v30l-45 37M850 104h60M1060 104h60M955 239h60"/>
+<rect width="1440" height="420" rx="30" fill="url(#bg)"/>
+<rect width="1440" height="420" rx="30" fill="url(#grid)"/>
+<circle cx="1150" cy="210" r="280" fill="url(#glow)"/>
+<g opacity=".5" stroke="#38516b" stroke-width="2" fill="none">
+  <path d="M890 102L1070 154L1255 92M890 102L1010 280L1195 324L1255 92M1070 154L1195 324M1010 280L890 102"/>
+  <path d="M1070 154L1255 92" stroke="url(#mint)" stroke-width="4"/>
 </g>
-<g fill="#e2e8f0"><circle cx="880" cy="104" r="7"/><circle cx="1090" cy="104" r="7"/><circle cx="985" cy="239" r="7"/></g>
-<text x="76" y="143" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="68" font-weight="700">ImpactWeft</text>
-<text x="80" y="202" fill="#99f6e4" font-family="Inter,Arial,sans-serif" font-size="28">Trace every change. Show every dependency.</text>
-<text x="80" y="247" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="18">Local-first dependency impact analysis with inspectable evidence</text>
+<g fill="#0c1b2b" stroke="#55718d" stroke-width="2">
+  <rect x="824" y="66" width="132" height="74" rx="14"/>
+  <rect x="1004" y="118" width="132" height="74" rx="14"/>
+  <rect x="1189" y="56" width="132" height="74" rx="14"/>
+  <rect x="944" y="244" width="132" height="74" rx="14"/>
+  <rect x="1129" y="286" width="132" height="74" rx="14"/>
+</g>
+<g fill="none" stroke="url(#mint)" stroke-width="3" stroke-linecap="round">
+  <path d="M854 94h70M854 108h48M1034 146h70M1034 160h48M1219 84h70M1219 98h48M974 272h70M974 286h48M1159 314h70M1159 328h48"/>
+</g>
+<g fill="#5eead4" stroke="#0c1b2b" stroke-width="6">
+  <circle cx="890" cy="102" r="12"/><circle cx="1070" cy="154" r="12"/><circle cx="1255" cy="92" r="12"/><circle cx="1010" cy="280" r="12"/><circle cx="1195" cy="324" r="12"/>
+</g>
+<circle cx="1070" cy="154" r="28" fill="#5eead4" opacity=".16" filter="url(#shadow)"/>
+<path d="M76 84h54" stroke="url(#mint)" stroke-width="5" stroke-linecap="round"/>
+<text x="76" y="178" fill="#f8fafc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="76" font-weight="750" letter-spacing="-2">ImpactWeft</text>
+<text x="80" y="236" fill="#99f6e4" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="600">See what breaks before the change lands.</text>
+<text x="80" y="286" fill="#b4c3d3" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20">Local-first dependency impact analysis</text>
+<text x="80" y="318" fill="#7f96ad" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17">Python · JavaScript · TypeScript · Evidence-first reports</text>
+<g fill="#5eead4"><circle cx="80" cy="365" r="4"/><circle cx="98" cy="365" r="4" opacity=".6"/><circle cx="116" cy="365" r="4" opacity=".3"/></g>
 </svg>
