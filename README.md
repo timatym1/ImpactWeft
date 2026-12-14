@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="RepoMind — Understand any codebase" width="100%">
+</p>
+
 # RepoMind
 
 **Understand any codebase. Instantly.**
