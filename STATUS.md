@@ -41,7 +41,8 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Add production/test dependent separation, documented heuristic risk tiers, and suggested pytest commands.
 - [x] Add standalone HTML/SVG output and `--view` browser opening.
 - [x] Add `--format github-pr` for GitHub Actions summaries and direct-dependent annotations.
-- [x] Add a pull-request workflow and focused tests for paths, risk, HTML, and CLI behavior.\n- [x] Add an idempotent bot PR comment for same-repository pull requests; fork PRs remain read-only.
+- [x] Add a pull-request workflow and focused tests for paths, risk, HTML, and CLI behavior.
+- [x] Add an idempotent bot PR comment for same-repository pull requests; fork PRs remain read-only.
 - [ ] Re-run the full Python 3.10/3.11/3.12 CI matrix after fixing the initial `risk.py` import syntax failure.
 - [ ] Review generated HTML in a real browser and verify GitHub Actions summary/annotations on a PR.
 - [ ] Merge only after CI passes; publish 0.6.0 separately after release checks.
