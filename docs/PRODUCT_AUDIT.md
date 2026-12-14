@@ -46,7 +46,7 @@ The key product differentiator is evidence provenance. Resolved dependency edges
 
 ## Recommended next actions
 
-1. Verify the CI run triggered by the hardening changes.
+1. [x] CI run triggered by the hardening changes passed all three matrix jobs: https://github.com/timatym1/ImpactWeft/actions/runs/49267016782.
 2. Enable branch protection or a ruleset for main and require the test workflow.
 3. Update the GitHub About Website field to the v0.4.1 release:
    https://github.com/timatym1/ImpactWeft/releases/tag/v0.4.1
@@ -58,6 +58,7 @@ The key product differentiator is evidence provenance. Resolved dependency edges
 
 - Complete rebrand CI matrix: https://github.com/timatym1/ImpactWeft/actions/runs/49266059015
 - Latest documentation CI before hardening: https://github.com/timatym1/ImpactWeft/actions/runs/49266414499
+- Repository hardening CI: https://github.com/timatym1/ImpactWeft/actions/runs/49267016782
 - v0.4.1 release: https://github.com/timatym1/ImpactWeft/releases/tag/v0.4.1
 
-The latest hardening commits must pass their newly triggered CI runs before these changes are considered verified.
+The latest hardening commit passed the Python 3.10, 3.11, and 3.12 matrix, including unit tests, package installation, and both CLI smoke checks (run 49267016782).
