@@ -16,7 +16,6 @@
 
 <p align="center">
   <a href="https://github.com/timatym1/ImpactWeft/releases"><strong>Releases</strong></a> ·
-  <a href="docs/COMPETITIVE_ANALYSIS.md"><strong>Product positioning</strong></a> ·
   <a href="CONTRIBUTING.md"><strong>Contribute</strong></a> ·
   <a href="https://github.com/timatym1/ImpactWeft/issues"><strong>Issues</strong></a>
 </p>
@@ -232,11 +231,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. See [open
 
 - [Latest releases](https://github.com/timatym1/ImpactWeft/releases)
 - [Changelog](CHANGELOG.md)
-- [Competitive analysis](docs/COMPETITIVE_ANALYSIS.md)
-- [Name research](docs/NAME_RESEARCH.md)
-- [Product audit](docs/PRODUCT_AUDIT.md)
-- [Implementation plan](PLAN.md)
-- [Project status](STATUS.md)
+- [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 
 ## License
