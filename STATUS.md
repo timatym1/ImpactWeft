@@ -12,6 +12,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Merge README/visual refresh PR #6 and published-package smoke-test PR #7.
 - [x] README install path uses `python -m pip install impactweft`.
 - [x] Real terminal demo recorded from an actual CLI session in GitHub Actions.
+- [ ] Replace synthetic demo fixture with a pinned Pallets Flask source snapshot.
 - [x] README banner and architecture illustration refreshed as source SVG assets.
 - [x] Remove outdated source-only/PyPI-not-available messaging.
 - [x] Fix stale `repomind` development instructions in CONTRIBUTING.
@@ -47,7 +48,7 @@ Local-first dependency impact analysis that explains supported change paths with
 
 - Current project metadata version: `0.5.0` (from `pyproject.toml`).
 - PyPI package installation from the public index passed in a fresh Python 3.12 virtual environment in CI run 49287545570.
-- The CI demo job has successfully generated and committed `assets/demo.gif`.
+- The current GIF is a real terminal recording of the synthetic fixture. A new CI run is configured to replace it with a pinned Pallets Flask source snapshot.
 - CI run: https://github.com/timatym1/ImpactWeft/actions/runs/49285512473
 - PyPI does not sync the GitHub README automatically. The refreshed long description and SVG visuals will appear on the PyPI page after the next version is built and uploaded.
 
@@ -60,8 +61,8 @@ Local-first dependency impact analysis that explains supported change paths with
 
 ## Next steps
 
-1. Record a second demo against a representative public sample repository, after reviewing its license and ensuring it contains no private data.
+1. Complete and inspect the pinned Flask demo run; verify the report identifies real downstream importers.
 2. Make the GitHub repository public after checking history for secrets/private material.
 3. Verify Codex and Claude Code Skill discovery in their actual host applications.
-4. Add broader JS/TS fixture coverage before describing the lexer as parser-complete.
+4. Add broader JS/TS fixture coverage before expanding the supported syntax claims.
 5. Add a branch ruleset requiring the Python test matrix.
