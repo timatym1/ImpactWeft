@@ -1,6 +1,6 @@
 import unittest
 
-from repomind.impact import analyze_change_impact
+from impactweft.impact import analyze_change_impact
 
 
 class ChangeImpactTests(unittest.TestCase):
