@@ -51,9 +51,13 @@ Run a reproducible synthetic benchmark from the repository root:
 
 ```bash
 python benchmarks/benchmark_scan.py --files 1000
+# Or measure a real checkout without executing its code:
+python benchmarks/benchmark_scan.py --path .
 ```
 
-It reports scan, dependency-graph, and impact-analysis timings, plus file and edge counts. CI runs the same 1,000-file workload on Python 3.12. This is a generated Python import chain, not a production-repository study; timings vary by machine and must not be read as a performance guarantee.
+It reports scan, dependency-graph, and impact-analysis timings, plus file and edge counts. CI runs both the generated 1,000-file chain and the ImpactWeft repository snapshot on Python 3.12. The synthetic workload is not a production-repository study; repository snapshots vary in size and composition. Timings depend on the runner and must not be read as a performance guarantee.
+
+A single CI run on 2026-12-14 (Ubuntu, CPython 3.12.16) processed the synthetic 1,000-file chain with 999 resolved edges and 999 affected files in **0.239 s total**: 0.045 s scanning, 0.042 s dependency-graph construction, and 0.152 s impact traversal. This is a reproducible baseline, not a production benchmark or SLA.
 
 ## How it works
 
