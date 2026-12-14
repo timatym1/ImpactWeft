@@ -59,12 +59,13 @@ python benchmarks/benchmark_scan.py --path .
 
 The benchmark reports scan, dependency-graph, and impact-analysis timings, file counts, resolved edges, and affected files. CI runs all three workloads on Python 3.12. The synthetic graphs exercise different shapes but are not substitutes for representative production repositories. Timings depend on the runner and are not a performance guarantee or SLA.
 
-**Previously measured CI baselines (Ubuntu, CPython 3.12.16, single run):**
+**CI baselines (Ubuntu, CPython 3.12.16, single run):**
 
-- **Linear chain:** 1,000 files, 999 resolved edges, 999 affected files, 0.187 s total.
-- **ImpactWeft checkout:** 34 files, 37 resolved edges, 10 affected files, 0.024 s total.
+- **Linear chain:** 1,000 files, 999 resolved edges, 999 affected files; **0.471 s total** (scan 0.154 s, graph 0.099 s, impact 0.218 s).
+- **Dense DAG:** 1,000 files, up to 20 imports per file, 19,790 resolved edges, 999 affected files; **0.396 s total** (scan 0.158 s, graph 0.215 s, impact 0.023 s).
+- **ImpactWeft checkout:** 34 files, 86 references (37 resolved), 10 affected files; **0.053 s total** (scan 0.028 s, graph 0.025 s, impact 0.00007 s).
 
-The 20-import-per-file workload is now part of CI; its measured result will be recorded after the first successful run. These are synthetic/self-repository baselines, not production-repository claims. Run the benchmark on the repository you care about before drawing conclusions.
+These are single-run synthetic/self-repository baselines, not production-repository claims or performance guarantees. Runner load and repository composition affect timings. Run the benchmark on the repository you care about before drawing conclusions.
 
 ## How it works
 
