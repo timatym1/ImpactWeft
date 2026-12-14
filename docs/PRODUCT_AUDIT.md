@@ -15,8 +15,8 @@
 | Description | Not configured at last audit | Add the concise About description recommended in STATUS.md. |
 | Topics | Empty at last audit | Add focused language and dependency-analysis topics. |
 | License | MIT | Present. |
-| CI | Python 3.10, 3.11, 3.12 | Rebrand commit must pass the matrix again. |
-| Release | v0.3.0 | Published; v0.4.0 is the rebrand release candidate. |
+| CI | Python 3.10, 3.11, 3.12 | Rebrand commit must pass the matrix before v0.4.1 publication. |
+| Release | v0.4.0 interim | Metadata rename only; v0.4.1 contains the complete brand migration. |
 | Package registry | Not published | PyPI publication remains a separate release task. |
 
 ## Code and architecture review
