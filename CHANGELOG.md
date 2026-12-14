@@ -1,0 +1,22 @@
+# Changelog
+
+All notable ImpactWeft changes are documented here.
+
+## [0.4.1] - 2026-12-14
+
+- Complete ImpactWeft brand migration.
+- Add the primary `impactweft` CLI and preserve the legacy `repomind` alias.
+- Rename generated reports and agent Skill folders.
+- Refresh documentation, banner, security policy, and contribution templates.
+
+## [0.4.0] - 2026-12-14
+
+- Interim package metadata rename to `impactweft`.
+- Superseded by v0.4.1, which completes the CLI and documentation migration.
+
+## [0.3.0] - 2026-12-14
+
+- Add package-aware Python dependency resolution.
+- Add source-line provenance and impact evidence chains.
+- Add Git changed-path discovery, base-ref comparison, and Graphviz DOT export.
+- Add JSON and Markdown reports and Codex/Claude Code workflows.
