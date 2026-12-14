@@ -40,6 +40,11 @@ Local-first dependency impact analysis that explains supported change paths with
 
 ## Release and verification notes
 
+- README/visual refresh merged: https://github.com/timatym1/ImpactWeft/pull/6
+- Published-package install smoke test merged: https://github.com/timatym1/ImpactWeft/pull/7
+- PyPI metadata and status cleanup merged: https://github.com/timatym1/ImpactWeft/pull/8
+- Clean PyPI install passed in a fresh Python 3.12 virtual environment; CI run: https://github.com/timatym1/ImpactWeft/actions/runs/49287545570
+
 - Current project metadata version: `0.5.0` (from `pyproject.toml`).
 - PyPI package installation from the public index passed in a fresh Python 3.12 virtual environment in CI run 49287545570.
 - The CI demo job has successfully generated and committed `assets/demo.gif`.
@@ -55,9 +60,8 @@ Local-first dependency impact analysis that explains supported change paths with
 
 ## Next steps
 
-1. Run a clean isolated install: `python -m pip install --no-cache-dir impactweft`.
-2. Verify `impactweft --version` and a real scan against a small test project after installation.
-3. Make the GitHub repository public after checking history for secrets/private material.
-4. Verify Codex and Claude Code Skill discovery in their actual host applications.
-5. Add broader JS/TS fixture coverage before describing the lexer as parser-complete.
-6. Add a branch ruleset requiring the Python test matrix.
+1. Record a second demo against a representative public sample repository, after reviewing its license and ensuring it contains no private data.
+2. Make the GitHub repository public after checking history for secrets/private material.
+3. Verify Codex and Claude Code Skill discovery in their actual host applications.
+4. Add broader JS/TS fixture coverage before describing the lexer as parser-complete.
+5. Add a branch ruleset requiring the Python test matrix.
