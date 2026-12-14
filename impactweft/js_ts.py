@@ -116,7 +116,7 @@ def _config_for(root: Path, relative_path: str) -> tuple[Path, dict] | None:
     while True:
         for name in ("tsconfig.json", "jsconfig.json"):
             config = current / name
-            if config.is_file():
+            if config.is_file() and not config.is_symlink():
                 return config.parent, _read_config(config)
         if current == root:
             break
@@ -134,10 +134,18 @@ def _candidates(base: str, known: set[str]) -> str | None:
     return next((item for item in candidates if item in known), None)
 
 
+def _inside_root(path: Path, root: Path) -> str | None:
+    try:
+        return path.resolve().relative_to(root.resolve()).as_posix()
+    except (OSError, ValueError):
+        return None
+
+
 def resolve_js_reference(
     root: Path, relative_path: str, reference: str, known: set[str]
 ) -> str | None:
     """Resolve relative paths, tsconfig/jsconfig aliases, baseUrl, and index barrels."""
+    root = root.resolve()
     if not reference or reference.startswith(("node:", "#")):
         return None
     bases = []
@@ -148,9 +156,17 @@ def resolve_js_reference(
         if config:
             config_dir, options = config
             paths = options.get("paths", {})
+            if not isinstance(paths, dict):
+                paths = {}
             base_url = options.get("baseUrl", ".")
+            if not isinstance(base_url, str):
+                base_url = "."
             base_root = (config_dir / base_url).resolve()
+            if _inside_root(base_root, root) is None:
+                return None
             for pattern, destinations in paths.items():
+                if not isinstance(pattern, str) or not isinstance(destinations, list):
+                    continue
                 if "*" in pattern:
                     prefix, suffix = pattern.split("*", 1)
                     if not reference.startswith(prefix) or not reference.endswith(suffix):
@@ -161,10 +177,16 @@ def resolve_js_reference(
                 else:
                     continue
                 for destination in destinations:
+                    if not isinstance(destination, str):
+                        continue
                     mapped = destination.replace("*", middle or "")
-                    bases.append((base_root / mapped).relative_to(root).as_posix())
+                    relative = _inside_root(base_root / mapped, root)
+                    if relative is not None:
+                        bases.append(relative)
             if options.get("baseUrl"):
-                bases.append((base_root / reference).relative_to(root).as_posix())
+                relative = _inside_root(base_root / reference, root)
+                if relative is not None:
+                    bases.append(relative)
     for base in bases:
         target = _candidates(base, known)
         if target:
