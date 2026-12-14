@@ -5,7 +5,7 @@ from pathlib import Path, PurePosixPath
 
 
 JS_EXTENSIONS = (".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs")
-_TOKEN = re.compile(r"[A-Za-z_$][\\w$]*")
+_TOKEN = re.compile(r"[A-Za-z_$][\w$]*")
 
 
 def _tokens(source: str):
@@ -16,17 +16,17 @@ def _tokens(source: str):
     while i < size:
         char = source[i]
         if char.isspace():
-            line += char == "\\n"
+            line += char == "\n"
             i += 1
             continue
         if source.startswith("//", i):
-            end = source.find("\\n", i)
+            end = source.find("\n", i)
             i = size if end < 0 else end
             continue
         if source.startswith("/*", i):
             end = source.find("*/", i + 2)
             chunk = source[i:] if end < 0 else source[i:end + 2]
-            line += chunk.count("\\n")
+            line += chunk.count("\n")
             i = size if end < 0 else end + 2
             continue
         if char in ("'", '"'):
@@ -34,11 +34,11 @@ def _tokens(source: str):
             i += 1
             value = []
             while i < size and source[i] != quote:
-                if source[i] == "\\\\" and i + 1 < size:
+                if source[i] == "\\" and i + 1 < size:
                     value.append(source[i + 1])
                     i += 2
                     continue
-                if source[i] == "\\n":
+                if source[i] == "\n":
                     line += 1
                 value.append(source[i])
                 i += 1
@@ -48,13 +48,13 @@ def _tokens(source: str):
         if char == "`":
             i += 1
             while i < size:
-                if source[i] == "\\\\":
+                if source[i] == "\\":
                     i += 2
                 elif source[i] == "`":
                     i += 1
                     break
                 else:
-                    line += source[i] == "\\n"
+                    line += source[i] == "\n"
                     i += 1
             continue
         match = _TOKEN.match(source, i)
@@ -100,9 +100,9 @@ def extract_js_imports(source: str) -> list[tuple[str, int]]:
 def _read_config(path: Path) -> dict:
     try:
         raw = path.read_text(encoding="utf-8")
-        raw = re.sub(r"/\\*.*?\\*/", "", raw, flags=re.S)
-        raw = re.sub(r"(?m)^\\s*//.*$", "", raw)
-        raw = re.sub(r",\\s*([}\\]])", r"\\1", raw)
+        raw = re.sub(r"/\*.*?\*/", "", raw, flags=re.S)
+        raw = re.sub(r"(?m)^\s*//.*$", "", raw)
+        raw = re.sub(r",\s*([}\]])", r"\1", raw)
         data = json.loads(raw)
         return data.get("compilerOptions", {}) if isinstance(data, dict) else {}
     except (OSError, UnicodeDecodeError, json.JSONDecodeError):
