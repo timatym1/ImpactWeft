@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml"><img src="https://github.com/timatym1/ImpactWeft/actions/workflows/tests.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://github.com/timatym1/ImpactWeft/releases"><img src="https://img.shields.io/github/v/release/timatym1/ImpactWeft?display_name=tag" alt="Latest release"></a>
-  <a href="https://github.com/timatym1/ImpactWeft/blob/main/LICENSE"><img src="https://img.shields.io/github/license/timatym1/ImpactWeft" alt="MIT License"></a>
+  <a href="https://github.com/timatym1/ImpactWeft/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB" alt="Python 3.10+"></a>
   <a href="https://github.com/timatym1/ImpactWeft"><img src="https://img.shields.io/badge/runtime%20dependencies-zero-brightgreen" alt="Zero runtime dependencies"></a>
 </p>
@@ -45,6 +45,16 @@ It is built for developers and coding agents that need a fast, reviewable change
 
 The graphic is an illustrative walkthrough of the report format, not a captured execution session. The command examples below are runnable against a local repository.
 
+## Benchmark
+
+Run a reproducible synthetic benchmark from the repository root:
+
+```bash
+python benchmarks/benchmark_scan.py --files 1000
+```
+
+It reports scan, dependency-graph, and impact-analysis timings, plus file and edge counts. CI runs the same 1,000-file workload on Python 3.12. This is a generated Python import chain, not a production-repository study; timings vary by machine and must not be read as a performance guarantee.
+
 ## How it works
 
 ```mermaid
@@ -68,7 +78,7 @@ Each impact path is a static-import explanation, not proof that a runtime code p
 |---|---|
 | Repository scan | Bounded local inventory, generated/vendor exclusions, file-count and per-file size limits |
 | Python | AST import extraction; conservative resolution for scanned modules and regular packages |
-| JavaScript / TypeScript | Token-based import scanning; relative paths, `paths` aliases, `baseUrl`, extension and `index.*` resolution |
+| JavaScript / TypeScript | Lightweight token scanning for literal imports; relative paths, `paths` aliases, `baseUrl`, extension and `index.*` resolution |
 | Change discovery | Staged, unstaged, deleted, and untracked Git paths |
 | Impact analysis | Direct and transitive reverse-dependency traversal with shortest discovered evidence chains |
 | Evidence | Source file, import expression, line number, target, and resolver |
@@ -160,7 +170,7 @@ For a changed file, reverse traversal finds direct and transitive dependents. Ea
 ImpactWeft is deliberately conservative. It reports what it can support and leaves uncertain relationships unresolved.
 
 - Python resolution covers scanned regular packages and modules. Namespace packages and runtime path mutation are not resolved.
-- JavaScript/TypeScript uses a lightweight lexer, not a complete ECMAScript/TypeScript AST. Computed dynamic imports, template-string imports, complex syntax, package `exports` maps, and bundler-specific rules may be missed.
+- JavaScript/TypeScript uses a lightweight lexer, not the TypeScript compiler or a complete ECMAScript parser. It recognizes static imports, re-exports, literal `import()`, and literal `require()`. Computed imports, template-literal imports, parser-sensitive syntax, package `exports` maps, and bundler-specific rules may be missed. Treat unresolved edges as unknown, not as proof that no dependency exists.
 - `tsconfig.json` and `jsconfig.json` `compilerOptions.paths` and `baseUrl` are supported for literal path aliases; inherited configs and project-reference graphs are not yet resolved.
 - External dependencies are not installed or imported to improve resolution.
 - Deleted or unscanned changed files can be identified, but their incoming dependencies may no longer be reconstructable.
