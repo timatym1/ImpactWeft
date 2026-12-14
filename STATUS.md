@@ -31,6 +31,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] PR #17 merged: https://github.com/timatym1/ImpactWeft/pull/17
 - [x] PR #18 merged: https://github.com/timatym1/ImpactWeft/pull/18
 - [x] PR #19 merged: https://github.com/timatym1/ImpactWeft/pull/19
+- [x] PR #20 merged: https://github.com/timatym1/ImpactWeft/pull/20
 - [x] ImpactWeft 0.6.0 published to PyPI and released on GitHub.
 - [x] Browser-tested generated HTML at 390×844, 768×1024, and 1440×900; graph interaction worked with no page errors or horizontal overflow.
 
@@ -67,6 +68,8 @@ Local-first dependency impact analysis that explains supported change paths with
 ## CI and verification
 
 - PR #19 Python 3.10/3.11/3.12 matrix, unit/CLI tests, package build, wheel install, demo fixture, PyPI clean-install check, Flask impact assertions, and SVG validation passed: https://github.com/timatym1/ImpactWeft/actions/runs/49315079703
+- PR #20 release-candidate matrix and impact workflow passed: https://github.com/timatym1/ImpactWeft/actions/runs/49316630921 and https://github.com/timatym1/ImpactWeft/actions/runs/49316630937.
+- Main run for 0.6.1 commit: all Python 3.10/3.11/3.12 matrix jobs passed; demo refresh was still running at the last check: https://github.com/timatym1/ImpactWeft/actions/runs/49316751740.
 - PR #19 isolated impact analysis and artifact-based comment workflow passed: https://github.com/timatym1/ImpactWeft/actions/runs/49315079634
 - Merged-main CI run #179: https://github.com/timatym1/ImpactWeft/actions/runs/49315214330
 - Merged-main run #179 completed successfully, including all Python matrix jobs and the real Flask demo refresh: https://github.com/timatym1/ImpactWeft/actions/runs/49315214330.
@@ -75,12 +78,14 @@ Local-first dependency impact analysis that explains supported change paths with
 
 ## Release state
 
-- Version metadata `0.6.0` is merged into `main`.
+- Version metadata and runtime version `0.6.1` are merged into `main` through PR #20.
 - GitHub Release `v0.6.0`: https://github.com/timatym1/ImpactWeft/releases/tag/v0.6.0
 - PyPI `0.6.0` was published successfully through Trusted Publishing in workflow run 49306140401.
 - Package page: https://pypi.org/project/impactweft/0.6.0/
-- Future PyPI publishing is manual-dispatch only to avoid attempts to upload an already-published version.
-- No PyPI API token is stored in the repository. The next PyPI release must use a new version; do not reuse 0.6.0.
+- GitHub release/tag `v0.6.1` is expected after the successful main test workflow completes; verify before publishing.
+- PyPI `0.6.1` has not been published yet. Publishing is a separate manual workflow dispatch and requires approval of the protected `pypi` environment.
+- The CI check for unpublished versions was fixed and verified on the PR branch; it now exits before attempting a nonexistent PyPI install.
+- No PyPI API token is stored in the repository.
 
 ## Public-readiness checklist
 
@@ -101,7 +106,7 @@ Local-first dependency impact analysis that explains supported change paths with
 
 ## Current main
 
-- Merge commit: `23343cf19db496d0d4511c8daa5a2d9b5e59d6ce`
-- Diagnostics and public-readiness changes from PR #19 are now on `main`.
+- Diagnostics and public-readiness changes from PR #19 are on `main`.
+- Release candidate 0.6.1 from PR #20 is on `main`.
 - Repository visibility is still Private.
 - The full Git-history secret/privacy audit has not been completed; public launch is not yet cleared.
