@@ -61,7 +61,9 @@ A local-first dependency impact engine that explains supported change paths with
 - Visibility: private.
 - Default branch: main.
 - Branch protection is not enabled.
-- Repository description is configured; GitHub topics still need to be added.
+- Repository description is configured.
+- GitHub topics are configured: change-impact, cli, code-analysis, code-intelligence, dependency-graph, developer-tools, git, graphviz, impact-analysis, javascript, python, static-analysis, typescript, and agent-skill topics.
+- GitHub Website currently points to the v0.3.0 release and should be updated to v0.4.1.
 - MIT license is present.
 - Python distribution name is impactweft; Python module namespace repomind is retained for compatibility.
 
