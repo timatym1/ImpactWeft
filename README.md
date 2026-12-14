@@ -107,7 +107,7 @@ No environment variables, API keys, or `.env` file are required.
 
 ### Install from source
 
-The source installation is available now:
+The source installation is available now to users who have access to this repository:
 
 ```bash
 git clone https://github.com/timatym1/ImpactWeft.git
@@ -116,7 +116,7 @@ python -m pip install .
 impactweft --version
 ```
 
-You can also install directly from the public Git repository:
+You can also install directly from the Git repository URL when your Git credentials grant access:
 
 ```bash
 python -m pip install "git+https://github.com/timatym1/ImpactWeft.git"
