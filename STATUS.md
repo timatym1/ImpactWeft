@@ -13,13 +13,14 @@
 - [x] Add a terminal-style SVG demo preview and README instructions.
 - [x] Add wheel installation, CLI smoke tests, old-namespace absence, SVG parsing, and demo impact assertions to CI.
 - [x] Add a manual PyPI Trusted Publishing workflow; PyPI-side publisher setup is still required.
-- [ ] Run PR CI on Python 3.10, 3.11, and 3.12; fix any failures before merge.
-- [ ] Inspect wheel/sdist contents and verify repomind is absent.
-- [ ] Verify impactweft package-name availability through PyPI's official project/index endpoint.
+- [x] PR CI passed on Python 3.10, 3.11, and 3.12, including wheel/sdist build, installed-wheel unit tests, legacy namespace absence, SVG parsing, and alias/barrel demo (run 49270681796).
+- [x] Verify the installed environment has no repomind import namespace; wheel contents still need a separate artifact-level inspection.
+- [ ] Verify impactweft package-name availability through PyPI's official project/index endpoint; search results were inconclusive.
 - [ ] Configure PyPI Trusted Publisher for this repository and the pypi environment.
 - [ ] Publish 0.5.0 only after package-name availability, CI, artifact inspection, and owner approval.
 - [ ] Capture a real terminal GIF/screenshot after a verified run; current SVG is a designed preview, not a captured screenshot.
-- [ ] Merge the reviewed pull request; do not push directly to main.
+- [ ] Review and merge PR #1; do not push directly to main.
+- [x] Open draft PR: https://github.com/timatym1/ImpactWeft/pull/1.
 
 ## Parser boundaries
 
