@@ -16,10 +16,14 @@ Build a local-first repository intelligence Skill compatible with Codex and Clau
 - [x] Add Claude Code Skill manifest
 - [x] Add README, plan, MIT license, and SVG banner
 - [x] Add unit and CLI integration tests
-- [ ] Run tests from a clean Python 3.10+ install
+- [x] Run 9 unit and CLI integration tests in the available Python environment
 - [ ] Validate actual Skill discovery in Codex
 - [ ] Validate actual Skill discovery in Claude Code
 - [ ] Add dependency graph export
+- [x] Push initial implementation to the private GitHub repository
+- [x] Add GitHub Actions test workflow
+- [ ] Verify CI result on GitHub
+- [ ] Validate actual Skill discovery in Codex and Claude Code
 - [ ] Publish a tagged v0.1 release
 
 ## Known limitations
@@ -30,7 +34,7 @@ Build a local-first repository intelligence Skill compatible with Codex and Clau
 - GitHub publication does not prove platform-specific Skill discovery.
 
 ## Verification
-The local package test results must be recorded only after running the test suite against the current commit. GitHub-side file presence and runtime installation are separate checks.
+Available local mirror: 9 tests passed, including CLI integration and symlink exclusion. GitHub Actions has been configured for Python 3.10, 3.11, and 3.12; its remote run is not yet verified.
 
 ## Next step
 Run tests on the pushed commit, inspect all uploaded files, and verify Skill loading in both target agents.
