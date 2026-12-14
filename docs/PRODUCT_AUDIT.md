@@ -13,9 +13,9 @@
 | Description | Configured | Describes static dependency analysis and change-impact mapping for Python, JavaScript, and TypeScript. |
 | Topics | Configured | Covers change-impact, dependency-graph, static-analysis, code intelligence, Python, JavaScript, TypeScript, CLI, Git, and Graphviz. |
 | License | MIT | Present. |
-| CI | Python 3.10, 3.11, 3.12 | PR #2 passed unit tests, wheel/sdist build, wheel installation, and CLI smoke checks on all three versions. |
-| Latest published release | v0.4.1 | v0.5.0 is proposed in PR #2 and is not yet released. |
-| Package registry | Not published | PyPI publication remains a deliberate owner-approved action. |
+| CI | Python 3.10, 3.11, 3.12 | Main CI passed tests, package build, wheel namespace assertion, wheel installation, and CLI smoke test. |
+| Latest GitHub release | v0.5.0 | Published after the main CI matrix passed. |
+| Package registry | Not published | PyPI publication requires owner-side Trusted Publisher setup and name availability check. |
 | Dependency updates | Dependabot configured | Weekly checks cover pip and GitHub Actions. |
 
 ## Code and architecture review
@@ -24,7 +24,7 @@ The package is separated by responsibility: scanner, language-specific import di
 
 Resolved dependency edges retain source file, import expression, line, target, and resolver identity. Impact reports expose the evidence chain behind each affected file.
 
-## v0.5.0 changes proposed in PR #2
+## v0.5.0 changes released
 
 - Rename the Python package namespace to `impactweft` and remove the old `repomind/` tree and CLI alias.
 - Replace JS/TS regex extraction with a lightweight token scanner.
@@ -46,8 +46,8 @@ Resolved dependency edges retain source file, import expression, line, target, a
 
 ## Verification evidence
 
-- PR: https://github.com/timatym1/ImpactWeft/pull/2
-- PR CI, Python 3.10/3.11/3.12, package build and install: https://github.com/timatym1/ImpactWeft/actions/runs/49273188543
-- Previous hardening CI: https://github.com/timatym1/ImpactWeft/actions/runs/49267016782
-- Latest published release: https://github.com/timatym1/ImpactWeft/releases/tag/v0.4.1
-
+- PR #2: https://github.com/timatym1/ImpactWeft/pull/2
+- PR CI, Python 3.10/3.11/3.12: https://github.com/timatym1/ImpactWeft/actions/runs/49273442562
+- Main CI: https://github.com/timatym1/ImpactWeft/actions/runs/49273587400
+- Release workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49273660404
+- v0.5.0 release: https://github.com/timatym1/ImpactWeft/releases/tag/v0.5.0

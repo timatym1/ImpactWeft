@@ -2,7 +2,7 @@
 
 All notable ImpactWeft changes are documented here.
 
-## [0.5.0] - Unreleased
+## [0.5.0] - 2026-12-14
 
 - Rename the Python package namespace to `impactweft` and remove the legacy `repomind` alias.
 - Add token-based JavaScript/TypeScript import discovery and common tsconfig/jsconfig alias resolution.

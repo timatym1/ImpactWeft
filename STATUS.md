@@ -4,26 +4,27 @@
 
 A local-first dependency impact engine that explains supported change paths with inspectable static-import evidence.
 
-## v0.5.0 implementation
+## v0.5.0 release
 
 - [x] Move the Python package from `repomind/` to `impactweft/`.
 - [x] Remove the legacy Python namespace and CLI alias.
-- [x] Rename package imports and module execution tests.
-- [x] Replace JavaScript/TypeScript import regex extraction with a lightweight token scanner.
+- [x] Replace JavaScript/TypeScript regex extraction with a lightweight token scanner.
 - [x] Detect static imports, re-exports, literal dynamic imports, and literal `require()`.
 - [x] Resolve relative imports, tsconfig/jsconfig `paths`, `baseUrl`, common extensions, and `index.*` barrels.
 - [x] Add regression tests for comments, aliases, barrel files, and `.mts` targets.
-- [x] Prepare the PyPI Trusted Publisher workflow (manual dispatch only).
-- [x] Add an illustrative README demo graphic with an explicit disclosure that it is not a captured terminal session.
-- [x] Pass Python 3.10, 3.11, and 3.12 CI, including unit tests, wheel/sdist build, wheel installation, and CLI smoke test (run 49273188543).
-- [ ] Merge PR #2 after review: https://github.com/timatym1/ImpactWeft/pull/2
+- [x] Add a manual PyPI Trusted Publisher workflow using OIDC.
+- [x] Add a labelled illustrative README demo graphic.
+- [x] Pass CI on Python 3.10, 3.11, and 3.12, including tests, compile check, wheel/sdist build, wheel namespace assertion, wheel install, and CLI smoke test.
+- [x] Merge PR #2 into main: https://github.com/timatym1/ImpactWeft/pull/2
+- [x] Publish GitHub Release v0.5.0: https://github.com/timatym1/ImpactWeft/releases/tag/v0.5.0
 - [ ] Configure the `pypi` GitHub environment and Trusted Publisher on PyPI.
-- [ ] Verify `impactweft` name availability on PyPI and publish only after owner approval.
+- [ ] Verify `impactweft` name availability on PyPI and publish after owner approval.
 
-## Previous release
+## Release verification
 
-- v0.4.1 remains the latest published GitHub release.
-- v0.4.1 release: https://github.com/timatym1/ImpactWeft/releases/tag/v0.4.1
+- Main CI: https://github.com/timatym1/ImpactWeft/actions/runs/49273587400
+- Release workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49273660404
+- Release commit: `64623e99f238b5cb781f7e43c35ca98f5cff859d`
 
 ## Current architecture
 
@@ -43,7 +44,7 @@ A local-first dependency impact engine that explains supported change paths with
 - Python namespace packages and runtime path mutation are not resolved.
 - Static import evidence is not proof of runtime execution.
 - No vulnerability detection, secret scanning, call graph, test mapping, or calibrated risk scoring is implemented.
-- PyPI publishing requires a registered project and a PyPI Trusted Publisher configured by the owner.
+- PyPI publishing still requires a registered project and owner-configured Trusted Publisher.
 - The demo SVG is illustrative, not a real captured terminal recording.
 
 ## Repository state
@@ -51,21 +52,14 @@ A local-first dependency impact engine that explains supported change paths with
 - Repository: https://github.com/timatym1/ImpactWeft
 - Default branch: main.
 - Repository remains private.
-- v0.5.0 changes are proposed in PR #2.
-- No v0.5.0 release or PyPI publication has been performed.
-
-## Verification
-
-- [x] Unit tests on Python 3.10, 3.11, and 3.12.
-- [x] Wheel and source distribution build.
-- [x] Clean wheel install and `impactweft --version` smoke test.
-- [x] Confirm the `repomind/` package is absent from the proposed tree.
-- [ ] Add an explicit wheel-content assertion to CI.
-- [ ] Validate README links and SVG rendering in GitHub.
+- The former `repomind/` package path returns 404; the distribution and Python namespace are now both `impactweft`.
+- GitHub About Website still needs to be updated from v0.4.1 to v0.5.0.
+- No PyPI publication has been performed.
 
 ## Next steps
 
-1. Add wheel-content assertion and rerun CI.
-2. Merge PR #2 after all checks pass.
-3. Configure PyPI Trusted Publishing, then publish only after name availability and release checks.
-4. Record a genuine terminal GIF after running the released package in a clean environment.
+1. Configure PyPI Trusted Publishing and verify package-name availability.
+2. Publish to PyPI, then validate `pipx install impactweft` and `uvx impactweft` from a clean environment.
+3. Replace the illustrative SVG with a genuine terminal recording after clean-install verification.
+4. Validate Skill discovery in real Codex and Claude Code installations.
+5. Enable branch protection or a ruleset for main and require the test matrix.
