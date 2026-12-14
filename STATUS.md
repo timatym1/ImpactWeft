@@ -16,7 +16,7 @@ A local-first dependency impact engine that explains supported change paths with
 - [x] Update competitive research, name research, product audit, plan, and release notes.
 - [x] Add issue and pull-request templates.
 - [x] Replace generic SECURITY.md placeholder with project-specific guidance.
-- [x] Verify final rebrand commit on Python 3.10, 3.11, and 3.12 CI (run 49265755759).
+- [x] Verify final rebrand commit on Python 3.10, 3.11, and 3.12 CI (run 49266059015).
 - [x] Publish GitHub Release v0.4.1 after successful CI: https://github.com/timatym1/ImpactWeft/releases/tag/v0.4.1
 
 ## Release history
