@@ -19,7 +19,7 @@ Local-first, evidence-backed codebase intelligence for AI coding agents, centere
 - [x] Report impact evidence scope and limitations
 - [x] Competitive analysis and product positioning document
 - [x] Package version synchronized to 0.2.0
-- [x] Run 14 tests in the available local verification mirror
+- [x] Run 15 tests in the available local verification mirror
 - [x] Verify GitHub Actions on Python 3.10, 3.11, and 3.12 (all passed)
 - [ ] Resolve Python imports to local modules
 - [ ] Export dependency graph as DOT
@@ -38,9 +38,9 @@ Local-first, evidence-backed codebase intelligence for AI coding agents, centere
 - Actual Skill discovery in Codex and Claude Code has not been validated.
 
 ## Verification
-- Local verification mirror: 14 tests passed.
-- GitHub Actions run [49254433028](https://github.com/timatym1/RepoMind/actions/runs/49254433028): passed on Python 3.10, 3.11, and 3.12.
-- Verified CI head commit: `c7dc04dbffc59ca48b95a08dd9a88a27af457999`.
+- Local verification mirror: 15 tests passed.
+- GitHub Actions run [49254637845](https://github.com/timatym1/RepoMind/actions/runs/49254637845): passed on Python 3.10, 3.11, and 3.12.
+- Verified CI head commit: `69de81ff5a70f258f0cafb55ae1c278aa4877c96`.
 
 ## Next step
 Resolve Python imports to local modules, then add DOT graph export and Git diff discovery.
