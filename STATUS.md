@@ -9,15 +9,15 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Python package namespace, distribution, and CLI use `impactweft`.
 - [x] PyPI project published: https://pypi.org/project/impactweft/
 - [x] Clean PyPI install verified in a fresh Python 3.12 virtual environment by CI run 49287545570.
-- [x] Merge README/visual refresh PR #6 and published-package smoke-test PR #7.
+- [x] Merge README/visual refresh PR #6, PyPI smoke-test PR #7, PyPI metadata PR #8, real-project demo PR #9, and published-CLI renderer PR #10.
 - [x] README install path uses `python -m pip install impactweft`.
 - [x] Real terminal demo recorded from an actual CLI session in GitHub Actions.
-- [ ] Regenerate `assets/demo.gif` from the pinned Pallets Flask source snapshot after merge; scan the package root under `src/` because the repository's `src/` directory is a namespace container.
-- [x] README banner and architecture illustration refreshed as source SVG assets.
+- [x] Replace the synthetic demo with a real Pallets Flask source snapshot pinned to commit `49943b5`.
+- [x] Refresh the banner and remove the cramped architecture diagram from the README.
 - [x] Remove outdated source-only/PyPI-not-available messaging.
 - [x] Fix stale `repomind` development instructions in CONTRIBUTING.
-- [x] Python CI matrix passed on 3.10, 3.11, and 3.12, including build/install and demo fixture smoke test.
-- [x] Demo recording job completed successfully: https://github.com/timatym1/ImpactWeft/actions/runs/49285512473
+- [x] Python CI matrix passed on 3.10, 3.11, and 3.12; CI also verifies a real Flask dependency path and a clean PyPI install.
+- [x] Real Flask demo recording completed successfully: https://github.com/timatym1/ImpactWeft/actions/runs/49290388522
 
 ## Current architecture
 
@@ -42,6 +42,9 @@ Local-first dependency impact analysis that explains supported change paths with
 ## Release and verification notes
 
 - README/visual refresh merged: https://github.com/timatym1/ImpactWeft/pull/6
+- Real Flask demo merged: https://github.com/timatym1/ImpactWeft/pull/9
+- Published PyPI CLI + prebuilt GIF renderer merged: https://github.com/timatym1/ImpactWeft/pull/10
+- Latest main CI and real demo passed: https://github.com/timatym1/ImpactWeft/actions/runs/49290388522
 - Published-package install smoke test merged: https://github.com/timatym1/ImpactWeft/pull/7
 - PyPI metadata and status cleanup merged: https://github.com/timatym1/ImpactWeft/pull/8
 - Clean PyPI install passed in a fresh Python 3.12 virtual environment; CI run: https://github.com/timatym1/ImpactWeft/actions/runs/49287545570
@@ -61,8 +64,7 @@ Local-first dependency impact analysis that explains supported change paths with
 
 ## Next steps
 
-1. Complete and inspect the pinned Flask demo run; verify the report identifies real downstream importers.
-2. Make the GitHub repository public after checking history for secrets/private material.
-3. Verify Codex and Claude Code Skill discovery in their actual host applications.
-4. Add broader JS/TS fixture coverage before expanding the supported syntax claims.
-5. Add a branch ruleset requiring the Python test matrix.
+1. Make the GitHub repository public after checking commit history and repository contents for secrets/private material.
+2. Verify Codex and Claude Code Skill discovery in their actual host applications.
+3. Add broader JS/TS fixture coverage before expanding the supported syntax claims.
+4. Add a branch ruleset requiring the Python test matrix.
