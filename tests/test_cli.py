@@ -15,7 +15,7 @@ class CliTests(unittest.TestCase):
             (project / "main.py").write_text("import json\n", encoding="utf-8")
             output = base / "reports"
             result = subprocess.run(
-                [sys.executable, "-m", "repomind", str(project), "--output", str(output)],
+                [sys.executable, "-m", "impactweft", str(project), "--output", str(output)],
                 capture_output=True, text=True
             )
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -35,7 +35,7 @@ class CliTests(unittest.TestCase):
             (src / "api.ts").write_text("import { value } from './service';\n", encoding="utf-8")
             output = base / "reports"
             result = subprocess.run(
-                [sys.executable, "-m", "repomind", str(project),
+                [sys.executable, "-m", "impactweft", str(project),
                  "--output", str(output), "--changed", "./src/store.ts"],
                 capture_output=True, text=True
             )
@@ -63,7 +63,7 @@ class CliTests(unittest.TestCase):
             output = base / "reports"
             dot = base / "graph.dot"
             result = subprocess.run(
-                [sys.executable, "-m", "repomind", str(project), "--git-diff",
+                [sys.executable, "-m", "impactweft", str(project), "--git-diff",
                  "--output", str(output), "--graph-dot", str(dot)],
                 capture_output=True, text=True
             )
@@ -75,11 +75,11 @@ class CliTests(unittest.TestCase):
 
     def test_cli_reports_version(self):
         result = subprocess.run(
-            [sys.executable, "-m", "repomind", "--version"],
+            [sys.executable, "-m", "impactweft", "--version"],
             capture_output=True, text=True
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("0.4.1", result.stdout)
+        self.assertIn("0.5.0", result.stdout)
 
     def test_cli_rejects_path_traversal(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -87,7 +87,7 @@ class CliTests(unittest.TestCase):
             project.mkdir()
             (project / "main.py").write_text("pass\n", encoding="utf-8")
             result = subprocess.run(
-                [sys.executable, "-m", "repomind", str(project), "--changed", "../outside.py"],
+                [sys.executable, "-m", "impactweft", str(project), "--changed", "../outside.py"],
                 capture_output=True, text=True
             )
             self.assertEqual(result.returncode, 2)
@@ -99,7 +99,7 @@ class CliTests(unittest.TestCase):
             project.mkdir()
             (project / "main.py").write_text("pass\n", encoding="utf-8")
             result = subprocess.run(
-                [sys.executable, "-m", "repomind", str(project), "--changed", "missing.py"],
+                [sys.executable, "-m", "impactweft", str(project), "--changed", "missing.py"],
                 capture_output=True, text=True
             )
             self.assertEqual(result.returncode, 2)
@@ -107,7 +107,7 @@ class CliTests(unittest.TestCase):
 
     def test_base_requires_git_diff(self):
         result = subprocess.run(
-            [sys.executable, "-m", "repomind", ".", "--base", "main"],
+            [sys.executable, "-m", "impactweft", ".", "--base", "main"],
             capture_output=True, text=True
         )
         self.assertEqual(result.returncode, 2)
@@ -116,7 +116,7 @@ class CliTests(unittest.TestCase):
     def test_missing_path_returns_error(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(
-                [sys.executable, "-m", "repomind", str(Path(tmp) / "missing")],
+                [sys.executable, "-m", "impactweft", str(Path(tmp) / "missing")],
                 capture_output=True, text=True
             )
             self.assertEqual(result.returncode, 2)

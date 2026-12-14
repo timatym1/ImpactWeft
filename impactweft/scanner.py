@@ -10,7 +10,7 @@ DEFAULT_IGNORES = {
 LANGUAGES = {
     ".py": "Python", ".pyi": "Python", ".js": "JavaScript",
     ".jsx": "JavaScript", ".mjs": "JavaScript", ".cjs": "JavaScript",
-    ".ts": "TypeScript", ".tsx": "TypeScript", ".java": "Java",
+    ".ts": "TypeScript", ".tsx": "TypeScript", ".mts": "TypeScript", ".cts": "TypeScript", ".java": "Java",
     ".go": "Go", ".rs": "Rust", ".rb": "Ruby", ".php": "PHP",
     ".cs": "C#", ".cpp": "C++", ".c": "C", ".h": "C/C++",
     ".swift": "Swift", ".kt": "Kotlin", ".kts": "Kotlin",

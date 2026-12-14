@@ -37,7 +37,7 @@ def build_report(
         "limitations": [
             "Python resolution uses static AST imports and scanned package/module paths only.",
             "Namespace packages, runtime path mutation, dynamic imports and plugin loading may be missed.",
-            "JavaScript/TypeScript extraction is regex-based and may miss syntax or aliases.",
+            "JavaScript/TypeScript imports use token scanning and conservative tsconfig/jsconfig path resolution; computed imports and unsupported bundler rules may be missed.",
             "Security findings are not produced by this tool."
         ]
     }

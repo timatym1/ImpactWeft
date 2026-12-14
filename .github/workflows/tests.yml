@@ -32,6 +32,7 @@ jobs:
           cache-dependency-path: pyproject.toml
       - name: Run unit and CLI tests
         run: python -m unittest discover -s tests -v
+          python -m compileall -q impactweft
       - name: Build source and wheel distributions
         run: |
           python -m pip install build
@@ -40,4 +41,4 @@ jobs:
         run: |
           python -m pip install --no-deps dist/*.whl
           impactweft --version
-          repomind --version
+          impactweft --version

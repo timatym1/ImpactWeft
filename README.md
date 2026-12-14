@@ -34,10 +34,16 @@ It is built for developers and coding agents that need a fast, reviewable change
 - **Evidence-first impact:** every resolved dependency edge carries a source path, import expression, line number, target, and resolver identity.
 - **Local by default:** source stays on your machine; the scanner does not execute project code.
 - **Git-aware:** discover staged, unstaged, deleted, and untracked changes, with optional comparison against a base ref.
-- **Python + JavaScript/TypeScript:** AST-based Python import extraction and conservative, regex-based JS/TS relative import extraction.
+- **Python + JavaScript/TypeScript:** AST-based Python imports and token-based JavaScript/TypeScript imports, including relative paths, static re-exports, literal dynamic imports, `require()`, tsconfig/jsconfig aliases, and `index.*` barrels.
 - **Useful outputs:** generate Markdown and JSON reports, plus a Graphviz DOT dependency graph.
 - **Agent-friendly:** includes workflow instructions for Codex and Claude Code.
 - **Small footprint:** Python standard library at runtime, no API key, no model calls, and no third-party runtime dependencies.
+
+## Demo
+
+![ImpactWeft CLI and evidence graph demo](assets/demo.svg)
+
+The graphic is an illustrative walkthrough of the report format, not a captured execution session. The command examples below are runnable against a local repository.
 
 ## How it works
 
@@ -62,7 +68,7 @@ Each impact path is a static-import explanation, not proof that a runtime code p
 |---|---|
 | Repository scan | Bounded local inventory, generated/vendor exclusions, file-count and per-file size limits |
 | Python | AST import extraction; conservative resolution for scanned modules and regular packages |
-| JavaScript / TypeScript | Heuristic relative-import extraction and resolution |
+| JavaScript / TypeScript | Token-based import scanning; relative paths, `paths` aliases, `baseUrl`, extension and `index.*` resolution |
 | Change discovery | Staged, unstaged, deleted, and untracked Git paths |
 | Impact analysis | Direct and transitive reverse-dependency traversal with shortest discovered evidence chains |
 | Evidence | Source file, import expression, line number, target, and resolver |
@@ -79,7 +85,19 @@ Each impact path is a static-import explanation, not proof that a runtime code p
 
 No environment variables, API keys, or `.env` file are required.
 
-### Install from source
+### Install from PyPI
+
+> PyPI publication is being prepared. These commands become available after the first trusted release is published.
+
+```bash
+pipx install impactweft
+# or
+uv tool install impactweft
+# one-shot execution
+uvx impactweft --version
+```
+
+### Install from a source checkout
 
 ```bash
 git clone https://github.com/timatym1/ImpactWeft.git
@@ -123,7 +141,7 @@ impactweft ./my-project \
 
 The output directory contains `impactweft-report.md`, `impactweft-report.json`, and optionally `dependencies.dot`.
 
-The legacy `repomind` command remains available as a compatibility alias.
+The Python package and CLI are both named `impactweft`. The former `repomind` namespace was removed in v0.5.0.
 
 ## Reading the evidence
 
@@ -133,7 +151,7 @@ The legacy `repomind` command remains available as a compatibility alias.
 | `target` | Resolved local module or file |
 | `reference` | Parsed import expression |
 | `line` | Source line containing the import |
-| `resolver` | Resolver that produced the edge, such as `python-ast` or `js-ts-regex` |
+| `resolver` | Resolver that produced the edge, such as `python-ast` or `js-ts-lexer` |
 
 For a changed file, reverse traversal finds direct and transitive dependents. Each affected file includes a shortest discovered chain connecting it to the changed file. Treat the result as an evidence-backed review checklist, not a verdict that a defect exists.
 
@@ -142,8 +160,8 @@ For a changed file, reverse traversal finds direct and transitive dependents. Ea
 ImpactWeft is deliberately conservative. It reports what it can support and leaves uncertain relationships unresolved.
 
 - Python resolution covers scanned regular packages and modules. Namespace packages and runtime path mutation are not resolved.
-- JavaScript/TypeScript extraction uses regular expressions, not a full parser.
-- Dynamic imports, aliases, TypeScript path mappings, unusual re-exports, and framework-specific resolution may be missed.
+- JavaScript/TypeScript uses a lightweight lexer, not a complete ECMAScript/TypeScript AST. Computed dynamic imports, template-string imports, complex syntax, package `exports` maps, and bundler-specific rules may be missed.
+- `tsconfig.json` and `jsconfig.json` `compilerOptions.paths` and `baseUrl` are supported for literal path aliases; inherited configs and project-reference graphs are not yet resolved.
 - External dependencies are not installed or imported to improve resolution.
 - Deleted or unscanned changed files can be identified, but their incoming dependencies may no longer be reconstructable.
 - Static import paths do not prove runtime execution.
@@ -165,7 +183,7 @@ ImpactWeft/
 ├── .github/workflows/           # CI and release automation
 ├── assets/banner.svg            # Project banner
 ├── docs/                        # Research and product audit
-├── repomind/                    # Stable Python compatibility namespace
+├── impactweft/                  # CLI, scanner, resolvers, impact engine, reports
 ├── tests/                       # Unit and CLI integration tests
 ├── README.md
 ├── SKILL.md
@@ -173,16 +191,16 @@ ImpactWeft/
 └── STATUS.md
 ```
 
-The Python import namespace remains `repomind` for compatibility with existing integrations. The distribution and primary executable are named `impactweft`.
+The Python import namespace, distribution, and executable all use `impactweft`.
 
 ## Development
 
 ```bash
 python -m unittest discover -s tests -v
-python -m compileall -q repomind
+python -m compileall -q impactweft
 ```
 
-CI tests Python 3.10, 3.11, and 3.12, then installs the package and smoke-tests both CLI entry points.
+CI tests Python 3.10, 3.11, and 3.12, builds wheel/sdist artifacts, installs the wheel, and smoke-tests the `impactweft` CLI.
 
 ## Privacy and safety
 

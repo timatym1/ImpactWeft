@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from repomind.imports import build_dependency_edges, extract_imports
+from impactweft.imports import build_dependency_edges, extract_imports
 
 
 class ImportTests(unittest.TestCase):
