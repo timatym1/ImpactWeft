@@ -10,6 +10,7 @@ from impactweft.impact import analyze_change_impact
 from impactweft.imports import build_dependency_edges
 from impactweft.report import build_report, write_reports
 from impactweft.scanner import detect_stack, scan_repository
+from impactweft.terminal import render_summary
 
 
 def make_parser() -> argparse.ArgumentParser:
@@ -19,7 +20,9 @@ def make_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("path", nargs="?", default=".", help="Repository directory")
-    parser.add_argument("-o", "--output", default="impactweft-output", help="Report output directory")
+    parser.add_argument(
+        "-o", "--output", help="Write Markdown and JSON reports to this directory"
+    )
     parser.add_argument("--max-files", type=int, default=20_000, help="Maximum files to inspect")
     parser.add_argument("--changed", action="append", default=[], help="Changed relative path; repeatable")
     parser.add_argument("--git-diff", action="store_true", help="Read changed paths from the Git worktree")
@@ -57,16 +60,17 @@ def main(argv: list[str] | None = None) -> int:
         edges = build_dependency_edges(resolved_root, files)
         impact = analyze_change_impact(changed, edges, known_paths) if args.changed or args.git_diff else None
         report = build_report(resolved_root, files, stack, edges, impact=impact)
-        json_path, md_path = write_reports(report, Path(args.output))
+        if args.output:
+            json_path, md_path = write_reports(report, Path(args.output))
+        else:
+            print(render_summary(report))
         dot_path = write_dot(files, edges, Path(args.graph_dot)) if args.graph_dot else None
     except (OSError, ValueError) as exc:
         print(f"ImpactWeft error: {exc}", file=sys.stderr)
         return 2
-    print(f"Scanned {len(files)} files.")
-    print(f"Detected stack: {', '.join(stack) if stack else 'none'}")
-    if impact is not None:
-        print(f"Change impact: {impact['affected_files']} dependent file(s) found.")
-    print(f"Reports: {json_path} and {md_path}")
+    if args.output:
+        print(render_summary(report))
+        print(f"Reports: {json_path} and {md_path}")
     if dot_path:
         print(f"Dependency graph: {dot_path}")
     return 0
