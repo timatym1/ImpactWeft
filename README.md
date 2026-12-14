@@ -112,7 +112,7 @@ DEPTH  DEPENDENT FILE             IMPORT EVIDENCE
 
 This demonstrates the supported alias-and-barrel path, not full TypeScript compiler compatibility. The resolver remains intentionally conservative.
 
-## What the scan does
+## CLI experience\n\n- Automatically detects the nearest Git or project root when file paths are supplied.\n- Suggests close matches for missing paths and reports ambiguous basenames instead of guessing.\n- Prints a colored Unicode dependency tree when stdout is an interactive terminal; plain output is used in pipes and CI.\n- Separates production and test dependents and reports a transparent LOW / MEDIUM / HIGH blast-radius heuristic. This is not a defect probability or security rating.\n- Generates a self-contained SVG-based HTML report with `--html` or opens it with `--view`. No Graphviz, server, or runtime dependency is needed.\n- Registers both `impactweft` and the shorter `iw` executable.\n\nExamples:\n\n```bash\nimpactweft --html impact.html\nimpactweft --view\nimpactweft --git-diff --format github-pr\n```\n\n## What the scan does
 
 1. Inventories supported source files within configured scan limits.
 2. Extracts Python imports using the Python AST and JavaScript/TypeScript imports using a lightweight token scanner.
@@ -185,7 +185,7 @@ python -m pip install --no-deps .
 impactweft --version
 ```
 
-CI tests Python 3.10, 3.11, and 3.12, builds source and wheel distributions, checks a clean PyPI install, and verifies a real Flask dependency path.
+CI tests Python 3.10, 3.11, and 3.12, builds source and wheel distributions, checks a clean PyPI install, and verifies a real Flask dependency path. The PR workflow adds an ImpactWeft summary to the GitHub Actions run and emits direct-dependent annotations.
 
 ## Project links
 
