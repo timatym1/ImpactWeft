@@ -61,13 +61,61 @@ def benchmark(file_count: int) -> dict:
         }
 
 
+def benchmark_path(path: str) -> dict:
+    root = Path(path).expanduser().resolve(strict=True)
+    if not root.is_dir():
+        raise NotADirectoryError(str(root))
+
+    started = time.perf_counter()
+    files = scan_repository(root)
+    scan_seconds = time.perf_counter() - started
+    started = time.perf_counter()
+    edges = build_dependency_edges(root, files)
+    graph_seconds = time.perf_counter() - started
+
+    resolved_targets = sorted({
+        edge["target"] for edge in edges
+        if edge.get("resolved") and edge.get("target")
+    })
+    changed = resolved_targets[0] if resolved_targets else (
+        files[0]["path"] if files else None
+    )
+    started = time.perf_counter()
+    impact = analyze_change_impact(
+        [changed] if changed else [], edges, {item["path"] for item in files}
+    )
+    impact_seconds = time.perf_counter() - started
+
+    return {
+        "benchmark": "repository-snapshot",
+        "repository": str(root),
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "scanned_files": len(files),
+        "dependency_edges": len(edges),
+        "resolved_edges": sum(edge["resolved"] for edge in edges),
+        "changed_path": changed,
+        "affected_files": impact["affected_files"],
+        "scan_seconds": round(scan_seconds, 6),
+        "dependency_graph_seconds": round(graph_seconds, 6),
+        "impact_seconds": round(impact_seconds, 6),
+        "total_seconds": round(scan_seconds + graph_seconds + impact_seconds, 6),
+        "note": "Repository snapshot; timings depend on hardware and repository contents.",
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--files", type=int, default=1000)
+    parser.add_argument("--path", help="Benchmark an existing repository without executing its code")
     args = parser.parse_args()
-    if args.files < 2 or args.files > 20_000:
-        parser.error("--files must be between 2 and 20000")
-    print(json.dumps(benchmark(args.files), indent=2, sort_keys=True))
+    if args.path:
+        result = benchmark_path(args.path)
+    else:
+        if args.files < 2 or args.files > 20_000:
+            parser.error("--files must be between 2 and 20000")
+        result = benchmark(args.files)
+    print(json.dumps(result, indent=2, sort_keys=True))
     return 0
 
 
