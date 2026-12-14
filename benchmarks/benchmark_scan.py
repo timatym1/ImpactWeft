@@ -1,7 +1,7 @@
-"""Reproducible synthetic benchmark for the Python scan and impact pipeline.
+"""Reproducible synthetic benchmarks for the Python scan and impact pipeline.
 
-This measures a generated import chain, not a representative production repository.
-Run from the repository root: python benchmarks/benchmark_scan.py --files 1000
+Use --fan-in 1 for a linear chain or a larger value for a denser dependency DAG.
+Run from the repository root: python benchmarks/benchmark_scan.py --files 1000 --fan-in 20
 """
 import argparse
 import json
@@ -45,7 +45,8 @@ def benchmark(file_count: int) -> dict:
         impact_seconds = time.perf_counter() - started
 
         return {
-            "benchmark": "synthetic-python-import-chain",
+            "benchmark": "synthetic-python-import-dag",
+            "fan_in": fan_in,
             "python": platform.python_version(),
             "platform": platform.platform(),
             "requested_files": file_count,
@@ -107,14 +108,19 @@ def benchmark_path(path: str) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--files", type=int, default=1000)
+    parser.add_argument("--fan-in", type=int, default=1, help="Maximum outgoing imports per file (1 = linear chain)")
     parser.add_argument("--path", help="Benchmark an existing repository without executing its code")
     args = parser.parse_args()
     if args.path:
+        if args.fan_in != 1:
+            parser.error("--fan-in applies only to synthetic benchmarks")
         result = benchmark_path(args.path)
     else:
         if args.files < 2 or args.files > 20_000:
             parser.error("--files must be between 2 and 20000")
-        result = benchmark(args.files)
+        if args.fan_in < 1 or args.fan_in > min(100, args.files - 1):
+            parser.error("--fan-in must be between 1 and min(100, files - 1)")
+        result = benchmark(args.files, args.fan_in)
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0
 
