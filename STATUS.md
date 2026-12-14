@@ -8,6 +8,8 @@ Local-first dependency impact analysis that explains supported change paths with
 
 - [x] Python package namespace, distribution, and CLI use `impactweft`.
 - [x] PyPI project published: https://pypi.org/project/impactweft/
+- [x] Clean PyPI install verified in a fresh Python 3.12 virtual environment by CI run 49287545570.
+- [x] Merge README/visual refresh PR #6 and published-package smoke-test PR #7.
 - [x] README install path uses `python -m pip install impactweft`.
 - [x] Real terminal demo recorded from an actual CLI session in GitHub Actions.
 - [x] README banner and architecture illustration refreshed as source SVG assets.
@@ -39,11 +41,10 @@ Local-first dependency impact analysis that explains supported change paths with
 ## Release and verification notes
 
 - Current project metadata version: `0.5.0` (from `pyproject.toml`).
-- PyPI publication was reported by the owner; PyPI project URL is present.
+- PyPI package installation from the public index passed in a fresh Python 3.12 virtual environment in CI run 49287545570.
 - The CI demo job has successfully generated and committed `assets/demo.gif`.
 - CI run: https://github.com/timatym1/ImpactWeft/actions/runs/49285512473
-- A clean install from the public PyPI index has not been independently run in this session.
-- PyPI page contents could not be independently fetched through the web reader in this session; do not treat that as evidence the project is unavailable.
+- PyPI does not sync the GitHub README automatically. The refreshed long description and SVG visuals will appear on the PyPI page after the next version is built and uploaded.
 
 ## Repository state
 
