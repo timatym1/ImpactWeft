@@ -4,49 +4,30 @@
 
 Local-first dependency impact analysis that explains supported change paths with inspectable static-import evidence.
 
-## Current release
+## Current implementation
 
 - [x] Python package namespace, distribution, and CLI use `impactweft`.
-- [x] PyPI project published: https://pypi.org/project/impactweft/
-- [x] Clean PyPI install verified in a fresh Python 3.12 virtual environment by CI run 49287545570.
-- [x] Merge README/visual refresh PR #6, PyPI smoke-test PR #7, PyPI metadata PR #8, real-project demo PR #9, and published-CLI renderer PR #10.
-- [x] README install path uses `python -m pip install impactweft`.
-- [x] Real terminal demo recorded from an actual CLI session in GitHub Actions.
-- [x] CLI prints a concise impact summary to stdout by default; Markdown/JSON files are opt-in via `--output`.
-- [x] README reframed around downstream impact and includes a verified Flask dependency excerpt.
-- [x] Banner now visualizes the verified `flask/ctx.py` dependency paths.
-- [x] Replace the synthetic demo with a real Pallets Flask source snapshot pinned to commit `49943b5`.
-- [x] Refresh the banner and remove the cramped architecture diagram from the README.
-- [x] Remove outdated source-only/PyPI-not-available messaging.
-- [x] Fix stale `repomind` development instructions in CONTRIBUTING.
-- [x] Python CI matrix passed on 3.10, 3.11, and 3.12; CI also verifies a real Flask dependency path and a clean PyPI install.
-- [x] Real Flask demo recording completed successfully: https://github.com/timatym1/ImpactWeft/actions/runs/49290388522
-- [x] Default terminal output, optional report export, README pitch, and concrete Flask banner merged in PR #13.
-- [x] Security policy documents private vulnerability reporting, local data handling, untrusted-input boundaries, and security limitations.
-- [x] README Flask excerpt includes two real depth-two paths; CI asserts all four direct dependents and the 20-file impact count.
-- [x] README includes a TypeScript alias + barrel-file CLI example backed by an integration test.
-- [x] Banner visualizes all four direct Flask dependents, two depth-two examples, and the remaining transitive count.
-- [x] PR #14 CI passed Python 3.10, 3.11, and 3.12; the TS alias/barrel CLI integration test, pinned Flask 4-direct/16-transitive assertions, and SVG validation passed: https://github.com/timatym1/ImpactWeft/actions/runs/49296726266
-- [x] README removes the repeated title/slogan and uses an existing repository file in its changed-file example.
-- [x] PR #13 CI passed Python 3.10, 3.11, and 3.12, wheel build/install, clean PyPI install, Flask dependency assertions, and SVG validation: https://github.com/timatym1/ImpactWeft/actions/runs/49293874292
+- [x] CLI provides concise terminal output and optional Markdown/JSON reports.
+- [x] Python AST and token-based JavaScript/TypeScript import discovery.
+- [x] Git changed-path discovery, source-line evidence chains, and Graphviz DOT output.
+- [x] Nearest Git/project root detection, safe path normalization, positional changed-file paths, basename matching, fuzzy suggestions, and the `iw` alias.
+- [x] ANSI/Unicode terminal trees with plain-text fallback for non-TTY output.
+- [x] Production/test dependent separation, documented blast-radius heuristics, and suggested pytest commands.
+- [x] Standalone HTML/SVG report with interactive node details and keyboard activation.
+- [x] GitHub Actions summaries, annotations, idempotent same-repository PR comments, and downloadable reports.
+- [x] Python build artifacts ignored by Git: `build/`, `dist/`, and `*.egg-info/`.
 
-## UX 2.0 implementation — feat/cli-ux-2
+## UX 2.0 delivery
 
-- [x] Create an isolated feature branch; `main` remains untouched.
-- [x] Add nearest Git/project root detection and safe path normalization.
-- [x] Accept positional changed-file paths, unique basenames, and Windows separators; report ambiguous matches and close suggestions.
-- [x] Default an argument-free invocation to Git worktree changes.
-- [x] Register the `iw` console-script alias and bump development metadata to `0.6.0`.
-- [x] Add ANSI/Unicode depth tree output with plain-text fallback for non-TTY output.
-- [x] Add production/test dependent separation, documented heuristic risk tiers, and suggested pytest commands.
-- [x] Add standalone HTML/SVG output and `--view` browser opening.
-- [x] Add `--format github-pr` for GitHub Actions summaries and direct-dependent annotations.
-- [x] Add a pull-request workflow and focused tests for paths, risk, HTML, and CLI behavior.
-- [x] Add an idempotent bot PR comment for same-repository pull requests; fork PRs remain read-only.
-- [x] Full Python 3.10/3.11/3.12 CI matrix passed after fixing the `risk.py` import syntax, correcting fixture newlines, and preserving the legacy evidence-chain separator.
-- [x] GitHub Actions PR impact job passed: generated HTML/JSON/Markdown artifacts, Actions summary/annotations, and bot PR comment all completed successfully.
-- [ ] Inspect the generated HTML in a real browser at different viewport sizes.
-- [ ] Merge only after CI passes; publish 0.6.0 separately after release checks.
+- [x] PR #15 merged into `main`: https://github.com/timatym1/ImpactWeft/pull/15
+- [x] Merge commit: `991852202da77239149c96a2ba82d32a03bcbf82`.
+- [x] Python 3.10, 3.11, and 3.12 CI passed on PR #15 and again on the merged `main` commit.
+- [x] Package source/wheel builds, wheel installation, CLI smoke tests, clean PyPI installation, Flask impact assertions, SVG validation, and demo workflow passed on merged `main`.
+- [x] Browser-tested the generated HTML artifact at 390×844, 768×1024, and 1440×900.
+- [x] Browser check confirmed graph nodes render, selecting a node updates details, there are no JavaScript page errors, and the page has no horizontal overflow at those viewports.
+- [x] Browser testing exposed an invalid JavaScript string in the original HTML output; PR #16 fixes it.
+- [x] PR #16 removes package-install build artifacts from the PR impact scan by running from the checked-out source and adds Python build-artifact ignore rules.
+- [ ] Merge PR #16 after its CI checks pass.
 
 ## Current architecture
 
@@ -73,44 +54,31 @@ Local-first dependency impact analysis that explains supported change paths with
 - No vulnerability detection, secret scanning, or runtime call graph is implemented.
 - Test suggestions are path-convention heuristics, not verified test-to-code coverage.
 - Risk tiers are blast-radius heuristics based on production dependent counts, not calibrated defect probabilities.
-- HTML graph layout is a lightweight dependency view, not a force-directed graph; large repositories may require future layout optimization.
-- GitHub integration writes Actions summaries and annotations; it does not post a PR conversation comment.
+- HTML graph layout is a lightweight dependency view, not a force-directed graph; very large repositories may need layout optimization.
+- PR comments are posted only for same-repository pull requests; fork PRs remain read-only.
 
-## CI debugging notes
+## CI and browser verification
 
-- First PR run exposed a literal newline escape in `risk.py`; fixed.
-- Second PR run exposed test fixtures with escaped newline text and a terminal evidence-chain compatibility assertion; corrected both.
-- The PR-impact workflow completed analysis and posted/updated the bot comment successfully on the second run.
-- Final verification run `49302573547` passed all matrix jobs (Python 3.10, 3.11, 3.12), package builds, wheel installs, CLI smoke tests, clean PyPI install, Flask impact assertions, and SVG validation.
-- PR impact run `49302573556` passed analysis, comment update, and artifact upload.
+- PR #15 tests: https://github.com/timatym1/ImpactWeft/actions/runs/49302751846
+- PR #15 impact workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49302751800
+- Merged `main` tests and real demo: https://github.com/timatym1/ImpactWeft/actions/runs/49303247707
+- PR #16 tests: https://github.com/timatym1/ImpactWeft/actions/runs/49304021727
+- PR #16 impact workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49304021695
+- PR #16 impact artifact contained four changed paths and no `build/` or `*.egg-info/` paths.
+- Browser inspection used Chromium at 390×844, 768×1024, and 1440×900; all three reported zero page errors and zero horizontal overflow.
 
-## Release and verification notes
+## Release state
 
-- README/visual refresh merged: https://github.com/timatym1/ImpactWeft/pull/6
-- Real Flask demo merged: https://github.com/timatym1/ImpactWeft/pull/9
-- Published PyPI CLI + prebuilt GIF renderer merged: https://github.com/timatym1/ImpactWeft/pull/10
-- Latest main CI and real demo passed: https://github.com/timatym1/ImpactWeft/actions/runs/49290388522
-- Published-package install smoke test merged: https://github.com/timatym1/ImpactWeft/pull/7
-- PyPI metadata and status cleanup merged: https://github.com/timatym1/ImpactWeft/pull/8
-- Clean PyPI install passed in a fresh Python 3.12 virtual environment; CI run: https://github.com/timatym1/ImpactWeft/actions/runs/49287545570
-
-- `main` remains at the published `0.5.0` baseline; feature branch metadata is `0.6.0` pending CI and release.
-- PyPI package installation from the public index passed in a fresh Python 3.12 virtual environment in CI run 49287545570.
-- The current `assets/demo.gif` is the real Pallets Flask source-package scan, recorded with the PyPI-installed ImpactWeft CLI at pinned upstream commit `49943b5`.
-- The workflow uses the official prebuilt `agg` container image to render the captured terminal session.
-- CI run: https://github.com/timatym1/ImpactWeft/actions/runs/49285512473
-- PyPI does not sync the GitHub README automatically. The refreshed long description and SVG visuals will appear on the PyPI page after the next version is built and uploaded.
-
-## Repository state
-
-- Repository: https://github.com/timatym1/ImpactWeft
-- Default branch: `main`.
-- Repository visibility was still `private` at the last GitHub metadata check. This prevents unauthenticated visitors from viewing source and repository-linked docs. Change visibility manually only after reviewing commit history for secrets and private data.
-- No PyPI credentials or API tokens are stored in the repository.
+- Version metadata `0.6.0` is merged into `main`.
+- PyPI publication of `0.6.0` has not been performed or verified.
+- The inspected `.github/workflows/release.yml` creates a GitHub Release after successful `main` tests; it does not contain a PyPI upload step.
+- No PyPI API token is stored in the repository. Configure PyPI Trusted Publishing before adding or running an automated upload.
+- Repository visibility is private; review commit history for secrets/private data before considering any visibility change.
 
 ## Next steps
 
-1. Publish a patch release for the default-terminal-output CLI behavior and refreshed PyPI metadata.
-2. Verify Codex and Claude Code Skill discovery in their actual host applications.
-3. Add broader JS/TS fixture coverage before expanding the supported syntax claims.
-4. Add a branch ruleset requiring the Python test matrix.
+1. Merge PR #16 after final CI verification.
+2. Configure PyPI Trusted Publishing and add a tested 0.6.0 publishing step; then verify the published package from a clean environment.
+3. Verify Codex and Claude Code Skill discovery in their actual host applications.
+4. Add broader JS/TS fixture coverage before expanding supported syntax claims.
+5. Add a branch ruleset requiring the Python test matrix.
