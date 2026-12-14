@@ -48,7 +48,7 @@ Local-first dependency impact analysis that explains supported change paths with
 
 - Current project metadata version: `0.5.0` (from `pyproject.toml`).
 - PyPI package installation from the public index passed in a fresh Python 3.12 virtual environment in CI run 49287545570.
-- The current GIF remains the synthetic-fixture recording until the post-merge demo job completes. The updated workflow is configured to scan Pallets Flask at a pinned commit.
+- The current GIF remains the synthetic-fixture recording until the post-merge demo job completes. The updated workflow is configured to install ImpactWeft from PyPI, then scan Pallets Flask at a pinned commit. GIF rendering uses the official prebuilt `agg` container image.
 - CI run: https://github.com/timatym1/ImpactWeft/actions/runs/49285512473
 - PyPI does not sync the GitHub README automatically. The refreshed long description and SVG visuals will appear on the PyPI page after the next version is built and uploaded.
 

@@ -117,9 +117,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install ImpactWeft and terminal recorder
+      - name: Install published ImpactWeft and terminal recorder
         run: |
-          python -m pip install .
+          python -m pip install --no-cache-dir impactweft
+          impactweft --version
           sudo apt-get update
           sudo apt-get install -y asciinema
       - name: Fetch pinned Flask source for real-world demo
@@ -136,18 +137,18 @@ jobs:
           echo "IMPACTWEFT_DEMO_REPOSITORY=$flask_dir/src" >> "$GITHUB_ENV"
           echo "IMPACTWEFT_DEMO_CHANGED_PATH=flask/ctx.py" >> "$GITHUB_ENV"
           echo "IMPACTWEFT_DEMO_REVISION=${FLASK_DEMO_SHA:0:7}" >> "$GITHUB_ENV"
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Install asciinema GIF renderer
-        run: cargo install --locked --git https://github.com/asciinema/agg
       - name: Record a real Flask analysis and render GIF
         run: |
           mkdir -p assets
           asciinema rec --overwrite --quiet --idle-time-limit 1 \
             --command "bash scripts/demo_session.sh" \
-            "$RUNNER_TEMP/impactweft-demo.cast"
-          agg --theme github-dark --font-size 15 --speed 1.5 \
+            assets/demo.cast
+          docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" \
+            ghcr.io/asciinema/agg@sha256:f68b3018fc52df7b9d643c1bb02607f42e26d243a7c24d2186964b9bf313a94e \
+            --theme github-dark --font-size 15 --speed 1.5 \
             --idle-time-limit 1 --last-frame-duration 2 --fps-cap 15 \
-            "$RUNNER_TEMP/impactweft-demo.cast" assets/demo.gif
+            assets/demo.cast assets/demo.gif
+          rm assets/demo.cast
           test -s assets/demo.gif
       - name: Commit refreshed demo
         run: |

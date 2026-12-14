@@ -13,6 +13,8 @@ if [[ -n "${IMPACTWEFT_DEMO_REPOSITORY:-}" ]]; then
     exit 2
   fi
   revision="${IMPACTWEFT_DEMO_REVISION:-$(git -C "$workspace" rev-parse --short HEAD 2>/dev/null || printf 'working tree')}"
+  printf 'ImpactWeft CLI: '
+  impactweft --version
   printf 'Project: Pallets Flask (%s)\n' "$revision"
   printf 'Changed file: %s\n\n' "$changed_path"
   printf '$ impactweft <flask-checkout> --changed %s --output <report-dir>\n\n' "$changed_path"
