@@ -33,7 +33,7 @@ impactweft --version
 ## Known limitations
 
 - Python namespace packages and runtime path changes may be missed.
-- JavaScript/TypeScript import extraction remains regex-based.
+- JavaScript/TypeScript import extraction uses Tree-sitter syntax trees and supports configured tsconfig/jsconfig aliases and index barrels.
 - Dynamic imports, aliases, TypeScript path mappings, and framework-specific resolution may be missed.
 - Impact results are static-import review evidence, not proof of runtime behavior.
 - ImpactWeft is not a vulnerability scanner and does not calculate a calibrated risk score.
