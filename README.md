@@ -6,7 +6,6 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/impactweft)](https://pypi.org/project/impactweft/)
 [![Python versions](https://img.shields.io/pypi/pyversions/impactweft)](https://pypi.org/project/impactweft/)
-[![GitHub stars](https://img.shields.io/github/stars/timatym1/ImpactWeft?style=flat)](https://github.com/timatym1/ImpactWeft/stargazers)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/timatym1/ImpactWeft/blob/main/LICENSE)
 
 [PyPI](https://pypi.org/project/impactweft/) · [Contributing](https://github.com/timatym1/ImpactWeft/blob/main/CONTRIBUTING.md) · [Support](https://github.com/timatym1/ImpactWeft/blob/main/SUPPORT.md) · [Security](https://github.com/timatym1/ImpactWeft/blob/main/SECURITY.md) · [Issues](https://github.com/timatym1/ImpactWeft/issues)
