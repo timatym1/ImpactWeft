@@ -7,7 +7,8 @@ All notable ImpactWeft changes are documented here.
 - Rename the Python package namespace to `impactweft` and remove the legacy `repomind` alias.
 - Add token-based JavaScript/TypeScript import discovery and common tsconfig/jsconfig alias resolution.
 - Add tests for barrel files, aliases, dynamic imports, and comment handling.
-- Prepare PyPI Trusted Publishing and add an illustrative README demo.
+- Publish the package to PyPI using the configured publishing workflow.
+- Add a CI-recorded real terminal demo and refresh the README visuals.
 
 ## [0.4.1] - 2026-12-14
 
