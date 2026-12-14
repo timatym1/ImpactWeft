@@ -52,6 +52,7 @@ class RepositoryDiagnosticsTests(unittest.TestCase):
                 "import 'agents/observability/ai';\n"
                 "import 'agents/models/ai-sdk';\n"
                 "import 'node:path';\n"
+                "import 'node:fs/promises';\n"
                 "import 'missing-package';\n",
                 encoding="utf-8",
             )
@@ -74,6 +75,7 @@ class RepositoryDiagnosticsTests(unittest.TestCase):
             self.assertEqual(by_reference["agents/models/ai-sdk"]["target"],
                              "worker/src/agents/models/ai-sdk.ts")
             self.assertEqual(by_reference["node:path"]["kind"], "builtin")
+            self.assertEqual(by_reference["node:fs/promises"]["kind"], "builtin")
             self.assertEqual(by_reference["missing-package"]["resolution_reason"],
                              "unclassified_bare_specifier")
 
