@@ -1,25 +1,18 @@
-# RepoMind Product and Engineering Plan
+# ImpactWeft Product and Engineering Plan
 
 ## Product direction
 
 A small, local-first dependency impact engine for coding agents. Every impact claim should have a traceable static-import path and source-line evidence, or be labelled unknown.
 
-## v0.3.0 acceptance criteria
+## v0.4.0 rebrand and compatibility acceptance criteria
 
-- [x] Bounded local repository inventory and stack markers.
-- [x] Static Python AST import extraction and regular-package resolution.
-- [x] Heuristic JavaScript/TypeScript relative import resolution.
-- [x] Source-line and resolver provenance on supported import edges.
-- [x] Direct/transitive impact with evidence chains.
-- [x] Read-only Git discovery for staged, unstaged, deleted, and untracked paths.
-- [x] Optional base-ref comparison.
-- [x] JSON and Markdown reports.
-- [x] Graphviz DOT export of resolved edges.
-- [x] Codex and Claude Code Skill workflows.
-- [x] CI matrix on Python 3.10, 3.11, and 3.12.
-- [x] Automated GitHub Release after successful tests.
+- [x] Adopt ImpactWeft as the repository and public product name.
+- [x] Rename distribution metadata and primary CLI command to impactweft.
+- [x] Preserve repomind CLI and Python module namespace as compatibility aliases.
+- [x] Refresh README, banner, agent skills, release notes, security policy, and repository documentation.
+- [x] Keep feature claims aligned with implemented static-import analysis.
 
-## Architecture
+## Current architecture
 
 - repomind/scanner.py: bounded local inventory and stack markers.
 - repomind/imports.py: static Python AST extraction and conservative Python/JS/TS resolution.
@@ -31,9 +24,11 @@ A small, local-first dependency impact engine for coding agents. Every impact cl
 - SKILL.md: canonical agent workflow; platform copies for Codex and Claude Code.
 - tests/: deterministic unit and CLI integration tests.
 
+The Python import namespace is intentionally retained for the 0.4.x transition. New integrations should invoke the impactweft executable.
+
 ## Differentiation
 
-RepoMind is not trying to out-feature full code-intelligence graph platforms. It prioritizes a small dependency footprint, local-only operation, simple CLI integration, and an evidence ledger that makes every supported impact path inspectable. See docs/COMPETITIVE_ANALYSIS.md.
+ImpactWeft is not trying to out-feature full code-intelligence graph platforms. It prioritizes a small dependency footprint, local-only operation, simple CLI integration, and an evidence ledger that makes every supported impact path inspectable. See docs/COMPETITIVE_ANALYSIS.md.
 
 ## Next milestones
 
