@@ -38,9 +38,9 @@ It is built for developers and coding agents that need a fast, reviewable change
 
 ## Demo
 
-![ImpactWeft CLI and evidence graph demo](assets/demo.svg)
+![ImpactWeft real CLI terminal recording](assets/demo.gif)
 
-The graphic is a layout preview, not a terminal capture. A real CLI recording is being prepared; the commands below are runnable against a local repository.
+This recording is generated from an actual ImpactWeft CLI run against a small sample repository in CI. The fixture is synthetic; the terminal output is real.
 
 ## Benchmark
 
@@ -64,7 +64,7 @@ The benchmark reports scan, dependency-graph, and impact-analysis timings, file 
 - **Linear chain:** 1,000 files, 999 resolved edges, 999 affected files, 0.187 s total.
 - **ImpactWeft checkout:** 34 files, 37 resolved edges, 10 affected files, 0.024 s total.
 
-The dense-graph baseline will be added after its CI run. Run the benchmark on the repository you care about before drawing conclusions.
+The 20-import-per-file workload is now part of CI; its measured result will be recorded after the first successful run. These are synthetic/self-repository baselines, not production-repository claims. Run the benchmark on the repository you care about before drawing conclusions.
 
 ## How it works
 
