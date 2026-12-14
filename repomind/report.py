@@ -64,13 +64,18 @@ def to_markdown(report: dict) -> str:
 
     impact = report.get("change_impact")
     if impact is not None:
-        lines += ["", "## Change impact", ""]
-        lines.append(f"- Changed files: {', '.join(f'`{p}`' for p in impact['changed_files'])}")
-        lines.append(f"- Direct dependents: {impact['direct_dependents'] or 'None detected'}")
-        lines.append(f"- Transitive dependents: {impact['transitive_dependents'] or 'None detected'}")
-        lines.append(f"- Affected files: **{impact['affected_files']}**")
-        lines.append(f"- Evidence scope: `{impact['confidence']}`")
-        lines += ["", "### Impact limitations", ""]
+        changed = ", ".join("`" + path + "`" for path in impact["changed_files"])
+        direct = ", ".join("`" + path + "`" for path in impact["direct_dependents"]) or "None detected"
+        transitive = ", ".join("`" + path + "`" for path in impact["transitive_dependents"]) or "None detected"
+        lines += [
+            "", "## Change impact", "",
+            f"- Changed files: {changed}",
+            f"- Direct dependents: {direct}",
+            f"- Transitive dependents: {transitive}",
+            f"- Affected files: **{impact['affected_files']}**",
+            f"- Evidence scope: `{impact['confidence']}`",
+            "", "### Impact limitations", ""
+        ]
         lines.extend(f"- {item}" for item in impact["limitations"])
 
     lines += ["", "## Limitations", ""]
