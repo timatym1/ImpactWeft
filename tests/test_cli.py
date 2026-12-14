@@ -57,7 +57,7 @@ class CliTests(unittest.TestCase):
                 capture_output=True, text=True
             )
             self.assertEqual(result.returncode, 2)
-            self.assertIn("changed path(s) not found", result.stderr)
+            self.assertIn("changed path must stay inside repository", result.stderr)
 
     def test_missing_path_returns_error(self):
         with tempfile.TemporaryDirectory() as tmp:
