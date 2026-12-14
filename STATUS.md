@@ -19,8 +19,9 @@ A local-first dependency impact engine that explains supported change paths with
 - [x] Pass CI on Python 3.10, 3.11, and 3.12, including tests, compile check, wheel/sdist build, wheel namespace assertion, wheel install, and CLI smoke test.
 - [x] Merge PR #2 into main: https://github.com/timatym1/ImpactWeft/pull/2
 - [x] Publish GitHub Release v0.5.0: https://github.com/timatym1/ImpactWeft/releases/tag/v0.5.0
-- [ ] PyPI account owner registers the pending publisher and configures the GitHub `pypi` environment with required reviewers.
-- [ ] Verify the package name is available, run the trusted upload, then verify clean installs via pipx/uvx.
+- [x] Owner reports that the PyPI pending publisher has been registered.
+- [ ] Confirm the GitHub `pypi` environment and required reviewers are configured.
+- [ ] Complete the first trusted upload, then verify clean installs via pipx/uvx.
 
 ## Release verification
 
@@ -54,11 +55,13 @@ A local-first dependency impact engine that explains supported change paths with
 - [x] Confirm GitHub repository visibility is public via the repository API.
 - [x] Replace the dynamic GitHub license badge with a stable MIT badge.
 - [x] Put the working source installation ahead of the PyPI section in README.
-- [x] Add a reproducible synthetic Python import-chain benchmark.
-- [x] Add the benchmark to the Python 3.12 CI job.
+- [x] Add a reproducible synthetic Python import-chain benchmark and support benchmarking an existing repository checkout.
+- [x] Add both benchmark modes to the Python 3.12 CI job.
 - [x] Ignore property-method calls such as `obj.require()` and `obj.import()` in JS/TS import extraction.
 - [x] Add regression coverage for property methods and non-literal dynamic imports.
-- [ ] Run CI for this audit branch and inspect the benchmark output.
+- [x] Initial audit CI passed on Python 3.10, 3.11, and 3.12; 31 unit/CLI tests passed.
+- [x] Synthetic baseline: 1,000 files, 999 resolved edges, 999 affected files, 0.239 s total on Ubuntu / CPython 3.12.16 (single CI run; not a production claim).
+- [ ] Re-run CI after the repository-snapshot benchmark mode was added and inspect both outputs.
 - [ ] Confirm the first PyPI upload and clean installation from the package index.
 - [ ] Record a real terminal demo after package installation is verified.
 
@@ -69,7 +72,7 @@ A local-first dependency impact engine that explains supported change paths with
 - Repository visibility is public (confirmed from GitHub repository metadata).
 - The former `repomind/` package path is removed; distribution and Python namespace are both `impactweft`.
 - GitHub About Website still needs to be updated to v0.5.0.
-- The owner reports that the PyPI publisher/project setup is pending; the first upload is not yet confirmed. The public PyPI project page could not be verified during this audit. No PyPI credentials or API token are stored in the repository.
+- The owner reports that the PyPI pending publisher has been registered; the first upload is not yet confirmed. The public PyPI project page could not be verified during this audit. No PyPI credentials or API token are stored in the repository.
 
 ## Next steps
 
