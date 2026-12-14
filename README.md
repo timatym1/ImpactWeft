@@ -45,17 +45,21 @@ Install:
 python -m pip install impactweft
 ```
 
-From your repository, inspect the current Git worktree:
+From anywhere inside a Git checkout, inspect current changes with the short default command:
 
 ```bash
-impactweft . --git-diff
+impactweft
+# or: iw
 ```
 
-Or check a specific changed file:
+Pass changed files directly. Paths are resolved from the repository root; unique basenames and Windows-style separators are accepted:
 
 ```bash
-impactweft . --changed impactweft/cli.py
+impactweft cli.py
+impactweft src/store.py src/api/client.ts
 ```
+
+The legacy `--changed` and explicit repository-directory forms remain supported. The UX 2.0 features on this branch are not on PyPI yet; to try this checkout, run `python -m pip install .`.
 
 **No output directory is required.** ImpactWeft prints a concise impact summary in the terminal by default. Add `--output ./impactweft-output` when you also want Markdown and JSON reports written to disk.
 
@@ -112,7 +116,24 @@ DEPTH  DEPENDENT FILE             IMPORT EVIDENCE
 
 This demonstrates the supported alias-and-barrel path, not full TypeScript compiler compatibility. The resolver remains intentionally conservative.
 
-## CLI experience\n\n- Automatically detects the nearest Git or project root when file paths are supplied.\n- Suggests close matches for missing paths and reports ambiguous basenames instead of guessing.\n- Prints a colored Unicode dependency tree when stdout is an interactive terminal; plain output is used in pipes and CI.\n- Separates production and test dependents and reports a transparent LOW / MEDIUM / HIGH blast-radius heuristic. This is not a defect probability or security rating.\n- Generates a self-contained SVG-based HTML report with `--html` or opens it with `--view`. No Graphviz, server, or runtime dependency is needed.\n- Registers both `impactweft` and the shorter `iw` executable.\n\nExamples:\n\n```bash\nimpactweft --html impact.html\nimpactweft --view\nimpactweft --git-diff --format github-pr\n```\n\n## What the scan does
+## CLI experience
+
+- Automatically detects the nearest Git or project root when file paths are supplied.
+- Suggests close matches for missing paths and reports ambiguous basenames instead of guessing.
+- Prints a colored Unicode dependency tree when stdout is an interactive terminal; plain output is used in pipes and CI.
+- Separates production and test dependents and reports a transparent LOW / MEDIUM / HIGH blast-radius heuristic. This is not a defect probability or security rating.
+- Generates a self-contained SVG-based HTML report with `--html` or opens it with `--view`. No Graphviz, server, or runtime dependency is needed.
+- Registers both `impactweft` and the shorter `iw` executable.
+
+Examples:
+
+```bash
+impactweft --html impact.html
+impactweft --view
+impactweft --git-diff --format github-pr
+```
+
+## What the scan does
 
 1. Inventories supported source files within configured scan limits.
 2. Extracts Python imports using the Python AST and JavaScript/TypeScript imports using a lightweight token scanner.
