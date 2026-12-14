@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -72,6 +73,25 @@ class CliTests(unittest.TestCase):
             self.assertEqual(data["change_impact"]["changed_files"], ["app/core.py"])
             self.assertTrue(dot.is_file())
             self.assertIn("app/core.py", dot.read_text(encoding="utf-8"))
+
+    def test_cli_prints_impact_to_stdout_without_creating_reports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            project = base / "sample"
+            project.mkdir()
+            (project / "store.py").write_text("value = 1\n", encoding="utf-8")
+            (project / "service.py").write_text("from store import value\n", encoding="utf-8")
+            env = dict(os.environ)
+            env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1])
+            result = subprocess.run(
+                [sys.executable, "-m", "impactweft", str(project),
+                 "--changed", "store.py"],
+                capture_output=True, text=True, cwd=base, env=env
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("Change impact", result.stdout)
+            self.assertIn("service.py", result.stdout)
+            self.assertFalse((base / "impactweft-output").exists())
 
     def test_cli_reports_version(self):
         result = subprocess.run(

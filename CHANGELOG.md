@@ -2,6 +2,12 @@
 
 All notable ImpactWeft changes are documented here.
 
+## [Unreleased]
+
+- Print a concise dependency-impact summary to stdout by default; report files are optional via `--output`.
+- Sharpen the README around downstream impact and add a verified Flask dependency excerpt.
+- Update the banner with real Flask source/dependent file names.
+
 ## [0.5.0] - 2026-12-14
 
 - Rename the Python package namespace to `impactweft` and remove the legacy `repomind` alias.

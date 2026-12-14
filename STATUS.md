@@ -12,6 +12,9 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Merge README/visual refresh PR #6, PyPI smoke-test PR #7, PyPI metadata PR #8, real-project demo PR #9, and published-CLI renderer PR #10.
 - [x] README install path uses `python -m pip install impactweft`.
 - [x] Real terminal demo recorded from an actual CLI session in GitHub Actions.
+- [x] CLI prints a concise impact summary to stdout by default; Markdown/JSON files are opt-in via `--output`.
+- [x] README reframed around downstream impact and includes a verified Flask dependency excerpt.
+- [x] Banner now visualizes the verified `flask/ctx.py` dependency paths.
 - [x] Replace the synthetic demo with a real Pallets Flask source snapshot pinned to commit `49943b5`.
 - [x] Refresh the banner and remove the cramped architecture diagram from the README.
 - [x] Remove outdated source-only/PyPI-not-available messaging.
@@ -65,7 +68,8 @@ Local-first dependency impact analysis that explains supported change paths with
 
 ## Next steps
 
-1. Make the GitHub repository public after checking commit history and repository contents for secrets/private material.
-2. Verify Codex and Claude Code Skill discovery in their actual host applications.
-3. Add broader JS/TS fixture coverage before expanding the supported syntax claims.
-4. Add a branch ruleset requiring the Python test matrix.
+1. Run the full Python test matrix against the terminal-output change and inspect the rendered README/banner in GitHub.
+2. Publish a patch release after the CLI behavior change is merged.
+3. Verify Codex and Claude Code Skill discovery in their actual host applications.
+4. Add broader JS/TS fixture coverage before expanding the supported syntax claims.
+5. Add a branch ruleset requiring the Python test matrix.
