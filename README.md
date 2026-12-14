@@ -2,8 +2,6 @@
   <img src="assets/banner.svg" alt="ImpactWeft: see which files depend on the code you're changing" width="100%">
 </p>
 
-<h1 align="center">ImpactWeft</h1>
-<p align="center"><strong>Know the blast radius before you or your AI coding agent change a file.</strong></p>
 <p align="center">Local dependency impact analysis with source-line evidence.</p>
 
 <p align="center">
@@ -56,7 +54,7 @@ impactweft . --git-diff
 Or check a specific changed file:
 
 ```bash
-impactweft . --changed src/auth.py
+impactweft . --changed impactweft/cli.py
 ```
 
 **No output directory is required.** ImpactWeft prints a concise impact summary in the terminal by default. Add `--output ./impactweft-output` when you also want Markdown and JSON reports written to disk.
@@ -67,26 +65,52 @@ impactweft . --changed src/auth.py
 
 The recording uses the PyPI-installed CLI against [Pallets Flask](https://github.com/pallets/flask), pinned to commit [`49943b5`](https://github.com/pallets/flask/commit/49943b5a94413a530761350f04e896f76e8d620e), and analyzes `flask/ctx.py`.
 
-The CI run captures the CLI output from the pinned source snapshot. Here is the real terminal excerpt:
+The CI run captures the CLI output from the pinned source snapshot. Here is the real terminal excerpt, including both direct and transitive evidence:
 
 ```text
-ImpactWeft · src
-Scanned 26 files · Markdown, Python
-
 Change impact
 Changed: flask/ctx.py
 Affected files: 20
 
 DEPTH  DEPENDENT FILE              IMPORT EVIDENCE
------  --------------------------  ------------------------
+-----  --------------------------  -----------------------------------------------
 1      flask/__init__.py           flask/__init__.py:5
 1      flask/app.py                flask/app.py:32
-1      flask/globals.py             flask/globals.py:10
-1      flask/templating.py          flask/templating.py:10
-...
+1      flask/globals.py            flask/globals.py:10
+1      flask/templating.py         flask/templating.py:10
+2      flask/__main__.py           flask/__init__.py:5 -> flask/__main__.py:1
+2      flask/blueprints.py         flask/__init__.py:5 -> flask/blueprints.py:7
+... and 14 more affected file(s)
 ```
 
-This excerpt is from the actual PyPI-installed CLI run in CI, not a hand-written example. The scan found 20 affected files in total; the table above shows the four direct dependents. Flask is distributed under the BSD-3-Clause license; CI clones the upstream repository and does not modify or redistribute it.
+The captured scan found **4 direct** and **16 transitive** dependents (20 affected files total). The excerpt shows two of the transitive paths; the complete terminal report lists all 20. This is output from the PyPI-installed CLI in CI, not a hand-written illustration. Flask is distributed under the BSD-3-Clause license; CI clones the upstream repository and does not modify or redistribute it.
+
+## JavaScript / TypeScript example
+
+The JS/TS resolver is exercised with a TypeScript path alias and an `index.ts` barrel. This small fixture is covered by the CLI integration tests:
+
+```text
+src/
+  components/
+    button.tsx
+    index.ts       # export { Button } from './button'
+  pages/
+    home.tsx       # import { Button } from '@/components'
+tsconfig.json      # @/* -> src/*
+```
+
+With `src/components/button.tsx` marked as changed, the report follows the barrel to the page:
+
+```text
+Changed: src/components/button.tsx
+Affected files: 2
+
+DEPTH  DEPENDENT FILE             IMPORT EVIDENCE
+1      src/components/index.ts    src/components/index.ts:1
+2      src/pages/home.tsx         src/components/index.ts:1 -> src/pages/home.tsx:1
+```
+
+This demonstrates the supported alias-and-barrel path, not full TypeScript compiler compatibility. The resolver remains intentionally conservative.
 
 ## What the scan does
 

@@ -74,6 +74,40 @@ class CliTests(unittest.TestCase):
             self.assertTrue(dot.is_file())
             self.assertIn("app/core.py", dot.read_text(encoding="utf-8"))
 
+    def test_cli_resolves_typescript_alias_barrel_transitive_impact(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            project = base / "sample"
+            (project / "src/components").mkdir(parents=True)
+            (project / "src/pages").mkdir(parents=True)
+            (project / "tsconfig.json").write_text(
+                '{"compilerOptions":{"baseUrl":".","paths":{"@/*":["src/*"]}}}',
+                encoding="utf-8",
+            )
+            (project / "src/components/button.tsx").write_text(
+                "export const Button = 1;\n", encoding="utf-8"
+            )
+            (project / "src/components/index.ts").write_text(
+                "export { Button } from './button';\n", encoding="utf-8"
+            )
+            (project / "src/pages/home.tsx").write_text(
+                "import { Button } from '@/components';\n", encoding="utf-8"
+            )
+            env = dict(os.environ)
+            env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1])
+            result = subprocess.run(
+                [sys.executable, "-m", "impactweft", str(project),
+                 "--changed", "src/components/button.tsx"],
+                capture_output=True, text=True, cwd=base, env=env
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("Affected files: 2", result.stdout)
+            self.assertIn("src/components/index.ts", result.stdout)
+            self.assertIn(
+                "src/components/index.ts:1 -> src/pages/home.tsx:1",
+                result.stdout,
+            )
+
     def test_cli_prints_impact_to_stdout_without_creating_reports(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
