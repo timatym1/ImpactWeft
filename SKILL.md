@@ -23,6 +23,7 @@ Use the ImpactWeft CLI to collect dependency evidence before explaining a reposi
 
 - Explain direct and transitive dependents separately.
 - Treat impact paths as static-import review candidates, not proof of runtime execution or a defect.
+- For JavaScript/TypeScript, the built-in lexer recognizes supported literal import forms only; computed imports, template-literal imports, and unsupported resolver rules remain unknown. Do not describe it as a complete TypeScript or ECMAScript parser.
 - Do not invent a risk score.
 - Do not assume unresolved imports are external with certainty; they may be unsupported local syntax or configuration.
 - Deleted or unscanned changed paths may not have resolvable incoming dependencies.
