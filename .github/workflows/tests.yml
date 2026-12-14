@@ -40,6 +40,10 @@ jobs:
           python -m unittest discover -s tests -v
           impactweft --version
           python -m impactweft --version
+      - name: Verify removed legacy namespace
+        run: python -c "import importlib.util; assert importlib.util.find_spec('repomind') is None"
+      - name: Validate demo SVG
+        run: python -c "import xml.etree.ElementTree as ET; ET.parse('assets/demo.svg')"
       - name: Verify alias and barrel demo
         run: |
           impactweft examples/storefront --changed src/catalog/product.ts --output "$RUNNER_TEMP/impactweft-demo"
