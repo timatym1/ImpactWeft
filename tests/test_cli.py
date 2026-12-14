@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -78,9 +79,9 @@ class CliTests(unittest.TestCase):
             base = Path(tmp)
             project = base / "sample"
             project.mkdir()
-            (project / "store.py").write_text("value = 1\\n", encoding="utf-8")
-            (project / "service.py").write_text("from store import value\\n", encoding="utf-8")
-            env = dict(__import__("os").environ)
+            (project / "store.py").write_text("value = 1\n", encoding="utf-8")
+            (project / "service.py").write_text("from store import value\n", encoding="utf-8")
+            env = dict(os.environ)
             env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1])
             result = subprocess.run(
                 [sys.executable, "-m", "impactweft", str(project),
