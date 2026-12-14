@@ -35,5 +35,5 @@ def assess_impact(impact: dict) -> dict:
         "test_count": len(tests),
         "suggested_tests": suggested,
         "suggested_test_command": command,
-        "method": "Heuristic based on affected production-file count; not a defect probability.",
+        "method": "Heuristic based on production dependents: LOW 0–2, MEDIUM 3–7, HIGH 8+; not a defect probability.",
     }
