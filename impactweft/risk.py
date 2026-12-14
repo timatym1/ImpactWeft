@@ -1,5 +1,5 @@
 """Heuristic blast-radius summary; this is not a security or defect detector."""
-from pathlib import Path
+from pathlib import Path\nimport shlex
 
 
 def is_test_file(path: str) -> bool:
@@ -18,7 +18,7 @@ def assess_impact(impact: dict) -> dict:
     suggested = tests[:12]
     if not suggested:
         suggested = [path for path in impact.get("changed_files", []) if is_test_file(path)][:12]
-    command = "pytest " + " ".join(suggested) if suggested else "Run the test suite configured by your project"
+    command = "pytest " + " ".join(shlex.quote(path) for path in suggested) if suggested else "Run the test suite configured by your project"
     return {
         "level": level,
         "production_files": production,
