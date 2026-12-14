@@ -19,10 +19,10 @@ class CliTests(unittest.TestCase):
                 capture_output=True, text=True
             )
             self.assertEqual(result.returncode, 0, result.stderr)
-            data = json.loads((output / "repomind-report.json").read_text())
+            data = json.loads((output / "impactweft-report.json").read_text())
             self.assertEqual(data["summary"]["files_scanned"], 1)
             self.assertIsNone(data["change_impact"])
-            self.assertTrue((output / "repomind-report.md").is_file())
+            self.assertTrue((output / "impactweft-report.md").is_file())
 
     def test_cli_reports_direct_and_transitive_impact(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -40,10 +40,10 @@ class CliTests(unittest.TestCase):
                 capture_output=True, text=True
             )
             self.assertEqual(result.returncode, 0, result.stderr)
-            data = json.loads((output / "repomind-report.json").read_text())
+            data = json.loads((output / "impactweft-report.json").read_text())
             self.assertEqual(data["change_impact"]["direct_dependents"], ["src/service.ts"])
             self.assertEqual(data["change_impact"]["transitive_dependents"], ["src/api.ts"])
-            self.assertIn("src/service.ts", (output / "repomind-report.md").read_text())
+            self.assertIn("src/service.ts", (output / "impactweft-report.md").read_text())
 
     def test_cli_reads_git_diff_and_exports_dot(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -68,7 +68,7 @@ class CliTests(unittest.TestCase):
                 capture_output=True, text=True
             )
             self.assertEqual(result.returncode, 0, result.stderr)
-            data = json.loads((output / "repomind-report.json").read_text())
+            data = json.loads((output / "impactweft-report.json").read_text())
             self.assertEqual(data["change_impact"]["changed_files"], ["app/core.py"])
             self.assertTrue(dot.is_file())
             self.assertIn("app/core.py", dot.read_text(encoding="utf-8"))
@@ -79,7 +79,7 @@ class CliTests(unittest.TestCase):
             capture_output=True, text=True
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("0.3.0", result.stdout)
+        self.assertIn("0.4.0", result.stdout)
 
     def test_cli_rejects_path_traversal(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -120,7 +120,7 @@ class CliTests(unittest.TestCase):
                 capture_output=True, text=True
             )
             self.assertEqual(result.returncode, 2)
-            self.assertIn("RepoMind error:", result.stderr)
+            self.assertIn("ImpactWeft error:", result.stderr)
 
 
 if __name__ == "__main__":
