@@ -25,6 +25,12 @@ classifiers = [
   "Topic :: Software Development :: Version Control",
 ]
 
+[project.urls]
+Homepage = "https://github.com/timatym1/ImpactWeft"
+Repository = "https://github.com/timatym1/ImpactWeft"
+Issues = "https://github.com/timatym1/ImpactWeft/issues"
+Changelog = "https://github.com/timatym1/ImpactWeft/blob/main/CHANGELOG.md"
+
 [project.scripts]
 impactweft = "repomind.cli:main"
 repomind = "repomind.cli:main"
