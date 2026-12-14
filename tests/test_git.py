@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from repomind.git_changes import collect_changed_paths
+from impactweft.git_changes import collect_changed_paths
 
 
 class GitChangeTests(unittest.TestCase):
