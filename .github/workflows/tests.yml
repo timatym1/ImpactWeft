@@ -61,6 +61,12 @@ jobs:
           impactweft --version
       - name: Smoke-test reproducible demo fixture
         run: bash scripts/demo_session.sh
+      - name: Verify clean PyPI install (Python 3.12 only)
+        if: matrix.python-version == '3.12'
+        run: |
+          python -m venv "$RUNNER_TEMP/impactweft-pypi"
+          "$RUNNER_TEMP/impactweft-pypi/bin/python" -m pip install --no-cache-dir impactweft
+          "$RUNNER_TEMP/impactweft-pypi/bin/impactweft" --version
       - name: Validate README SVG assets
         run: |
           python - <<'PY'
