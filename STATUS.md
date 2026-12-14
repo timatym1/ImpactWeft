@@ -32,6 +32,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] PR #18 merged: https://github.com/timatym1/ImpactWeft/pull/18
 - [x] PR #19 merged: https://github.com/timatym1/ImpactWeft/pull/19
 - [x] PR #20 merged: https://github.com/timatym1/ImpactWeft/pull/20
+- [x] PR #23 merged: https://github.com/timatym1/ImpactWeft/pull/23 (v0.6.1 audit findings recorded)
 - [x] ImpactWeft 0.6.0 published to PyPI and released on GitHub.
 - [x] Browser-tested generated HTML at 390×844, 768×1024, and 1440×900; graph interaction worked with no page errors or horizontal overflow.
 
@@ -120,11 +121,11 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] Opened Issue #21: https://github.com/timatym1/ImpactWeft/issues/21 (monorepo package dependency declarations are incorrectly merged across package boundaries).
 - [x] Opened Issue #22: https://github.com/timatym1/ImpactWeft/issues/22 (`max_files` does not bound traversal or prune ignored directories).
 - [x] Opened Issue #24: https://github.com/timatym1/ImpactWeft/issues/24 (common JavaScript/JSX test suffixes are misclassified as production dependents).
-- [ ] Run the full test suite and build from a fresh checkout in an execution environment. This session had GitHub file/issue access but no repository checkout or test runner.
+- [x] GitHub Actions run #190 passed the Python 3.10/3.11/3.12 test matrix, build, wheel install, CLI smoke test, demo fixture, Flask impact assertions, and SVG validation: https://github.com/timatym1/ImpactWeft/actions/runs/49324854344
 - [ ] Verify the live PyPI release and install `impactweft==0.6.1`.
-- [ ] Start the manual `publish-pypi.yml` workflow with tag `v0.6.1` and approve the protected `pypi` environment if required.
+- [ ] Start the manual `publish-pypi.yml` workflow with tag `v0.6.1` and approve the protected `pypi` environment if required. GitHub Actions run #190 independently confirmed `0.6.1` is still absent from PyPI; its PyPI check skipped the clean install.
 - [ ] Recheck the full Git history for secrets and personal metadata before any public-visibility change.
 
 ## Audit scope and caveat
 
-This was a static source/configuration review of the files listed above, not a complete dynamic security audit. The two opened issues are supported by direct code paths, but neither has been fixed or regression-tested in this audit.
+This was a static source/configuration review of the files listed above, not a complete dynamic security audit. Issues #21, #22, and #24 are supported by direct code paths, but none has been fixed or regression-tested in this audit.
