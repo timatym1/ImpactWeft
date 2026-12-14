@@ -7,7 +7,8 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
+  issues: write
 
 jobs:
   impact:
@@ -28,6 +29,43 @@ jobs:
         run: |
           git fetch origin "$BASE_REF"
           impactweft --git-diff --base "origin/$BASE_REF" --format github-pr --html impactweft-impact.html --output impactweft-output
+      - name: Comment impact summary on pull request
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('impactweft-output/impactweft-report.json', 'utf8'));
+            const impact = report.change_impact || {};
+            const risk = impact.risk || {};
+            const code = value => '`' + String(value).replace(/`/g, '&#96;').replace(/[\\r\\n]/g, ' ') + '`';
+            const list = values => values.length ? values.slice(0, 12).map(value => '- ' + code(value)).join('\\n') : '- None detected';
+            const marker = '<!-- impactweft-pr-impact -->';
+            const body = [
+              marker,
+              '## ImpactWeft change impact',
+              '',
+              '- Changed files: **' + (impact.changed_files || []).length + '**',
+              '- Affected dependents: **' + (impact.affected_files || 0) + '**',
+              '- Risk: **' + (risk.level || 'N/A') + '**',
+              '- Production dependents: **' + (risk.production_count || 0) + '**',
+              '- Test dependents: **' + (risk.test_count || 0) + '**',
+              '- Suggested tests: ' + code(risk.suggested_test_command || 'N/A'),
+              '',
+              '### Direct dependents',
+              list(impact.direct_dependents || []),
+              '',
+              '### Transitive dependents',
+              list(impact.transitive_dependents || [])
+            ].join('\\n');
+            const params = { owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number };
+            const { data: comments } = await github.rest.issues.listComments({ ...params, per_page: 100 });
+            const previous = comments.find(comment => comment.user && comment.user.type === 'Bot' && comment.body && comment.body.includes(marker));
+            if (previous) {
+              await github.rest.issues.updateComment({ ...params, comment_id: previous.id, body });
+            } else {
+              await github.rest.issues.createComment({ ...params, body });
+            }
       - name: Upload machine-readable report
         if: always()
         uses: actions/upload-artifact@v4
