@@ -23,7 +23,7 @@ Local-first dependency impact analysis that explains supported change paths with
 - [x] PR #16 merged: https://github.com/timatym1/ImpactWeft/pull/16
 - [x] PR #17 merged: https://github.com/timatym1/ImpactWeft/pull/17
 - [x] Python 3.10, 3.11, and 3.12 CI passed on PR #15, PR #16, PR #17, and merged `main`.
-- [x] Package source/wheel builds, wheel installation, CLI smoke tests, clean PyPI installation (pre-0.6 release), Flask impact assertions, SVG validation, and demo workflow passed.
+- [x] Package source/wheel builds, wheel installation, CLI smoke tests, Flask impact assertions, SVG validation, and demo workflow passed.
 - [x] Browser-tested generated HTML at 390×844, 768×1024, and 1440×900.
 - [x] Browser check confirmed graph nodes render, node selection updates details, there are no JavaScript page errors, and there is no horizontal overflow.
 - [x] Fixed HTML JavaScript newline handling and removed `build/` and `*.egg-info/` pollution from impact scans.
@@ -64,9 +64,11 @@ Local-first dependency impact analysis that explains supported change paths with
 - PR #16 impact workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49304958314
 - PR #17 tests: https://github.com/timatym1/ImpactWeft/actions/runs/49305728817
 - PR #17 impact workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49305728914
-- Merged `main` tests and demo after PR #17: https://github.com/timatym1/ImpactWeft/actions/runs/49305855890
+- PR #18 Python matrix and exact PyPI 0.6.0 clean-install check: https://github.com/timatym1/ImpactWeft/actions/runs/49307167100
+- PR #18 impact workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49307167044
+- The PR #18 Python 3.12 job confirmed `impactweft==0.6.0` exists on PyPI, installed that exact version in a fresh virtual environment, and printed `impactweft 0.6.0`.
 - Browser inspection used Chromium at 390×844, 768×1024, and 1440×900; all three reported zero page errors and zero horizontal overflow.
-- The PR impact artifact contained only expected source/config/docs paths; no `build/` or `*.egg-info/` files.
+- PR impact artifacts contained only expected source/config/docs paths; no `build/` or `*.egg-info/` files.
 
 ## Release state
 
@@ -75,14 +77,13 @@ Local-first dependency impact analysis that explains supported change paths with
 - PyPI `0.6.0` was published successfully through Trusted Publishing in workflow run 49306140401.
 - PyPI upload logs confirm both the wheel and source distribution received HTTP 200 responses; attestations were generated.
 - Package page: https://pypi.org/project/impactweft/0.6.0/
-- PR #18 changes the publishing workflow to manual dispatch only, preventing future main pushes from attempting to upload an already-published version.
-- PR #18 CI will verify a fresh `impactweft==0.6.0` installation from PyPI.
+- The post-publication clean-install check passed against the exact `0.6.0` version in the PR #18 Python 3.12 job.
+- PR #18 makes future PyPI publishing manual-dispatch only, preventing later main pushes from attempting to upload an already-published version.
 - No PyPI API token is stored in the repository.
-- Repository visibility is private; review commit history for secrets/private data before considering any visibility change.
 
 ## Next steps
 
-1. Merge PR #18 after the post-publication clean-install CI check passes.
+1. Merge PR #18 after the latest CI run passes.
 2. Verify Codex and Claude Code Skill discovery in their actual host applications.
 3. Add broader JS/TS fixture coverage before expanding supported syntax claims.
 4. Add a branch ruleset requiring the Python test matrix.
