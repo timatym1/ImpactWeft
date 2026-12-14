@@ -12,8 +12,8 @@
 | Branch protection | Not enabled at last audit | Require CI checks and pull-request review before public launch. |
 | Stars | 0 at last audit | Not a quality signal for a private project. |
 | Open issues / PRs | 0 / 0 at last audit | Add issue templates before inviting contributors. |
-| Description | Not configured at last audit | Add the concise About description recommended in STATUS.md. |
-| Topics | Empty at last audit | Add focused language and dependency-analysis topics. |
+| Description | Configured | Describes static dependency analysis and change-impact mapping for Python, JavaScript, and TypeScript. |
+| Topics | Configured | Includes change-impact, dependency-graph, static-analysis, code-intelligence, Python, JavaScript, TypeScript, CLI, Git, and Graphviz topics. |
 | License | MIT | Present. |
 | CI | Python 3.10, 3.11, 3.12 | Rebrand commit must pass the matrix before v0.4.1 publication. |
 | Release | v0.4.0 interim | Metadata rename only; v0.4.1 contains the complete brand migration. |
@@ -50,4 +50,4 @@ The key product differentiator is evidence provenance. Resolved dependency edges
 - Previous release workflow: https://github.com/timatym1/ImpactWeft/actions/runs/49259739106
 - Previous release: https://github.com/timatym1/ImpactWeft/releases/tag/v0.3.0
 
-Repository description, topics, and branch-protection settings require repository-settings write access; they were not changed by this documentation and code update.
+Repository description and topics are configured. The Website field still points to the v0.3.0 release and should be updated to v0.4.1. Branch protection remains disabled.
