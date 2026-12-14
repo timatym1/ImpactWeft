@@ -1,9 +1,6 @@
 name: publish-pypi
 
 on:
-  workflow_run:
-    workflows: ["release"]
-    types: [completed]
   workflow_dispatch:
     inputs:
       tag:
@@ -16,40 +13,30 @@ permissions:
 
 jobs:
   publish:
-    if: (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') || (github.event_name == 'workflow_dispatch' && startsWith(inputs.tag, 'v'))
+    if: startsWith(inputs.tag, 'v')
     runs-on: ubuntu-latest
     environment:
       name: pypi
       url: https://pypi.org/project/impactweft/
     permissions:
-      contents: read
       id-token: write
     steps:
-      - name: Check out the tested release commit
+      - name: Check out the tagged release
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || inputs.tag }}
-          persist-credentials: true
+          ref: ${{ inputs.tag }}
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Resolve and validate the published tag
+      - name: Verify tag matches package version
         env:
-          RELEASE_TAG_INPUT: ${{ inputs.tag }}
-          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
         run: |
-          if [ -n "$RELEASE_TAG_INPUT" ]; then
-            TAG="$RELEASE_TAG_INPUT"
-          else
-            VERSION="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
-            TAG="v$VERSION"
-          fi
-          git fetch origin "refs/tags/$TAG:refs/tags/$TAG"
-          git checkout --detach "$TAG"
-          python - "$TAG" <<'PY'
+          python - "$RELEASE_TAG" <<'PY'
           import sys
           import tomllib
           from pathlib import Path
@@ -60,7 +47,6 @@ jobs:
           if tag != expected:
               raise SystemExit(f"Refusing to publish: tag {tag!r} does not match package version {expected!r}")
           PY
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
 
       - name: Build and validate distributions
         run: |
@@ -72,3 +58,12 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist/
+
+      - name: Verify clean PyPI installation
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          VERSION="${RELEASE_TAG#v}"
+          python -m venv "$RUNNER_TEMP/impactweft-pypi-verify"
+          "$RUNNER_TEMP/impactweft-pypi-verify/bin/python" -m pip install --no-cache-dir "impactweft==$VERSION"
+          "$RUNNER_TEMP/impactweft-pypi-verify/bin/impactweft" --version
