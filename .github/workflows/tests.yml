@@ -59,3 +59,45 @@ jobs:
         run: |
           python -m pip install --no-deps dist/*.whl
           impactweft --version
+
+  demo:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ImpactWeft and terminal recorder
+        run: |
+          python -m pip install .
+          sudo apt-get update
+          sudo apt-get install -y asciinema
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install asciinema GIF renderer
+        run: cargo install --locked --git https://github.com/asciinema/agg
+      - name: Record a real CLI session and render GIF
+        run: |
+          mkdir -p assets
+          asciinema rec --overwrite --quiet --idle-time-limit 1 \
+            --command "bash scripts/demo_session.sh" \
+            "$RUNNER_TEMP/impactweft-demo.cast"
+          agg --theme github-dark --font-size 15 --speed 1.5 \
+            --idle-time-limit 1 --last-frame-duration 2 --fps-cap 15 \
+            "$RUNNER_TEMP/impactweft-demo.cast" assets/demo.gif
+          test -s assets/demo.gif
+      - name: Commit refreshed demo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/demo.gif
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: refresh captured terminal demo [skip-demo]"
+            git push
+          fi
