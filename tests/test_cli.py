@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from impactweft import __version__
+
 
 class CliTests(unittest.TestCase):
     def test_cli_writes_reports(self):
@@ -134,7 +136,7 @@ class CliTests(unittest.TestCase):
             capture_output=True, text=True
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("0.6.0", result.stdout)
+        self.assertIn(__version__, result.stdout)
 
     def test_cli_rejects_path_traversal(self):
         with tempfile.TemporaryDirectory() as tmp:
