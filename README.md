@@ -95,19 +95,9 @@ Each impact path is a static-import explanation, not proof that a runtime code p
 
 No environment variables, API keys, or `.env` file are required.
 
-### Install from PyPI
+### Install from source
 
-> PyPI publication is being prepared. These commands become available after the first trusted release is published.
-
-```bash
-pipx install impactweft
-# or
-uv tool install impactweft
-# one-shot execution
-uvx impactweft --version
-```
-
-### Install from a source checkout
+The source installation is available now:
 
 ```bash
 git clone https://github.com/timatym1/ImpactWeft.git
@@ -115,6 +105,16 @@ cd ImpactWeft
 python -m pip install .
 impactweft --version
 ```
+
+You can also install directly from the public Git repository:
+
+```bash
+python -m pip install "git+https://github.com/timatym1/ImpactWeft.git"
+```
+
+### Install from PyPI
+
+> **Not published yet.** The first PyPI upload has not been confirmed. Until the package page and clean-install check are available, use the source installation above.
 
 ### Analyze a repository
 
@@ -191,14 +191,13 @@ ImpactWeft/
 ├── .agents/skills/impactweft/   # Codex workflow
 ├── .claude/skills/impactweft/   # Claude Code workflow
 ├── .github/workflows/           # CI and release automation
-├── assets/banner.svg            # Project banner
-├── docs/                        # Research and product audit
+├── assets/                      # Banner and demo illustration
+├── benchmarks/                  # Reproducible synthetic benchmark
+├── docs/                        # Maintainer and product documentation
 ├── impactweft/                  # CLI, scanner, resolvers, impact engine, reports
 ├── tests/                       # Unit and CLI integration tests
 ├── README.md
-├── SKILL.md
-├── PLAN.md
-└── STATUS.md
+└── SKILL.md
 ```
 
 The Python import namespace, distribution, and executable all use `impactweft`.
