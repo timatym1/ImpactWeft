@@ -32,7 +32,7 @@ def scan_repository(root: Path, max_files: int = 20_000) -> list[dict]:
         rel_path = path.relative_to(root)
         if any(part in DEFAULT_IGNORES or part.startswith(".") for part in rel_path.parts):
             continue
-        if not path.is_file():
+        if path.is_symlink() or not path.is_file():
             continue
         try:
             size = path.stat().st_size
