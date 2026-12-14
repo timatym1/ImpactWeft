@@ -1,4 +1,5 @@
 """Deterministic reverse-dependency analysis for changed files."""
+from collections import deque
 
 
 def analyze_change_impact(changed_paths: list[str], edges: list[dict]) -> dict:
@@ -11,10 +12,10 @@ def analyze_change_impact(changed_paths: list[str], edges: list[dict]) -> dict:
             reverse.setdefault(target, set()).add(source)
 
     distances: dict[str, int] = {}
-    frontier = list(changed)
+    frontier = deque(changed)
     visited = set(changed)
     while frontier:
-        current = frontier.pop(0)
+        current = frontier.popleft()
         distance = distances.get(current, 0) + 1
         for dependent in sorted(reverse.get(current, set())):
             if dependent in visited:
