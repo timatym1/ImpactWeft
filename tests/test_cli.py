@@ -188,7 +188,7 @@ class CliTests(unittest.TestCase):
             capture_output=True, text=True
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("0.5.0", result.stdout)
+        self.assertIn("0.6.0", result.stdout)
 
     def test_cli_rejects_path_traversal(self):
         with tempfile.TemporaryDirectory() as tmp:
