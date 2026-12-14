@@ -11,7 +11,7 @@
   <a href="https://github.com/timatym1/ImpactWeft/releases"><img src="https://img.shields.io/github/v/release/timatym1/ImpactWeft?display_name=tag" alt="Latest release"></a>
   <a href="https://github.com/timatym1/ImpactWeft/blob/main/LICENSE"><img src="https://img.shields.io/github/license/timatym1/ImpactWeft" alt="MIT License"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB" alt="Python 3.10+"></a>
-  <a href="https://github.com/timatym1/ImpactWeft"><img src="https://img.shields.io/badge/runtime%20dependencies-zero-brightgreen" alt="Zero runtime dependencies"></a>
+  <a href="https://github.com/timatym1/ImpactWeft"><img src="https://img.shields.io/badge/runtime%20dependencies-tree-sitter%20parsers-blue" alt="Zero runtime dependencies"></a>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ It is built for developers and coding agents that need a fast, reviewable change
 - **Python + JavaScript/TypeScript:** AST-based Python import extraction and conservative, Tree-sitter-based JS/TS import and re-export extraction.
 - **Useful outputs:** generate Markdown and JSON reports, plus a Graphviz DOT dependency graph.
 - **Agent-friendly:** includes workflow instructions for Codex and Claude Code.
-- **Small footprint:** Python standard library at runtime, no API key, no model calls, and no third-party runtime dependencies.
+- **Local-first:** no API key, no model calls, and no source upload. Tree-sitter parser wheels are installed as runtime dependencies.
 
 ## Demo
 
@@ -47,7 +47,7 @@ The included fixture exercises a configured `@/*` alias and an `index.ts` barrel
 impactweft examples/storefront --changed src/catalog/product.ts --output ./demo-output
 ```
 
-Expected impact: `src/catalog/index.ts` is a direct dependent; `src/service.ts` and `src/api.ts` are transitive dependents. [View the terminal-style demo preview](assets/demo.svg).
+Expected impact: `src/catalog/index.ts` is a direct dependent; `src/service.ts` and `src/api.ts` are transitive dependents. ![ImpactWeft terminal-style demo preview](assets/demo.svg)
 
 ## How it works
 
@@ -87,7 +87,7 @@ Each impact path is a static-import explanation, not proof that a runtime code p
 - Git, only when using `--git-diff`
 - Graphviz, optional and needed only to render DOT files
 
-No environment variables, API keys, or `.env` file are required.
+No environment variables, API keys, or `.env` file are required. Tree-sitter parser dependencies are installed automatically with the package.
 
 ### Install as a CLI tool (after the PyPI release)
 
@@ -139,7 +139,7 @@ impactweft ./my-project \
   --output ./impactweft-output
 ```
 
-The output directory contains `impactweft-report.md`, `impactweft-report.json`, and optionally `dependencies.dot`.
+
 
 
 
