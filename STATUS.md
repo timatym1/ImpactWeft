@@ -139,3 +139,15 @@ Local-first dependency impact analysis that explains supported change paths with
 ## Audit scope and caveat
 
 This was a static source/configuration review of the files listed above, not a complete dynamic security audit. Issues #21, #22, and #24 are supported by direct code paths, but none has been fixed or regression-tested in this audit.
+
+
+## PyPI README compatibility
+
+- [x] Replaced repository-relative image references with absolute HTTPS URLs to the repository's raw asset files.
+- [x] Replaced repository-relative documentation links with absolute GitHub URLs so they resolve from the PyPI project page.
+- [x] Converted the README hero, badges, and visual tour to standard Markdown instead of relying on centered raw HTML.
+- [x] Kept the distribution name `impactweft`, repository name `ImpactWeft`, and project URLs unchanged.
+- [ ] Build the distribution and run `twine check dist/*` plus a hosted-link/image reachability check in CI.
+- [ ] Confirm the rendered result on the live PyPI description after the README change is included in a new release.
+
+The PyPI project description is generated from the README embedded in the published distribution. Updating the GitHub README alone does not retroactively change the description of an already-uploaded release; a new package release is required for the new long description to appear on PyPI.
