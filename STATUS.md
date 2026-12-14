@@ -1,40 +1,41 @@
 # RepoMind Status
 
 ## Goal
-Build a local-first repository intelligence Skill compatible with Codex and Claude Code.
+Local-first, evidence-backed codebase intelligence for AI coding agents, centered on deterministic change impact.
 
 ## Checklist
-- [x] Define v0.1 scope and architecture
-- [x] Add Python package and CLI
-- [x] Implement bounded repository scanner
-- [x] Detect common languages and stack markers
-- [x] Extract Python imports using AST
-- [x] Extract heuristic JS/TS imports
-- [x] Resolve simple relative JS/TS imports
-- [x] Generate JSON and Markdown reports
-- [x] Add Codex Skill manifest
-- [x] Add Claude Code Skill manifest
-- [x] Add README, plan, MIT license, and SVG banner
-- [x] Add unit and CLI integration tests
-- [x] Run 9 unit and CLI integration tests in the available Python environment
-- [ ] Validate actual Skill discovery in Codex
-- [ ] Validate actual Skill discovery in Claude Code
-- [ ] Add dependency graph export
-- [x] Push initial implementation to the private GitHub repository
-- [x] Add GitHub Actions test workflow
-- [x] Verify GitHub Actions CI on Python 3.10, 3.11, and 3.12 (all jobs passed)
-- [ ] Validate actual Skill discovery in Codex and Claude Code
-- [ ] Publish a tagged v0.1 release
+- [x] Bounded local repository scanner
+- [x] Language and common stack detection
+- [x] Python import extraction using AST
+- [x] Heuristic JS/TS import extraction
+- [x] Simple relative JS/TS import resolution
+- [x] JSON and Markdown reports
+- [x] Codex and Claude Code Skill instruction files
+- [x] GitHub Actions matrix for Python 3.10, 3.11, and 3.12
+- [x] Deterministic direct/transitive change-impact engine
+- [x] CLI `--changed` support with repeated paths
+- [x] Reject unknown changed paths
+- [x] Report impact evidence scope and limitations
+- [ ] Run the complete test suite against the latest commit
+- [ ] Verify latest GitHub Actions run
+- [ ] Resolve Python imports to local modules
+- [ ] Export dependency graph as DOT
+- [ ] Add Git diff path discovery
+- [ ] Validate real Codex Skill discovery
+- [ ] Validate real Claude Code Skill discovery
+- [ ] Decide final product name before public launch
 
-## Known limitations
+## Current limitations
 - Python imports are extracted but not resolved to local files.
 - JS/TS extraction is regex-based, not a full parser.
-- Dynamic imports, aliases, TS path mappings, and monorepo boundaries may be missed.
+- Aliases, TS path mappings, dynamic imports, monorepo boundaries, runtime calls, and reflection may be missed.
+- Change impact only traverses resolved static import edges.
+- Affected files are review candidates, not confirmed defects.
 - No vulnerability detection or secret scanning is implemented.
-- GitHub publication does not prove platform-specific Skill discovery.
+- Actual Skill discovery in Codex and Claude Code has not been validated.
 
 ## Verification
-Available local mirror: 9 tests passed, including CLI integration and symlink exclusion. GitHub Actions run 49253206521 passed on Python 3.10, 3.11, and 3.12.
+The latest code and documentation changes are committed to GitHub. Fresh local and CI verification is still required before calling this iteration complete.
 
 ## Next step
-Run tests on the pushed commit, inspect all uploaded files, and verify Skill loading in both target agents.
+Run the full test suite and verify the GitHub Actions matrix for the latest commit.
