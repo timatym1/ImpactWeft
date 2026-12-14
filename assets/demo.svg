@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-labelledby="title desc">
+<title id="title">ImpactWeft terminal demo</title>
+<desc id="desc">Terminal-style preview of a report showing a direct dependency through a barrel export and two transitive dependents.</desc>
+<rect width="1120" height="620" rx="22" fill="#0b1220"/><rect width="1120" height="54" rx="22" fill="#172337"/><path d="M0 32h1120v22H0z" fill="#172337"/>
+<circle cx="30" cy="27" r="7" fill="#fb7185"/><circle cx="55" cy="27" r="7" fill="#fbbf24"/><circle cx="80" cy="27" r="7" fill="#34d399"/>
+<text x="112" y="33" fill="#cbd5e1" font-family="monospace" font-size="16">ImpactWeft · storefront change impact</text>
+<g font-family="monospace" font-size="17">
+<text x="38" y="98" fill="#5eead4">$ impactweft examples/storefront --changed src/catalog/product.ts</text>
+<text x="38" y="138" fill="#e2e8f0">Scanned 5 files.</text><text x="38" y="168" fill="#e2e8f0">Detected stack: TypeScript</text><text x="38" y="198" fill="#e2e8f0">Change impact: 3 dependent file(s) found.</text>
+<text x="38" y="250" fill="#93c5fd">CHANGE IMPACT</text><text x="38" y="292" fill="#e2e8f0">Changed:</text><text x="230" y="292" fill="#fbbf24">src/catalog/product.ts</text>
+<text x="38" y="332" fill="#e2e8f0">Direct:</text><text x="230" y="332" fill="#5eead4">src/catalog/index.ts</text>
+<text x="38" y="372" fill="#e2e8f0">Transitive:</text><text x="230" y="372" fill="#5eead4">src/api.ts</text><text x="230" y="402" fill="#5eead4">src/service.ts</text>
+<text x="38" y="462" fill="#93c5fd">EVIDENCE CHAIN</text><text x="38" y="502" fill="#cbd5e1">product.ts ← index.ts ← service.ts ← api.ts</text>
+<text x="38" y="560" fill="#94a3b8">Static import evidence · configured @/* alias · barrel re-export</text>
+</g></svg>
