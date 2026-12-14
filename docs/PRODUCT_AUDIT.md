@@ -36,7 +36,7 @@ The key product differentiator is evidence provenance. Resolved dependency edges
 ## Risks and limitations
 
 - Python namespace packages and runtime path mutation are not resolved.
-- JavaScript/TypeScript import extraction is regex-based.
+- JavaScript/TypeScript import and re-export extraction uses Tree-sitter; configured tsconfig/jsconfig path aliases and index barrels are supported.
 - Dynamic imports, aliases, TS path mappings, and framework-specific resolution may be missed.
 - Git changes to deleted files can be identified, but dependencies into deleted modules cannot be fully reconstructed.
 - No vulnerability detection, secret scanning, call graph, test mapping, or calibrated risk score is implemented.
