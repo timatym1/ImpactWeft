@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from repomind.imports import build_dependency_edges, extract_imports
+from impactweft.imports import build_dependency_edges, extract_imports
 
 
 class ImportTests(unittest.TestCase):
@@ -22,6 +22,35 @@ class ImportTests(unittest.TestCase):
             edges = build_dependency_edges(root, scanned)
             self.assertEqual(edges[0]["target"], "src/util.ts")
             self.assertTrue(edges[0]["resolved"])
+
+
+    def test_tree_sitter_resolves_aliases_and_barrel_exports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            files = {
+                'tsconfig.json': '{\"compilerOptions\":{\"baseUrl\":\".\",\"paths\":{\"@/*\":[\"src/*\"]}}}',
+                'src/main.ts': 'import { Button } from \"@/components\";',
+                'src/components/index.ts': 'export { Button } from \"./Button\";',
+                'src/components/Button.tsx': 'export const Button = () => null;',
+            }
+            for name, source in files.items():
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(source, encoding=\"utf-8\")
+            scanned = [{\"path\": name} for name in files if name.endswith((\".ts\", \".tsx\"))]
+            edges = build_dependency_edges(root, scanned)
+            by_source = {edge[\"source\"]: edge for edge in edges}
+            self.assertEqual(by_source[\"src/main.ts\"][\"target\"], \"src/components/index.ts\")
+            self.assertEqual(by_source[\"src/main.ts\"][\"resolver\"], \"tsconfig-paths\")
+            self.assertEqual(by_source[\"src/components/index.ts\"][\"target\"], \"src/components/Button.tsx\")
+            self.assertEqual(by_source[\"src/components/index.ts\"][\"resolver\"], \"js-ts-tree-sitter\")
+
+    def test_tree_sitter_ignores_comments_and_extracts_require_and_dynamic_import(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / \"main.js\"
+            source.write_text(\"// import './missing';\\nconst text = \\\"import './nope'\\\";\\nconst a = require('./a');\\nconst b = import('./b');\\n\", encoding=\"utf-8\")
+            self.assertEqual(extract_imports(source, \"main.js\"), [\"./a\", \"./b\"])
 
     def test_resolves_absolute_and_relative_python_imports(self):
         with tempfile.TemporaryDirectory() as tmp:
