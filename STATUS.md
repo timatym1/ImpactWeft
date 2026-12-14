@@ -22,7 +22,7 @@ Build a local-first repository intelligence Skill compatible with Codex and Clau
 - [ ] Add dependency graph export
 - [x] Push initial implementation to the private GitHub repository
 - [x] Add GitHub Actions test workflow
-- [ ] Verify CI result on GitHub
+- [x] Verify GitHub Actions CI on Python 3.10, 3.11, and 3.12 (all jobs passed)
 - [ ] Validate actual Skill discovery in Codex and Claude Code
 - [ ] Publish a tagged v0.1 release
 
@@ -34,7 +34,7 @@ Build a local-first repository intelligence Skill compatible with Codex and Clau
 - GitHub publication does not prove platform-specific Skill discovery.
 
 ## Verification
-Available local mirror: 9 tests passed, including CLI integration and symlink exclusion. GitHub Actions has been configured for Python 3.10, 3.11, and 3.12; its remote run is not yet verified.
+Available local mirror: 9 tests passed, including CLI integration and symlink exclusion. GitHub Actions run 49253206521 passed on Python 3.10, 3.11, and 3.12.
 
 ## Next step
 Run tests on the pushed commit, inspect all uploaded files, and verify Skill loading in both target agents.
