@@ -21,4 +21,15 @@ class ScannerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError): scan_repository(Path(tmp),0)
 
+    def test_skips_symlink_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            outside=root.parent/"repomind-outside-test.txt"
+            outside.write_text("outside")
+            try:
+                (root/"linked.txt").symlink_to(outside)
+                self.assertEqual(scan_repository(root),[])
+            finally:
+                outside.unlink(missing_ok=True)
+
 if __name__=="__main__": unittest.main()
