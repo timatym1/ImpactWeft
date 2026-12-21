@@ -35,7 +35,7 @@ jobs:
           python -m impactweft --git-diff --base "origin/$BASE_REF" --format github-pr --html impactweft-impact.html --output impactweft-output
       - name: Upload machine-readable report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: impactweft-report
           path: |
