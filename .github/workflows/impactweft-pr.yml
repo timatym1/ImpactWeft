@@ -62,7 +62,7 @@ jobs:
           name: impactweft-report
           path: impactweft-artifact
       - name: Comment impact summary on pull request
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
